@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com), SemVer.
 
 ## [Unreleased]
 
+## [3.24.0] — 2026-11-30
+Conversation: a subagent's final report shows folded and with Markdown, no longer as a peer message that buries the result.
+
 ## [3.23.0] — 2026-11-30
 Follow-ups: every `finish --next` suggestion is kept until you create a task from it or reject it.
 

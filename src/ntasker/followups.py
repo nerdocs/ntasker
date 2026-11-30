@@ -100,9 +100,12 @@ def query(
     states: list[str] | None = None,
     projects: list[str] | None = None,
     source_task_id: int | None = None,
+    search: str | None = None,
 ) -> list[dict]:
     """Follow-ups, oldest first. ``projects`` filters like the task list
-    (``__none__`` = no project); empty/None filters mean "all"."""
+    (``__none__`` = no project); ``search`` is a substring match on the
+    suggestion text (like the task list's title/description search);
+    empty/None filters mean "all"."""
     sql = "SELECT * FROM followups WHERE 1 = 1"
     params: list = []
     if states:
@@ -120,6 +123,9 @@ def query(
     if source_task_id is not None:
         sql += " AND source_task_id = ?"
         params.append(source_task_id)
+    if search:
+        sql += " AND text LIKE ?"
+        params.append(f"%{search}%")
     rows = conn.execute(sql + " ORDER BY id", params).fetchall()
     return [to_dict(r) for r in rows]
 

@@ -216,3 +216,10 @@ def test_cli_list_accept_reject(via_client, capsys):
     assert [(f["state"], f["decided_by"]) for f in items] == [("accepted", "cli"), ("rejected", "cli")]
     task = env["client"].get(f"/api/tasks/{items[0]['task_id']}").json()
     assert task["title"] == "Take it" and task["priority"] == "high" and task["project"] == "p"
+
+
+def test_list_filters_by_search(env):
+    a = env["add"]("Source")
+    env["finish"](a, "Refactor the parser", "Write docs")
+    assert [f["text"] for f in _open(env["client"], search="parser")] == ["Refactor the parser"]
+    assert _open(env["client"], search="nomatch") == []

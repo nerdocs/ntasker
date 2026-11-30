@@ -21,8 +21,8 @@ archived or deleted.
 ## UI
 
 Open follow-ups appear in their own **Follow-ups** section below the queue and above the task list, filtered by the
-sidebar's project filter. Each shows its text, the source as `#<id> <title>` and its age. The section is hidden while
-there is nothing to decide.
+sidebar's project filter and the search box (substring of the text). Each shows its text, the source as `#<id> <title>`
+and its age. The section is hidden while there is nothing to decide.
 
 - **Create task** opens the new-task form prefilled: title = the first line, description = the rest of the text plus
   a "Follow-up of #<id> <title>" line, project = the source task's project. Edit anything, then save -- saving
@@ -47,7 +47,7 @@ ntasker followup reject <id>
 
 | Method | Path                               | Notes                                                                                          |
 |--------|------------------------------------|------------------------------------------------------------------------------------------------|
-| GET    | `/api/followups`                   | `state` (repeatable, default `open`), `project` (repeatable, `__none__` = no project), `source` |
+| GET    | `/api/followups`                   | `state` (repeatable, default `open`), `project` (repeatable, `__none__` = no project), `source`, `search` (substring of the text) |
 | POST   | `/api/followups/{id}/accept`       | Body = a task create body plus `by`; unset title/description/project default as in the UI. 201 + the new task; 409 unless open |
 | POST   | `/api/followups/{id}/reject`       | Body `{by}` (`ui` / `cli` / `api`, default `api`). 409 unless open                              |
 

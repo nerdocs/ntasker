@@ -2512,10 +2512,11 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         },
 
         // ---- Follow-ups (agents' `finish --next`; only the user decides) ----
-        // Reloaded with the task list, so the project filter applies to both.
+        // Reloaded with the task list, so the project filter and the search box apply to both.
         async loadFollowups() {
             const params = new URLSearchParams();
             for (const v of this.projectFilter) params.append('project', v);
+            if (this.filter.search) params.set('search', this.filter.search);
             try {
                 const r = await fetch('/api/followups?' + params);
                 if (r.ok) this.followups = await r.json();

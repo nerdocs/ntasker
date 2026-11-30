@@ -4053,12 +4053,14 @@ def api_list_followups(
     state: list[Literal["open", "accepted", "rejected"]] = Query(default=["open"]),  # noqa: B008
     project: list[str] = Query(default=[]),  # noqa: B008
     source: int | None = None,
+    search: str | None = None,
 ) -> JSONResponse:
     """Follow-ups, oldest first: ``state`` (default ``open``, repeatable),
     ``project`` filters like the task list (``__none__`` = no project),
-    ``source`` = the task that reported them."""
+    ``source`` = the task that reported them, ``search`` = substring of the
+    suggestion text (the task list's search box)."""
     with get_conn() as conn:
-        rows = followups.query(conn, states=state, projects=project, source_task_id=source)
+        rows = followups.query(conn, states=state, projects=project, source_task_id=source, search=search)
     return JSONResponse([_followup_json(r) for r in rows])
 
 

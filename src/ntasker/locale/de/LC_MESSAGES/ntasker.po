@@ -594,7 +594,7 @@ msgstr "Wegen Nutzungslimit pausiert -- geht nach dem Reset weiter"
 
 #: src/ntasker/app.py:632
 msgid "Follow-ups"
-msgstr "Folgeaufgaben"
+msgstr "Vorgeschlagene Folgeaufgaben"
 
 #: src/ntasker/app.py:633
 msgid "Create task"

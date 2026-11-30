@@ -156,6 +156,8 @@ def _peer_message(ev: dict) -> dict | None:
     Claude Code records it with ``origin.kind == "peer"`` -- as a (meta) user
     event when it woke an idle session, as a ``queued_command`` attachment when
     it arrived mid-turn. ``origin.body`` is the bare message.
+    A subagent's final report (``origin.handback``) travels the same way; it
+    gets ``handback: True`` and the report text without the harness's frame.
     """
     holder = ev.get("attachment") if ev.get("type") == "attachment" else ev
     origin = holder.get("origin") if isinstance(holder, dict) else None
@@ -164,7 +166,15 @@ def _peer_message(ev: dict) -> dict | None:
     text = origin.get("body")
     if not isinstance(text, str) or not text.strip():
         return None
-    return {"name": str(origin.get("name") or origin.get("from") or "?"), "text": text.strip(), "via": "claude"}
+    msg = {"name": str(origin.get("name") or origin.get("from") or "?"), "text": text.strip(), "via": "claude"}
+    if origin.get("handback"):
+        # A subagent of this very session reporting back, not another session:
+        # the bare report, without the harness's frame around it.
+        report = origin.get("handbackReportText")
+        if isinstance(report, str) and report.strip():
+            msg["text"] = report.strip()
+        msg["handback"] = True
+    return msg
 
 
 def _broker_message(text: str) -> tuple[str, dict] | None:
@@ -440,10 +450,12 @@ def parse_transcript(lines, rules: Iterable[str] = ()) -> list[dict]:
       turn's last word only: output after it means the work went on;
     * ``injected`` -- ``[{text, at}]``: what the user typed while the turn ran
       and the agent took in mid-turn (see :func:`_typed_mid_turn`); an entry
-      with ``peer`` set came from another Claude session (:func:`_peer_message`);
+      with ``peer`` set came from another Claude session (:func:`_peer_message`),
+      one with ``handback`` too is the final report of the session's own subagent;
     * ``peer`` -- ``{name, via}`` when the prompt is a message from another
       agent session rather than the user: ``via`` ``claude`` (``SendMessage``,
-      :func:`_peer_message`) or ``ntasker`` (the broker, :func:`_broker_message`);
+      :func:`_peer_message`; ``handback: True`` for a subagent's report) or
+      ``ntasker`` (the broker, :func:`_broker_message`);
     * ``sent`` -- ``[{to, text, kind, via, at}]``: messages the agent sent other
       sessions in this turn -- ``SendMessage`` calls (``to`` is the address) and
       ``ntasker msg`` / ``wait-for`` (``to`` is ``#<id>``).
@@ -470,12 +482,15 @@ def parse_transcript(lines, rules: Iterable[str] = ()) -> list[dict]:
         if peer is not None:
             if ev.get("type") == "attachment":
                 if turns:
-                    turns[-1]["injected"].append(
-                        {"text": peer["text"], "at": ev.get("timestamp"), "peer": peer["name"]}
-                    )
+                    entry = {"text": peer["text"], "at": ev.get("timestamp"), "peer": peer["name"]}
+                    if peer.get("handback"):
+                        entry["handback"] = True
+                    turns[-1]["injected"].append(entry)
             else:
-                turns.append(_new_turn(peer["text"], ev.get("timestamp"),
-                                       peer={"name": peer["name"], "via": "claude"}))
+                origin = {"name": peer["name"], "via": "claude"}
+                if peer.get("handback"):
+                    origin["handback"] = True
+                turns.append(_new_turn(peer["text"], ev.get("timestamp"), peer=origin))
                 texts.append([])
             continue
         if ev.get("isMeta"):

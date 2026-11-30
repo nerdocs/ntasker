@@ -46,7 +46,7 @@
         <template x-for="(turn, i) in convTurns" :key="i">
             <div class="claude-conv-turn mb-3">
                 {# The prompt. The queue seed is the task itself: shown as a task card. #}
-                <div class="claude-conv-block claude-conv-prompt" :class="turn.seed ? 'claude-conv-seed' : (turn.peer && 'claude-conv-peer')">
+                <div class="claude-conv-block claude-conv-prompt" :class="turn.seed ? 'claude-conv-seed' : (turn.peer && (turn.peer.handback ? 'claude-conv-handback' : 'claude-conv-peer'))">
                     <button type="button" class="claude-conv-head" @click="toggleConv(i, 'p')"
                             :aria-expanded="convIsOpen(i, 'p')">
                         <i class="ti" :class="convIsOpen(i, 'p') ? 'ti-chevron-down' : 'ti-chevron-right'"></i>
@@ -69,8 +69,8 @@
                         </template>
                         <template x-if="!(turn.seed && runTask)">
                             <span class="d-flex align-items-center gap-2 flex-fill" style="min-width: 0">
-                                <i class="ti" :class="turn.peer ? 'ti-messages text-purple' : 'ti-user'"></i>
-                                <span class="fw-medium text-nowrap" x-text="turn.peer ? $i18n('conv_peer_from', {name: turn.peer.name}) : $i18n('conv_prompt')"></span>
+                                <i class="ti" :class="turn.peer ? (turn.peer.handback ? 'ti-subtask text-secondary' : 'ti-messages text-purple') : 'ti-user'"></i>
+                                <span class="fw-medium text-nowrap" x-text="turn.peer ? $i18n(turn.peer.handback ? 'conv_handback_from' : 'conv_peer_from', {name: turn.peer.name}) : $i18n('conv_prompt')"></span>
                                 <span class="claude-conv-preview text-truncate" x-show="!convIsOpen(i, 'p')"
                                       x-text="turn.preview"></span>
                             </span>
@@ -143,13 +143,28 @@
                         </template>
 
                         {# What the user typed while the turn ran and the agent took in. #}
+                        {# A subagent's report is not a message to the user: folded away, #}
+                        {# so it does not bury the turn's result above it. #}
                         <template x-for="(inj, ii) in (turn.injected || [])" :key="'inj' + ii">
+                            <div>
+                            <template x-if="inj.handback">
+                                <details class="claude-conv-fold mt-2">
+                                    <summary class="text-secondary small">
+                                        <i class="ti ti-subtask me-1"></i><span x-text="$i18n('conv_handback_from', {name: inj.peer})"></span>
+                                        <span class="ms-1" x-show="inj.at" x-text="formatAbsolute(inj.at)"></span>
+                                    </summary>
+                                    <div class="claude-conv-note markdown" x-html="inj.html"></div>
+                                </details>
+                            </template>
+                            <template x-if="!inj.handback">
                             <div class="claude-conv-injected mt-2" :class="inj.peer && 'is-peer'">
                                 <div class="d-flex align-items-center gap-1 small text-secondary mb-1">
                                     <i class="ti" :class="inj.peer ? 'ti-messages text-purple' : 'ti-user'"></i><span class="fw-medium" x-text="inj.peer ? $i18n('conv_peer_from', {name: inj.peer}) : $i18n('conv_injected')"></span>
                                     <span class="ms-auto text-nowrap" x-show="inj.at" x-text="formatAbsolute(inj.at)"></span>
                                 </div>
                                 <div class="text-break" x-text="inj.text"></div>
+                            </div>
+                            </template>
                             </div>
                         </template>
 

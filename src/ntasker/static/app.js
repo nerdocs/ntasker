@@ -4647,6 +4647,11 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
                     kinds: this._stepKinds(t.tools),
                     editedFiles: edited,
                     decisions,
+                    // A subagent's report is Markdown (and folded away).
+                    injected: (t.injected || []).map((x, k) => (x.handback
+                        ? { ...x, html: html(x.text, old && old.injected[k] && old.injected[k].text,
+                                             old && old.injected[k] && old.injected[k].html) }
+                        : x)),
                     // A Claude peer is addressed by its socket; the server names the known ones.
                     sent: (t.sent || []).map(m => ({ ...m, toLabel: (d.peer_names || {})[m.to] || m.to })),
                 };

@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com), SemVer.
 
 ## [Unreleased]
 
+## [3.23.0] — 2026-11-30
+Follow-ups: every `finish --next` suggestion is kept until you create a task from it or reject it.
+
 ## [3.22.2] — 2026-11-20
 Conversation: multi-select questions take picks and free text together; their answers reach the terminal again.
 

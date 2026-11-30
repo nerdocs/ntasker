@@ -1060,6 +1060,11 @@ span.task-activity {
 .conv-queue-item.is-sent {
     opacity: 0.6;
 }
+/* A subagent's report that woke the idle session: its own work, not a
+   message from elsewhere -- neutral, unlike the purple peer messages. */
+.claude-conv-handback {
+    border-left: 3px solid var(--tblr-border-color);
+}
 /* A reply the agent took in mid-turn, inside that turn's answer. */
 .claude-conv-injected {
     padding: 0.375rem 0.5rem;

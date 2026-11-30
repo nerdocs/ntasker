@@ -704,6 +704,7 @@ def build_js_strings() -> dict[str, str]:
         "conv_queue_files": _("Attachments: {n}"),
         "conv_injected": _("Sent while it worked"),
         "conv_peer_from": _("Message from {name}"),
+        "conv_handback_from": _("Report from subagent {name}"),
         "conv_peer_to": _("Message to {name}"),
         "conv_peer_wait": _("Waits for {name}"),
         "conv_views": _("Run views"),

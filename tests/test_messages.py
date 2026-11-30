@@ -304,6 +304,25 @@ def test_conversation_marks_agent_messages():
     assert brokered["prompt"] == "I am done"
 
 
+def test_conversation_marks_subagent_handback():
+    """A subagent's final report is no peer message: flagged, without its frame."""
+    origin = {"kind": "peer", "from": "a617", "name": "general-purpose", "handback": True,
+              "body": "[Subagent hand-back] frame ...\n  **Done.**", "handbackReportText": "**Done.**"}
+    lines = [
+        _ev(type="user", message={"role": "user", "content": "start"}, timestamp="t1"),
+        _ev(type="attachment", attachment={"type": "queued_command", "commandMode": "prompt",
+                                           "prompt": "x", "origin": origin}, timestamp="t2"),
+        _ev(type="assistant", message={"id": "m1", "role": "assistant", "stop_reason": "end_turn",
+                                       "content": [{"type": "text", "text": "Final report"}]}, timestamp="t3"),
+        _ev(type="user", isMeta=True, message={"role": "user", "content": "..."}, origin=origin, timestamp="t4"),
+    ]
+    first, woken = parse_transcript(lines)
+    assert first["injected"] == [{"text": "**Done.**", "at": "t2", "peer": "general-purpose", "handback": True}]
+    assert first["answer"] == "Final report"
+    assert woken["peer"] == {"name": "general-purpose", "via": "claude", "handback": True}
+    assert woken["prompt"] == "**Done.**"
+
+
 def test_fasttrack_change_goes_into_a_working_session_at_once(env, monkeypatch):
     a = _add("A")
     busy = _spawned(a)

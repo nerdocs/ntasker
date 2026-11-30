@@ -22,6 +22,7 @@ import uuid
 from datetime import datetime, timedelta
 from importlib.resources import files
 from pathlib import Path
+from collections.abc import Callable
 from typing import Literal, cast
 
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request, WebSocket
@@ -73,7 +74,7 @@ from ntasker.projects import (
 )
 from ntasker.rundiff import changed_paths, parse_baselines, run_diff
 from ntasker.transcript import context_window, conversation_for, last_activity, question_entries
-from ntasker import completion, lockqueue, locks, messages, plugins, sessions, taskqueue, triage, usagelimit, worktrees
+from ntasker import completion, followups, lockqueue, locks, messages, plugins, sessions, taskqueue, triage, usagelimit, worktrees
 from ntasker.newproject import created_projects
 from ntasker.newproject import router as newproject_router
 from ntasker import db as _db_module
@@ -310,7 +311,8 @@ class OutcomeIn(BaseModel):
     commit: str | None = None
     # Changed paths; omitted = derived from the run's baselines (rundiff).
     files: list[str] | None = None
-    # Follow-up suggestions -- listed for the user, never created as tasks.
+    # Follow-up suggestions -- each stored as an open follow-up the user
+    # accepts or rejects (see ntasker.followups); never created as tasks.
     next_tasks: list[str] = Field(default_factory=list)
 
 
@@ -626,8 +628,16 @@ def build_js_strings() -> dict[str, str]:
         "outcome_status_blocked": _("Blocked"),
         "outcome_status_ended": _("Session ended without a result"),
         "outcome_status_limit": _("Paused by the usage limit -- continues after the reset"),
-        "outcome_create_task": _("Create a task from this suggestion"),
-        "outcome_followup_of": _("Follow-up of #{id} {title}"),
+        # Follow-ups (see ntasker.followups)
+        "followups": _("Follow-ups"),
+        "followup_create": _("Create task"),
+        "followup_reject": _("Reject"),
+        "followup_rejected": _("Follow-up rejected"),
+        "followup_from": _("Creating a task from follow-up #{id}"),
+        "followup_detach": _("Create a plain task instead"),
+        "followup_state_open": _("open"),
+        "followup_state_accepted": _("task #{id} created"),
+        "followup_state_rejected": _("rejected"),
         # Inbox (see ntasker.triage)
         "inbox_placeholder": _("Drop an idea -- \"project: ...\" picks the project -- Ctrl+K"),
         "inbox_stored": _("Stored -- the inbox triages it"),
@@ -3272,6 +3282,9 @@ def api_list_tasks(
             )
             for r in rows
         ]
+        by_source = followups.by_source(conn, ids)
+        for t in tasks:
+            t["followups"] = by_source.get(t["id"], [])
         plugins.apply_task_hooks(conn, tasks)
     return JSONResponse(tasks)
 
@@ -3394,6 +3407,7 @@ def api_get_task(task_id: int) -> JSONResponse:
         tags = load_tags_for(conn, task_id)
         depends = load_deps_for(conn, task_id)
         task = row_to_task(row, tags, depends)
+        task["followups"] = followups.by_source(conn, [task_id]).get(task_id, [])
         plugins.apply_task_hooks(conn, [task])
     return JSONResponse(task)
 
@@ -3643,6 +3657,20 @@ def _check_worktree(conn: sqlite3.Connection, project: str | None, wt_id: int, *
 
 @app.post("/api/tasks", status_code=201)
 def api_create_task(payload: TaskCreate) -> JSONResponse:
+    return JSONResponse(_create_task(payload), status_code=201)
+
+
+def _create_task(
+    payload: TaskCreate,
+    before_insert: Callable[[sqlite3.Connection], None] | None = None,
+    after_insert_extra: Callable[[sqlite3.Connection, int], None] | None = None,
+) -> dict:
+    """Insert the task ``payload`` describes and return its JSON.
+
+    ``before_insert`` / ``after_insert_extra`` run in the same transaction
+    before / after the insert -- accepting a follow-up checks and records the
+    decision there, so the task and the decision land together or not at all.
+    """
     if payload.priority not in PRIORITY_VALID:
         raise HTTPException(status_code=400, detail=_("Invalid priority"))
     if payload.agent is not None and payload.agent not in agent_keys():
@@ -3656,6 +3684,8 @@ def api_create_task(payload: TaskCreate) -> JSONResponse:
     # to run once the row exists (task_context: attachments).
     after_insert = plugins.run_create_hooks(payload.model_dump())
     with get_conn() as conn:
+        if before_insert is not None:
+            before_insert(conn)
         if payload.worktree_id is not None:
             _check_worktree(conn, project_value, payload.worktree_id, join=True)
         cur = conn.execute(
@@ -3694,12 +3724,14 @@ def api_create_task(payload: TaskCreate) -> JSONResponse:
             set_task_deps(conn, new_id, dep_ids)
         for step in after_insert:
             step(conn, new_id)
+        if after_insert_extra is not None:
+            after_insert_extra(conn, new_id)
         row = conn.execute("SELECT * FROM tasks WHERE id = ?", (new_id,)).fetchone()
         tags = load_tags_for(conn, new_id)
         depends = load_deps_for(conn, new_id)
         task = row_to_task(row, tags, depends)
         plugins.apply_task_hooks(conn, [task])
-    return JSONResponse(task, status_code=201)
+    return task
 
 
 @app.patch("/api/tasks/{task_id}")
@@ -3860,7 +3892,8 @@ def api_task_outcome(task_id: int, payload: OutcomeIn) -> JSONResponse:
       :mod:`ntasker.usagelimit`).
 
     Every fasttrack run gets a ``run_outcomes`` row (the run log); a plain
-    task's ``finish`` writes none. ``files`` defaults to the run's changed paths
+    task's ``finish`` writes none. Every ``next_tasks`` entry -- any task, any
+    status -- becomes an open follow-up (see :mod:`ntasker.followups`). ``files`` defaults to the run's changed paths
     derived from its baselines (see :mod:`ntasker.rundiff`).
 
     Whatever the status, the task's extra directory locks are released -- see
@@ -3875,7 +3908,7 @@ def api_task_outcome(task_id: int, payload: OutcomeIn) -> JSONResponse:
         (line.strip() for line in report.splitlines() if line.strip()), payload.status
     )
     summary = summary[:200]
-    next_tasks = [t.strip()[:200] for t in payload.next_tasks if t.strip()]
+    next_tasks = [t.strip() for t in payload.next_tasks if t.strip()]
     # Git runs here -- before a write connection is open.
     # The agent reported the usage limit as a blocker: pause instead.
     limit = usagelimit.detect(row["session_id"]) if payload.status != "ok" else None
@@ -3890,6 +3923,7 @@ def api_task_outcome(task_id: int, payload: OutcomeIn) -> JSONResponse:
                 )
         usagelimit.park(task_id, usagelimit.reset_time(limit["text"]), limit["text"])
         with get_conn() as conn:
+            followups.record(conn, row, next_tasks)
             row = conn.execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()
             task = row_to_task(row, load_tags_for(conn, task_id), load_deps_for(conn, task_id))
             plugins.apply_task_hooks(conn, [task])
@@ -3944,8 +3978,9 @@ def api_task_outcome(task_id: int, payload: OutcomeIn) -> JSONResponse:
                 report=report or row["report"],
                 commit_sha=(payload.commit or "").strip() or None,
                 files=files,
-                next_tasks=next_tasks,
             )
+        # Every suggestion is kept until the user decides (ntasker.followups).
+        followups.record(conn, row, next_tasks, outcome_id)
         row = conn.execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()
         task = row_to_task(row, load_tags_for(conn, task_id), load_deps_for(conn, task_id))
         plugins.apply_task_hooks(conn, [task])
@@ -3963,7 +3998,8 @@ def api_list_outcomes() -> JSONResponse:
     the list is emptied by acknowledging."""
     with get_conn() as conn:
         rows = conn.execute("SELECT * FROM run_outcomes ORDER BY id DESC").fetchall()
-    return JSONResponse([row_to_outcome(r) for r in rows])
+        nexts = followups.texts_by_outcome(conn, [int(r["id"]) for r in rows])
+    return JSONResponse([row_to_outcome(r, nexts.get(int(r["id"]))) for r in rows])
 
 
 @app.delete("/api/outcomes/{outcome_id}", status_code=204)
@@ -3973,6 +4009,98 @@ def api_ack_outcome(outcome_id: int) -> None:
         cur = conn.execute("DELETE FROM run_outcomes WHERE id = ?", (outcome_id,))
         if cur.rowcount == 0:
             raise HTTPException(status_code=404, detail=_("Outcome not found"))
+
+
+# ---------------------------------------------------------------------------
+# Follow-ups (see ntasker.followups) -- only the user decides
+# ---------------------------------------------------------------------------
+
+
+class FollowupAcceptIn(TaskCreate):
+    """The task to create from a follow-up. Unset ``title``/``description``
+    default to the follow-up's text, an unset ``project`` to its project."""
+
+    by: Literal["ui", "cli", "api"] = "api"
+
+
+class FollowupRejectIn(BaseModel):
+    by: Literal["ui", "cli", "api"] = "api"
+
+
+def _followup_json(fu: dict) -> dict:
+    """A follow-up plus ``description``: the suggested task description -- the
+    text after the title, then the link back to the source task."""
+    ref = _("Follow-up of #{id} {title}").format(id=fu["source_task_id"], title=fu["source_title"])
+    return {**fu, "description": f"{fu['body']}\n\n{ref}" if fu["body"] else ref}
+
+
+def _followup_http_error(e: followups.FollowupError) -> HTTPException:
+    if e.state is None:
+        return HTTPException(
+            status_code=404, detail=_("Follow-up #{id} not found").format(id=e.followup_id)
+        )
+    return HTTPException(
+        status_code=409,
+        detail=_("Follow-up #{id} is already {state} -- only an open one can be decided").format(
+            id=e.followup_id, state=e.state
+        ),
+    )
+
+
+@app.get("/api/followups")
+def api_list_followups(
+    state: list[Literal["open", "accepted", "rejected"]] = Query(default=["open"]),  # noqa: B008
+    project: list[str] = Query(default=[]),  # noqa: B008
+    source: int | None = None,
+) -> JSONResponse:
+    """Follow-ups, oldest first: ``state`` (default ``open``, repeatable),
+    ``project`` filters like the task list (``__none__`` = no project),
+    ``source`` = the task that reported them."""
+    with get_conn() as conn:
+        rows = followups.query(conn, states=state, projects=project, source_task_id=source)
+    return JSONResponse([_followup_json(r) for r in rows])
+
+
+@app.post("/api/followups/{followup_id}/accept", status_code=201)
+def api_accept_followup(followup_id: int, payload: FollowupAcceptIn) -> JSONResponse:
+    """Create a task from an open follow-up and mark it ``accepted`` (with the
+    new task's id) -- in one transaction. Returns the new task. 409 unless open."""
+    with get_conn() as conn:
+        try:
+            fu = _followup_json(followups.to_dict(followups.get_open(conn, followup_id)))
+        except followups.FollowupError as e:
+            raise _followup_http_error(e) from None
+    fields = payload.model_fields_set
+    if "title" not in fields and "description" not in fields:
+        payload.title, payload.description = fu["title"], fu["description"]
+    if "project" not in fields:
+        payload.project = fu["project"]
+
+    def check_open(conn: sqlite3.Connection) -> None:
+        try:
+            followups.get_open(conn, followup_id)
+        except followups.FollowupError as e:
+            raise _followup_http_error(e) from None
+
+    task = _create_task(
+        payload,
+        before_insert=check_open,
+        after_insert_extra=lambda conn, new_id: followups.mark_accepted(
+            conn, followup_id, new_id, payload.by
+        ),
+    )
+    return JSONResponse(task, status_code=201)
+
+
+@app.post("/api/followups/{followup_id}/reject")
+def api_reject_followup(followup_id: int, payload: FollowupRejectIn) -> JSONResponse:
+    """Record the user's reject; the follow-up stays as ``rejected``. 409 unless open."""
+    with get_conn() as conn:
+        try:
+            fu = followups.reject(conn, followup_id, payload.by)
+        except followups.FollowupError as e:
+            raise _followup_http_error(e) from None
+    return JSONResponse(_followup_json(fu))
 
 
 @app.delete("/api/tasks/{task_id}", status_code=204)

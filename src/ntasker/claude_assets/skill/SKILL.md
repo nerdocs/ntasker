@@ -197,7 +197,14 @@ agent may, *without an explicit user instruction*,
 - set a task to `status=done`.
 
 Action items the agent identifies itself belong in the agent's report,
-not in the tracker.
+not in the tracker. When finishing an assigned task, report each one with
+`ntasker finish ... --next "<follow-up>"` (section 6): it is kept as an open
+**follow-up** until the user accepts or rejects it.
+
+**Follow-ups are user-only (since v3.23).** Agents never accept or reject a
+follow-up -- not via `ntasker followup accept|reject`, not via
+`POST /api/followups/<id>/accept|reject`. Reading them (`ntasker followup
+list`, `GET /api/followups`) is allowed.
 
 **Closing on explicit request (since v2.4):** if the user explicitly
 tells the agent to close `#<id>` (e.g. "set #43 to done", "mark it
@@ -245,9 +252,13 @@ ntasker finish 43 --status ok --summary "<one line>" --next "<follow-up>" <<'EOF
 EOF
 ```
 
-`--summary` defaults to the report's first line; `--next` (repeatable) is a
-follow-up suggestion for the user -- it is only listed, **never** creates a
-task. `--file <path>` instead of stdin also works. `finish` talks to the
+`--summary` defaults to the report's first line; `--next` (repeatable) is
+the way to report a follow-up suggestion: one per `--next`, full text (first
+line = the title it would get, the rest = its description). Since v3.23 every
+`--next` of every `finish` -- fasttrack or not, any status -- is stored as an
+open follow-up and stays visible to the user until they create a task from it
+or reject it; it **never** creates a task by itself. Don't repeat follow-ups
+only in the report prose -- put each into its own `--next`. `--file <path>` instead of stdin also works. `finish` talks to the
 running server (`NTASKER_URL` inside a spawned session, `--host/--port`
 otherwise) and stores the report on the task (`report`, `report_at`; one
 per task, a new run overwrites) -- shown via the report icon on the card,
@@ -306,7 +317,8 @@ session; `failed`/`blocked` leaves it open -- with `fail_continue=1` the
 task also drops out of the queue so the lane keeps moving, otherwise the
 entry blocks its lane until the user looks. Every fasttrack run leaves one
 row in the run log (`run_outcomes`, `GET /api/outcomes`): status, summary,
-commit, changed files (derived from the run's diff), follow-up suggestions.
+commit, changed files (derived from the run's diff), follow-up suggestions
+(`next_tasks`, read from the run's follow-ups).
 A downstream task's seed lists the latest outcome of each task it depends
 on -- that is how queued work chains. Never run anything after `finish`.
 
@@ -461,6 +473,7 @@ agent's own idea -- and never on the task you are currently working on.
 | `report_at` | TEXT NULL | when the report was written |
 | `session_id` | TEXT NULL | the task's last agent session (`claude --resume`); NULL = never ran |
 | `session_cwd` | TEXT NULL | directory that session ran in -- a resume spawns there, see 7.1 |
+| `followups` | read-only list | in `GET /api/tasks[/<id>]`: the task's follow-ups (`followups` table: `text`, `state` open/accepted/rejected, `task_id` of the created task, `decided_at/by`); never FK-deleted with the task |
 | settings | KV | `key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT` |
 
 Workflow phases read left-to-right in the kanban view:

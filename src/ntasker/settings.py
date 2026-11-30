@@ -176,7 +176,8 @@ RUN_RULES_DEFAULT = """\
       ...
       EOF
   `--next` is optional and repeatable: follow-up work you would
-  suggest. It is only listed for the user -- never create tasks.
+  suggest. It is kept until the user accepts or rejects it -- never
+  create tasks, accept or reject follow-ups yourself.
   Then stop and wait. This session stays open; the user reviews the
   task here and closes it. The next queued task in this project only
   starts once this task is done -- so never finish on a guess.
@@ -214,7 +215,8 @@ RUN_RULES_NO_REPORT_DEFAULT = """\
       ntasker finish {id} --status ok --summary "<one line>" \\
           --next "<follow-up you noticed>"
   `--next` is optional and repeatable: follow-up work you would
-  suggest. It is only listed for the user -- never create tasks.
+  suggest. It is kept until the user accepts or rejects it -- never
+  create tasks, accept or reject follow-ups yourself.
   Then stop and wait. This session stays open; the user reviews the
   task here and closes it. The next queued task in this project only
   starts once this task is done -- so never finish on a guess.

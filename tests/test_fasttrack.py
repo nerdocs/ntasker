@@ -162,7 +162,7 @@ def test_finish_fasttrack_ok_done_and_row(env):
     assert row["status"] == "ok" and row["summary"] == "did it" and row["commit_sha"] == "abc123"
     assert row["title"] == "A" and row["project"] == "x" and row["report"] == "## r"
     assert json.loads(row["files_changed"]) == ["derived.py"]
-    assert json.loads(row["next_tasks"]) == ["tidy b", "docs"]
+    assert env["client"].get("/api/outcomes").json()[0]["next_tasks"] == ["tidy b", "docs"]
     assert r.json()["outcome_id"] == row["id"]
     taskqueue.tick()
     assert env["queued"]() == []

@@ -26,6 +26,8 @@ Interactive OpenAPI docs: <http://127.0.0.1:8766/api/docs>
 | GET | `/api/inbox` | `{items, tasks, summaries}`: notes not yet triaged + proposals + summary coverage; the only feed serving proposed tasks |
 | POST/DELETE | `/api/inbox/{id}[/retry]` | Retry a failed note (409 unless failed) / drop a note |
 | POST | `/api/tasks/{id}/accept` | `{project?, locks?}` turns a proposal into a task (`null` = cross-project); 409 unless proposed |
+| GET | `/api/followups` | Follow-ups from `finish --next`; `state`, `project`, `source` filters ([followups.md](followups.md#api)) |
+| POST | `/api/followups/{id}/accept\|reject` | Create a task from a follow-up / reject it -- the user's decision ([followups.md](followups.md#api)) |
 
 
 | PUT/POST | `/api/projects/summary[/regenerate]` | Edit / regenerate the project summary the triage sees |

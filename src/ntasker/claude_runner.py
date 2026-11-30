@@ -224,6 +224,7 @@ def queue_seed_for_task(task: dict) -> str:
     chains. A fasttrack task gets the agent's ``<agent>_fasttrack_rules``
     appended after the run rules: commit permission and the self-finish.
     """
+    from ntasker import followups  # noqa: PLC0415 -- lazy: avoid cycle
     from ntasker.db import (  # noqa: PLC0415 -- lazy: avoid cycle
         get_conn,
         latest_outcomes,
@@ -234,11 +235,13 @@ def queue_seed_for_task(task: dict) -> str:
 
     deps: list[dict] = []
     outcomes: dict = {}
+    nexts: dict = {}
     try:
         with get_conn() as conn:
             tags = load_tags_for(conn, int(task["id"]))
             deps = load_deps_for(conn, int(task["id"]))
             outcomes = latest_outcomes(conn, [d["id"] for d in deps])
+            nexts = followups.texts_by_outcome(conn, [int(o["id"]) for o in outcomes.values()])
     except Exception:  # noqa: BLE001 -- tags/deps are nice-to-have, never block a spawn
         tags = []
 
@@ -262,7 +265,7 @@ def queue_seed_for_task(task: dict) -> str:
             if o is None:
                 lines.append(f"- #{d['id']} {d['title']} -- (no run outcome recorded)")
                 continue
-            o = row_to_outcome(o)
+            o = row_to_outcome(o, nexts.get(int(o["id"])))
             lines.append(f"- #{d['id']} {d['title']} -- {o['status']}: {o['summary']}")
             lines += [f"  - suggested follow-up: {n}" for n in o["next_tasks"]]
     from ntasker import plugins  # noqa: PLC0415 -- lazy: avoid cycle

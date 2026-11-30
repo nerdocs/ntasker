@@ -246,8 +246,8 @@ deletes it; the report itself stays on the task.
 
 - `files_changed` is derived server-side from the run's baselines (`rundiff.changed_paths`) -- the same diff the Diff
   view shows, so the agent's own commits count. `--files a,b` overrides it (a run without baselines).
-- `next_tasks` (`--next "..."`, repeatable) are suggestions only. The plus button next to one prefills the new-task
-  form; nothing is created until you press Create -- agents never create tasks.
+- `next_tasks` (`--next "..."`, repeatable) are suggestions only -- from every `finish`, not only fasttrack runs, each
+  is kept as an open follow-up until you create a task from it or reject it ([followups.md](followups.md)).
 - **Chaining:** a task's seed lists the latest outcome of every task it depends on (summary and follow-ups, never the
   report), so a downstream task starts from the upstream result. Acknowledge upstream entries after the downstream run
   has started -- the seed reads the row.
@@ -316,7 +316,7 @@ id deserves to be told.
 | `POST /api/queue/plan` | Starts the queue planner (see **Planning the queue**) and returns `{id}` -- the reserved task id its session runs under. 409 while a planner is already running or when the default agent's CLI is missing. |
 | `POST /api/projects/quick-run` | Body `{project, prompt?}` -- a Quicktask: creates a `wip` task (placeholder title and blank-prompt run without `prompt`, otherwise the prompt is the task), appends it to the queue. Returns the task. |
 | `POST /api/tasks/{id}/outcome` | Body `{status, summary?, report?, commit?, files?, next_tasks?}` -- what `ntasker finish` sends; see **Fasttrack**. Returns the task plus `outcome_id` (null for a plain task). |
-| `GET /api/outcomes` | The run log, newest first: `[{id, task_id, title, project, status, summary, report, commit, files_changed, next_tasks, created_at}]`. |
+| `GET /api/outcomes` | The run log, newest first: `[{id, task_id, title, project, status, summary, report, commit, files_changed, next_tasks, created_at}]`; `next_tasks` = the run's follow-ups ([followups.md](followups.md)). |
 | `DELETE /api/outcomes/{id}` | Acknowledge = delete. |
 | `PUT /api/settings/queue_enabled` | `{"value": "true" \| "false"}` -- the pause switch (default `true`). |
 | `PUT /api/settings/quicktasks_bypass_lanes` | `{"value": "on" \| "off"}` -- whether Quicktasks start outside the lanes (default `on`). |

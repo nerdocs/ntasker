@@ -176,10 +176,32 @@ CREATE TABLE IF NOT EXISTS run_outcomes (
     report TEXT,
     commit_sha TEXT,
     files_changed TEXT NOT NULL DEFAULT '[]',   -- JSON list of paths, see ntasker.rundiff.changed_paths
-    next_tasks TEXT NOT NULL DEFAULT '[]',      -- JSON list of follow-up suggestions; never auto-created
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_run_outcomes_task ON run_outcomes(task_id);
+
+-- Follow-up suggestions an agent reported with ``ntasker finish --next``, one
+-- row each, kept until the user decides: ``open`` -> ``accepted`` (``task_id``
+-- = the task created from it) or ``rejected``. No FK on the task ids: the row,
+-- its text and its source stay when the source or the created task is
+-- deleted. ``outcome_id``: the fasttrack run that reported it (NULL for a plain
+-- task's finish). ``decided_by``: ui | cli | api. See ntasker.followups.
+CREATE TABLE IF NOT EXISTS followups (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    source_task_id INTEGER NOT NULL,
+    source_title TEXT NOT NULL,
+    project TEXT,
+    outcome_id INTEGER REFERENCES run_outcomes(id) ON DELETE SET NULL,
+    text TEXT NOT NULL,
+    state TEXT NOT NULL DEFAULT 'open',          -- open | accepted | rejected
+    task_id INTEGER,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    decided_at TEXT,
+    decided_by TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_followups_state ON followups(state);
+CREATE INDEX IF NOT EXISTS idx_followups_source ON followups(source_task_id);
+CREATE INDEX IF NOT EXISTS idx_followups_outcome ON followups(outcome_id);
 
 -- Git worktrees tasks run in (see ntasker.worktrees). Path and branch are
 -- derived from the id. ``state``: active | kept | merging | discarding |
@@ -506,6 +528,24 @@ def init_db(path: Path | None = None) -> None:
                 conn.execute("DELETE FROM settings WHERE key = 'hidden_projects'")
         except sqlite3.OperationalError:
             pass
+        # v3.23 follow-ups: the run log's JSON ``next_tasks`` list becomes one
+        # open ``followups`` row per suggestion, then the column goes -- so this
+        # runs exactly once. Pre-v3.23 suggestions of plain tasks were never
+        # stored; nothing to migrate for them.
+        cols = [row[1] for row in conn.execute("PRAGMA table_info(run_outcomes)").fetchall()]
+        if "next_tasks" in cols:
+            for o in conn.execute(
+                "SELECT id, task_id, title, project, next_tasks, created_at FROM run_outcomes "
+                "WHERE task_id IS NOT NULL ORDER BY id"
+            ).fetchall():
+                for text in _json_list(o[4]):
+                    if text.strip():
+                        conn.execute(
+                            "INSERT INTO followups (source_task_id, source_title, project, "
+                            "outcome_id, text, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                            (o[1], o[2], o[3], o[0], text.strip(), o[5]),
+                        )
+            conn.execute("ALTER TABLE run_outcomes DROP COLUMN next_tasks")
         # Plugin tables + migrations -- additive, and run for disabled plugins
         # too so a toggle never loses data. Lazy import: plugins pull in
         # ``settings``, which imports this module.
@@ -655,7 +695,6 @@ def insert_outcome(
     report: str | None = None,
     commit_sha: str | None = None,
     files: list[str] | tuple[str, ...] = (),
-    next_tasks: list[str] | tuple[str, ...] = (),
 ) -> int:
     """Append a ``run_outcomes`` row for ``task`` and return its id.
 
@@ -668,8 +707,8 @@ def insert_outcome(
     cur = conn.execute(
         """
         INSERT INTO run_outcomes
-            (task_id, title, project, status, summary, report, commit_sha, files_changed, next_tasks)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (task_id, title, project, status, summary, report, commit_sha, files_changed)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             int(task["id"]),
@@ -680,7 +719,6 @@ def insert_outcome(
             report,
             commit_sha,
             json.dumps(list(files)),
-            json.dumps(list(next_tasks)),
         ),
     )
     return int(cur.lastrowid)
@@ -694,8 +732,12 @@ def _json_list(raw: str | None) -> list[str]:
     return [str(x) for x in parsed] if isinstance(parsed, list) else []
 
 
-def row_to_outcome(row: sqlite3.Row) -> dict:
-    """JSON shape of a ``run_outcomes`` row (``commit_sha`` -> ``commit``)."""
+def row_to_outcome(row: sqlite3.Row, next_tasks: list[str] | None = None) -> dict:
+    """JSON shape of a ``run_outcomes`` row (``commit_sha`` -> ``commit``).
+
+    ``next_tasks``: the texts of the run's follow-ups (``followups`` rows with
+    this ``outcome_id``, see :func:`ntasker.followups.texts_by_outcome`).
+    """
     return {
         "id": row["id"],
         "task_id": row["task_id"],
@@ -706,7 +748,7 @@ def row_to_outcome(row: sqlite3.Row) -> dict:
         "report": row["report"],
         "commit": row["commit_sha"],
         "files_changed": _json_list(row["files_changed"]),
-        "next_tasks": _json_list(row["next_tasks"]),
+        "next_tasks": next_tasks or [],
         "created_at": row["created_at"],
     }
 

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: ntasker 3.22.0\n"
+"Project-Id-Version: ntasker 3.22.2\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-13 09:34+0100\n"
+"POT-Creation-Date: 2026-11-30 10:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,865 +17,894 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/ntasker/app.py:169 src/ntasker/app.py:815
-#: src/ntasker/templates/index.html:915 src/ntasker/templates/index.html:2281
+#: src/ntasker/app.py:170 src/ntasker/app.py:825
+#: src/ntasker/templates/index.html:922 src/ntasker/templates/index.html:2328
 msgid "Planned"
 msgstr ""
 
-#: src/ntasker/app.py:170 src/ntasker/app.py:814
-#: src/ntasker/templates/index.html:916 src/ntasker/templates/index.html:2282
+#: src/ntasker/app.py:171 src/ntasker/app.py:824
+#: src/ntasker/templates/index.html:923 src/ntasker/templates/index.html:2329
 msgid "In Progress"
 msgstr ""
 
-#: src/ntasker/app.py:171 src/ntasker/app.py:816
-#: src/ntasker/templates/index.html:917 src/ntasker/templates/index.html:2283
+#: src/ntasker/app.py:172 src/ntasker/app.py:826
+#: src/ntasker/templates/index.html:924 src/ntasker/templates/index.html:2330
 msgid "Review"
 msgstr ""
 
-#: src/ntasker/app.py:178 src/ntasker/app.py:817
-#: src/ntasker/templates/index.html:923 src/ntasker/templates/index.html:2289
+#: src/ntasker/app.py:179 src/ntasker/app.py:827
+#: src/ntasker/templates/index.html:930 src/ntasker/templates/index.html:2336
 msgid "Critical"
 msgstr ""
 
-#: src/ntasker/app.py:179 src/ntasker/app.py:818
-#: src/ntasker/templates/index.html:924 src/ntasker/templates/index.html:2290
+#: src/ntasker/app.py:180 src/ntasker/app.py:828
+#: src/ntasker/templates/index.html:931 src/ntasker/templates/index.html:2337
 msgid "High"
 msgstr ""
 
-#: src/ntasker/app.py:180 src/ntasker/app.py:819
-#: src/ntasker/templates/index.html:925 src/ntasker/templates/index.html:2291
+#: src/ntasker/app.py:181 src/ntasker/app.py:829
+#: src/ntasker/templates/index.html:932 src/ntasker/templates/index.html:2338
 #: src/ntasker/templates/settings.html:438
 msgid "Normal"
 msgstr ""
 
-#: src/ntasker/app.py:181 src/ntasker/app.py:820
-#: src/ntasker/templates/index.html:926 src/ntasker/templates/index.html:2292
+#: src/ntasker/app.py:182 src/ntasker/app.py:830
+#: src/ntasker/templates/index.html:933 src/ntasker/templates/index.html:2339
 msgid "Low"
 msgstr ""
 
-#: src/ntasker/app.py:486 src/ntasker/templates/index.html:455
+#: src/ntasker/app.py:488 src/ntasker/templates/index.html:455
 #: src/ntasker/templates/settings.html:191
 msgid "Projects"
 msgstr ""
 
-#: src/ntasker/app.py:487
+#: src/ntasker/app.py:489
 msgid "Select all"
 msgstr ""
 
-#: src/ntasker/app.py:488
+#: src/ntasker/app.py:490
 msgid "Deselect all"
 msgstr ""
 
-#: src/ntasker/app.py:489 src/ntasker/templates/index.html:505
+#: src/ntasker/app.py:491 src/ntasker/templates/index.html:505
 msgid "No filter active -- all tasks visible."
 msgstr ""
 
-#: src/ntasker/app.py:490
+#: src/ntasker/app.py:492
 msgid "Cross-project"
 msgstr ""
 
-#: src/ntasker/app.py:491
+#: src/ntasker/app.py:493
 msgid "Misc"
 msgstr ""
 
-#: src/ntasker/app.py:492
+#: src/ntasker/app.py:494
 msgid "One-off questions that belong to no project"
 msgstr ""
 
-#: src/ntasker/app.py:493 src/ntasker/templates/index.html:569
+#: src/ntasker/app.py:495 src/ntasker/templates/index.html:569
 msgid "No project symlinks found."
 msgstr ""
 
-#: src/ntasker/app.py:495 src/ntasker/templates/index.html:609
+#: src/ntasker/app.py:497 src/ntasker/templates/index.html:609
 msgid "Phases"
 msgstr ""
 
-#: src/ntasker/app.py:496
+#: src/ntasker/app.py:498
 msgid "Clear phase filter"
 msgstr ""
 
-#: src/ntasker/app.py:497
+#: src/ntasker/app.py:499
 msgid "Tasks without a project"
 msgstr ""
 
-#: src/ntasker/app.py:499 src/ntasker/cli.py:124
-#: src/ntasker/templates/index.html:576 src/ntasker/templates/index.html:921
-#: src/ntasker/templates/index.html:2287
+#: src/ntasker/app.py:501 src/ntasker/cli.py:124
+#: src/ntasker/templates/index.html:576 src/ntasker/templates/index.html:928
+#: src/ntasker/templates/index.html:2334
 msgid "Priority"
 msgstr ""
 
-#: src/ntasker/app.py:500
+#: src/ntasker/app.py:502
 msgid "Clear priority filter"
 msgstr ""
 
-#: src/ntasker/app.py:502 src/ntasker/cli.py:127
-#: src/ntasker/templates/index.html:643 src/ntasker/templates/index.html:952
-#: src/ntasker/templates/index.html:2343 src/ntasker/templates/tags.html:47
+#: src/ntasker/app.py:504 src/ntasker/cli.py:127
+#: src/ntasker/templates/index.html:643 src/ntasker/templates/index.html:959
+#: src/ntasker/templates/index.html:2390 src/ntasker/templates/tags.html:47
 msgid "Tags"
 msgstr ""
 
-#: src/ntasker/app.py:503
+#: src/ntasker/app.py:505
 msgid "Clear tag filter"
 msgstr ""
 
-#: src/ntasker/app.py:504 src/ntasker/templates/tags.html:54
+#: src/ntasker/app.py:506 src/ntasker/templates/tags.html:54
 msgid "Clean up tags"
 msgstr ""
 
-#: src/ntasker/app.py:505
+#: src/ntasker/app.py:507
 msgid "Remove unused tags"
 msgstr ""
 
-#: src/ntasker/app.py:506 src/ntasker/app.py:1114
+#: src/ntasker/app.py:508 src/ntasker/app.py:1124
 #: src/ntasker/templates/tags.html:6 src/ntasker/templates/tags.html:38
 msgid "Manage tags"
 msgstr ""
 
-#: src/ntasker/app.py:508 src/ntasker/app.py:938
+#: src/ntasker/app.py:510 src/ntasker/app.py:948
 #: src/ntasker/templates/settings.html:6
 #: src/ntasker/templates/settings.html:115
 msgid "Settings"
 msgstr ""
 
-#: src/ntasker/app.py:509
+#: src/ntasker/app.py:511
 msgid "Light mode"
 msgstr ""
 
-#: src/ntasker/app.py:510
+#: src/ntasker/app.py:512
 msgid "Dark mode"
 msgstr ""
 
-#: src/ntasker/app.py:511 src/ntasker/app.py:1145
+#: src/ntasker/app.py:513 src/ntasker/app.py:1155
 #: src/ntasker/templates/info.html:6 src/ntasker/templates/info.html:38
 msgid "Info"
 msgstr ""
 
-#: src/ntasker/app.py:512
+#: src/ntasker/app.py:514
 msgid "Update available"
 msgstr ""
 
-#: src/ntasker/app.py:513
+#: src/ntasker/app.py:515
 msgid "Check for updates"
 msgstr ""
 
-#: src/ntasker/app.py:514
+#: src/ntasker/app.py:516
 msgid "Install update"
 msgstr ""
 
-#: src/ntasker/app.py:515
+#: src/ntasker/app.py:517
 #, python-brace-format
 msgid "Version {latest} is available (you are running {current})."
 msgstr ""
 
-#: src/ntasker/app.py:516
+#: src/ntasker/app.py:518
 msgid "Installing update..."
 msgstr ""
 
-#: src/ntasker/app.py:517
+#: src/ntasker/app.py:519
 msgid "Update installed -- restarting the server..."
 msgstr ""
 
-#: src/ntasker/app.py:518
+#: src/ntasker/app.py:520
 msgid "Update installed -- restart nTasker to use the new version."
 msgstr ""
 
-#: src/ntasker/app.py:520
+#: src/ntasker/app.py:522
 #, python-brace-format
 msgid ""
 "Update blocked -- {n} task session(s) still running. The restart would "
 "interrupt them; finish them first."
 msgstr ""
 
-#: src/ntasker/app.py:523
+#: src/ntasker/app.py:525
 msgid "Settings need your attention"
 msgstr ""
 
-#: src/ntasker/app.py:524
+#: src/ntasker/app.py:526
 msgid "Source on GitHub"
 msgstr ""
 
-#: src/ntasker/app.py:525 src/ntasker/templates/info.html:144
+#: src/ntasker/app.py:527 src/ntasker/templates/info.html:144
 msgid "Buy me a coffee"
 msgstr ""
 
-#: src/ntasker/app.py:527
+#: src/ntasker/app.py:529
 #, python-brace-format
 msgid ""
 "nTasker was updated to v{version} -- reload the page to use the new "
 "version."
 msgstr ""
 
-#: src/ntasker/app.py:529
+#: src/ntasker/app.py:531
 msgid "Reload page"
 msgstr ""
 
-#: src/ntasker/app.py:531 src/ntasker/app.py:532
+#: src/ntasker/app.py:533 src/ntasker/app.py:534
 msgid "Task list"
 msgstr ""
 
-#: src/ntasker/app.py:533
+#: src/ntasker/app.py:535
 msgid "Kanban"
 msgstr ""
 
-#: src/ntasker/app.py:534
+#: src/ntasker/app.py:536
 msgid "Sort by priority"
 msgstr ""
 
-#: src/ntasker/app.py:535
+#: src/ntasker/app.py:537
 msgid "Restore the default priority order (discards manual drag order)"
 msgstr ""
 
-#: src/ntasker/app.py:537 src/ntasker/app.py:867
-#: src/ntasker/templates/index.html:1591
+#: src/ntasker/app.py:539 src/ntasker/app.py:877
+#: src/ntasker/templates/index.html:1625
 msgid "Done"
 msgstr ""
 
-#: src/ntasker/app.py:538
+#: src/ntasker/app.py:540
 msgid "(empty)"
 msgstr ""
 
-#: src/ntasker/app.py:539
+#: src/ntasker/app.py:541
 msgid "Drag to reorder"
 msgstr ""
 
-#: src/ntasker/app.py:540
+#: src/ntasker/app.py:542
 msgid "Expand done column"
 msgstr ""
 
-#: src/ntasker/app.py:541
+#: src/ntasker/app.py:543
 msgid "Collapse done column"
 msgstr ""
 
-#: src/ntasker/app.py:543 src/ntasker/templates/settings.html:317
+#: src/ntasker/app.py:545 src/ntasker/templates/settings.html:317
 msgid "Queue"
 msgstr ""
 
-#: src/ntasker/app.py:544
+#: src/ntasker/app.py:546
 msgid "Resume queue"
 msgstr ""
 
-#: src/ntasker/app.py:545
+#: src/ntasker/app.py:547
 msgid "Pause queue"
 msgstr ""
 
-#: src/ntasker/app.py:547
+#: src/ntasker/app.py:549
 msgid "Resume: start the next task per project as soon as its lane is free."
 msgstr ""
 
-#: src/ntasker/app.py:550
+#: src/ntasker/app.py:552
 msgid "Stop starting new tasks. A task already running keeps going."
 msgstr ""
 
-#: src/ntasker/app.py:552
+#: src/ntasker/app.py:554
 msgid "Empty. Press a task's run button or drop a card here to queue it."
 msgstr ""
 
-#: src/ntasker/app.py:553
+#: src/ntasker/app.py:555
 msgid "Plan queue"
 msgstr ""
 
-#: src/ntasker/app.py:555
+#: src/ntasker/app.py:557
 msgid ""
 "Pick tasks, then let an agent plan them: it records how they depend on "
 "each other, sets the run order and starts the queue. It plans only -- the"
 " queue does the work."
 msgstr ""
 
-#: src/ntasker/app.py:559
+#: src/ntasker/app.py:561
 msgid "Tick the tasks the planner should order"
 msgstr ""
 
-#: src/ntasker/app.py:560
+#: src/ntasker/app.py:562
 #, python-brace-format
 msgid "Plan {n} selected"
 msgstr ""
 
-#: src/ntasker/app.py:561
+#: src/ntasker/app.py:563
 msgid "Queue planner started -- watch it in its session."
 msgstr ""
 
-#: src/ntasker/app.py:562 src/ntasker/app.py:1009
+#: src/ntasker/app.py:564 src/ntasker/app.py:1019
 msgid "Run"
 msgstr ""
 
-#: src/ntasker/app.py:563
+#: src/ntasker/app.py:565
 msgid "Start now -- do not wait for the project to be free"
 msgstr ""
 
-#: src/ntasker/app.py:564
+#: src/ntasker/app.py:566
 #, python-brace-format
 msgid "Task #{id} starts now, next to what is already running."
 msgstr ""
 
-#: src/ntasker/app.py:565
+#: src/ntasker/app.py:567
 #, python-brace-format
 msgid "Task #{id} queued -- it starts as soon as its project is free."
 msgstr ""
 
-#: src/ntasker/app.py:566
+#: src/ntasker/app.py:568
 msgid "Paused -- press Resume to work through these."
 msgstr ""
 
-#: src/ntasker/app.py:567
-msgid "Running one task per project, top down."
-msgstr ""
-
-#: src/ntasker/app.py:568
-#, python-brace-format
-msgid "Position {n} in the queue"
-msgstr ""
-
 #: src/ntasker/app.py:569
-msgid "Remove from queue"
+msgid "Running one task per project, top down."
 msgstr ""
 
 #: src/ntasker/app.py:570
 #, python-brace-format
-msgid "Queued at position {n}"
+msgid "Position {n} in the queue"
 msgstr ""
 
 #: src/ntasker/app.py:571
-msgid "Skipped while a dependency is still open."
+msgid "Remove from queue"
 msgstr ""
 
 #: src/ntasker/app.py:572
-msgid "Skipped -- this task's agent is not installed."
+#, python-brace-format
+msgid "Queued at position {n}"
+msgstr ""
+
+#: src/ntasker/app.py:573
+msgid "Skipped while a dependency is still open."
 msgstr ""
 
 #: src/ntasker/app.py:574
+msgid "Skipped -- this task's agent is not installed."
+msgstr ""
+
+#: src/ntasker/app.py:576
 msgid ""
 "Session ended before the task was done -- check the task, then remove it,"
 " run it again or resume its session."
 msgstr ""
 
-#: src/ntasker/app.py:577
+#: src/ntasker/app.py:579
 msgid "ended"
 msgstr ""
 
-#: src/ntasker/app.py:578
+#: src/ntasker/app.py:580
 msgid "Waiting -- another task's session holds one of its directories."
 msgstr ""
 
-#: src/ntasker/app.py:579
+#: src/ntasker/app.py:581
 msgid "Waiting -- a directory it holds has uncommitted changes."
 msgstr ""
 
-#: src/ntasker/app.py:580
+#: src/ntasker/app.py:582
 msgid "Waiting -- the usage limit resets at"
 msgstr ""
 
-#: src/ntasker/app.py:582 src/ntasker/templates/index.html:1054
-#: src/ntasker/templates/index.html:2439
+#: src/ntasker/app.py:584 src/ntasker/templates/index.html:1061
+#: src/ntasker/templates/index.html:2486
 msgid "Also locks"
 msgstr ""
 
-#: src/ntasker/app.py:583
+#: src/ntasker/app.py:585
 msgid "project name, Enter"
 msgstr ""
 
-#: src/ntasker/app.py:584
+#: src/ntasker/app.py:586
 msgid "Remove lock"
 msgstr ""
 
-#: src/ntasker/app.py:585
+#: src/ntasker/app.py:587
 msgid "Also locks the directories of:"
 msgstr ""
 
-#: src/ntasker/app.py:586
+#: src/ntasker/app.py:588
 msgid "Draft -- never started. Untick Draft to run it."
 msgstr ""
 
-#: src/ntasker/app.py:587
+#: src/ntasker/app.py:589
 msgid "Draft: never started by anyone"
 msgstr ""
 
-#: src/ntasker/app.py:588
+#: src/ntasker/app.py:590
 msgid "Fasttrack: the agent commits and finishes the task itself"
 msgstr ""
 
-#: src/ntasker/app.py:589
+#: src/ntasker/app.py:591
 msgid "Paused until"
 msgstr ""
 
-#: src/ntasker/app.py:590
+#: src/ntasker/app.py:592
 msgid ""
 "A usage limit stopped the session -- nTasker continues it once the limit "
 "has reset"
 msgstr ""
 
-#: src/ntasker/app.py:591
+#: src/ntasker/app.py:593
 msgid "A failed fasttrack run leaves the queue instead of blocking it"
 msgstr ""
 
-#: src/ntasker/app.py:592
+#: src/ntasker/app.py:594
 msgid "Mark as fasttrack"
 msgstr ""
 
-#: src/ntasker/app.py:593
+#: src/ntasker/app.py:595
 msgid "Remove fasttrack"
 msgstr ""
 
-#: src/ntasker/app.py:595
+#: src/ntasker/app.py:597
 msgid "Runs in this git worktree, in parallel to the project's other runs"
 msgstr ""
 
-#: src/ntasker/app.py:596
+#: src/ntasker/app.py:598
 msgid "New worktree"
 msgstr ""
 
-#: src/ntasker/app.py:597
+#: src/ntasker/app.py:599
 msgid ""
 "Run this task in a git worktree on its own branch, in parallel to other "
 "runs"
 msgstr ""
 
-#: src/ntasker/app.py:598
+#: src/ntasker/app.py:600
 #, python-brace-format
 msgid "Join {branch} ({tasks})"
 msgstr ""
 
-#: src/ntasker/app.py:599
+#: src/ntasker/app.py:601
 msgid "Leave worktree"
 msgstr ""
 
-#: src/ntasker/app.py:600
+#: src/ntasker/app.py:602
 msgid "Decide worktree"
 msgstr ""
 
-#: src/ntasker/app.py:601
+#: src/ntasker/app.py:603
 msgid "Worktrees"
 msgstr ""
 
-#: src/ntasker/app.py:602
+#: src/ntasker/app.py:604
 msgid "Git worktrees -- a finished one waits for your decision"
 msgstr ""
 
-#: src/ntasker/app.py:603
+#: src/ntasker/app.py:605
 msgid "decision pending"
 msgstr ""
 
-#: src/ntasker/app.py:604
+#: src/ntasker/app.py:606
 msgid "in use"
 msgstr ""
 
-#: src/ntasker/app.py:605
+#: src/ntasker/app.py:607
 msgid "kept"
 msgstr ""
 
-#: src/ntasker/app.py:606
+#: src/ntasker/app.py:608
 #, python-brace-format
 msgid "merging in #{id}"
 msgstr ""
 
-#: src/ntasker/app.py:607
+#: src/ntasker/app.py:609
 msgid "being discarded"
 msgstr ""
 
-#: src/ntasker/app.py:608 src/ntasker/cli.py:136
+#: src/ntasker/app.py:610 src/ntasker/cli.py:136
 msgid "Worktree"
 msgstr ""
 
-#: src/ntasker/app.py:609
+#: src/ntasker/app.py:611
 #, python-brace-format
 msgid "{project} -- {commits} commit(s) on top of {base}"
 msgstr ""
 
-#: src/ntasker/app.py:610
+#: src/ntasker/app.py:612
 msgid ""
 "Uncommitted changes in the worktree -- discard drops them, merge hands "
 "them to an agent"
 msgstr ""
 
-#: src/ntasker/app.py:611
+#: src/ntasker/app.py:613
 msgid "Merge and remove"
 msgstr ""
 
-#: src/ntasker/app.py:612
+#: src/ntasker/app.py:614
 msgid "Merge into the project; if that is not clean, an agent run does it"
 msgstr ""
 
-#: src/ntasker/app.py:613
+#: src/ntasker/app.py:615
 msgid "Keep for now"
 msgstr ""
 
-#: src/ntasker/app.py:614
+#: src/ntasker/app.py:616
 msgid "For rework or a follow-up task that joins this worktree"
 msgstr ""
 
-#: src/ntasker/app.py:615 src/ntasker/app.py:642
+#: src/ntasker/app.py:617 src/ntasker/app.py:652
 msgid "Discard"
-msgstr ""
-
-#: src/ntasker/app.py:616
-#, python-brace-format
-msgid "{branch} merged and removed"
-msgstr ""
-
-#: src/ntasker/app.py:617
-#, python-brace-format
-msgid "{branch} kept"
 msgstr ""
 
 #: src/ntasker/app.py:618
 #, python-brace-format
-msgid "{branch} needs an agent to merge -- task #{id} queued"
+msgid "{branch} merged and removed"
 msgstr ""
 
 #: src/ntasker/app.py:619
 #, python-brace-format
-msgid "{branch} will be discarded"
+msgid "{branch} kept"
 msgstr ""
 
-#: src/ntasker/app.py:620 src/ntasker/templates/index.html:1105
-msgid "Park as a draft"
+#: src/ntasker/app.py:620
+#, python-brace-format
+msgid "{branch} needs an agent to merge -- task #{id} queued"
 msgstr ""
 
 #: src/ntasker/app.py:621
-msgid "Unpark draft"
+#, python-brace-format
+msgid "{branch} will be discarded"
 msgstr ""
 
-#: src/ntasker/app.py:622
-msgid "Run log"
+#: src/ntasker/app.py:622 src/ntasker/templates/index.html:1112
+msgid "Park as a draft"
 msgstr ""
 
 #: src/ntasker/app.py:623
-msgid "Acknowledge and remove"
+msgid "Unpark draft"
 msgstr ""
 
 #: src/ntasker/app.py:624
-msgid "Finished"
+msgid "Run log"
 msgstr ""
 
 #: src/ntasker/app.py:625
-msgid "Failed"
+msgid "Acknowledge and remove"
 msgstr ""
 
-#: src/ntasker/app.py:626 src/ntasker/app.py:829
-msgid "Blocked"
+#: src/ntasker/app.py:626
+msgid "Finished"
 msgstr ""
 
 #: src/ntasker/app.py:627
-msgid "Session ended without a result"
+msgid "Failed"
 msgstr ""
 
-#: src/ntasker/app.py:628
-msgid "Paused by the usage limit -- continues after the reset"
+#: src/ntasker/app.py:628 src/ntasker/app.py:839
+msgid "Blocked"
 msgstr ""
 
 #: src/ntasker/app.py:629
-msgid "Create a task from this suggestion"
+msgid "Session ended without a result"
 msgstr ""
 
 #: src/ntasker/app.py:630
-#, python-brace-format
-msgid "Follow-up of #{id} {title}"
+msgid "Paused by the usage limit -- continues after the reset"
 msgstr ""
 
 #: src/ntasker/app.py:632
-msgid "Drop an idea -- \"project: ...\" picks the project -- Ctrl+K"
+msgid "Follow-ups"
 msgstr ""
 
 #: src/ntasker/app.py:633
-msgid "Stored -- the inbox triages it"
+msgid "Create task"
 msgstr ""
 
 #: src/ntasker/app.py:634
-msgid "Could not store the note"
+msgid "Reject"
 msgstr ""
 
 #: src/ntasker/app.py:635
-msgid "Answer or correction -- Enter re-triages"
+msgid "Follow-up rejected"
 msgstr ""
 
 #: src/ntasker/app.py:636
-msgid "Re-triaging with your answer..."
+#, python-brace-format
+msgid "Creating a task from follow-up #{id}"
 msgstr ""
 
 #: src/ntasker/app.py:637
-msgid "Triaging..."
+msgid "Create a plain task instead"
 msgstr ""
 
 #: src/ntasker/app.py:638
-msgid "Triage failed"
+msgid "open"
 msgstr ""
 
 #: src/ntasker/app.py:639
-msgid "Retry"
+#, python-brace-format
+msgid "task #{id} created"
 msgstr ""
 
 #: src/ntasker/app.py:640
-msgid "Accept"
+msgid "rejected"
 msgstr ""
 
-#: src/ntasker/app.py:641
-msgid "Accept + Run"
+#: src/ntasker/app.py:642
+msgid "Drop an idea -- \"project: ...\" picks the project -- Ctrl+K"
+msgstr ""
+
+#: src/ntasker/app.py:643
+msgid "Stored -- the inbox triages it"
 msgstr ""
 
 #: src/ntasker/app.py:644
+msgid "Could not store the note"
+msgstr ""
+
+#: src/ntasker/app.py:645
+msgid "Answer or correction -- Enter re-triages"
+msgstr ""
+
+#: src/ntasker/app.py:646
+msgid "Re-triaging with your answer..."
+msgstr ""
+
+#: src/ntasker/app.py:647
+msgid "Triaging..."
+msgstr ""
+
+#: src/ntasker/app.py:648
+msgid "Triage failed"
+msgstr ""
+
+#: src/ntasker/app.py:649
+msgid "Retry"
+msgstr ""
+
+#: src/ntasker/app.py:650
+msgid "Accept"
+msgstr ""
+
+#: src/ntasker/app.py:651
+msgid "Accept + Run"
+msgstr ""
+
+#: src/ntasker/app.py:654
 msgid ""
 "Tick the projects the task touches: the first is its project, the rest "
 "become directory locks. None ticked = cross-project."
 msgstr ""
 
-#: src/ntasker/app.py:648
+#: src/ntasker/app.py:658
 msgid "Confidence"
 msgstr ""
 
-#: src/ntasker/app.py:649
+#: src/ntasker/app.py:659
 #, python-brace-format
 msgid "Learning the projects: {done} of {total} summarised"
 msgstr ""
 
-#: src/ntasker/app.py:651
+#: src/ntasker/app.py:661
 msgid ""
 "The triage works already; projects without a summary are only offered by "
 "name."
 msgstr ""
 
-#: src/ntasker/app.py:653
+#: src/ntasker/app.py:663
 msgid "Generated prompt"
 msgstr ""
 
-#: src/ntasker/app.py:654
+#: src/ntasker/app.py:664
 msgid "Summary..."
 msgstr ""
 
-#: src/ntasker/app.py:655
+#: src/ntasker/app.py:665
 msgid "What the inbox triage knows about this project"
 msgstr ""
 
-#: src/ntasker/app.py:656
+#: src/ntasker/app.py:666
 msgid "One paragraph: what this project is and what belongs to it"
 msgstr ""
 
-#: src/ntasker/app.py:657
+#: src/ntasker/app.py:667
 msgid "Regenerate"
 msgstr ""
 
-#: src/ntasker/app.py:658
+#: src/ntasker/app.py:668
 msgid "Could not generate the summary"
 msgstr ""
 
-#: src/ntasker/app.py:661
+#: src/ntasker/app.py:671
 msgid "Show report"
 msgstr ""
 
-#: src/ntasker/app.py:662 src/ntasker/app.py:712
+#: src/ntasker/app.py:672 src/ntasker/app.py:722
 msgid "Report"
 msgstr ""
 
-#: src/ntasker/app.py:663
+#: src/ntasker/app.py:673
 msgid "No report yet."
 msgstr ""
 
-#: src/ntasker/app.py:664
+#: src/ntasker/app.py:674
 #, python-brace-format
 msgid "Written {when}"
 msgstr ""
 
-#: src/ntasker/app.py:665 src/ntasker/app.py:1020
+#: src/ntasker/app.py:675 src/ntasker/app.py:1030
 msgid "Resume session"
 msgstr ""
 
-#: src/ntasker/app.py:667
+#: src/ntasker/app.py:677
 msgid "Show me what you do"
 msgstr ""
 
-#: src/ntasker/app.py:668
+#: src/ntasker/app.py:678
 msgid "Open the live terminal of this run"
 msgstr ""
 
-#: src/ntasker/app.py:669
+#: src/ntasker/app.py:679
 msgid "Conversation"
 msgstr ""
 
-#: src/ntasker/app.py:670
+#: src/ntasker/app.py:680
 msgid "Show the conversation"
 msgstr ""
 
-#: src/ntasker/app.py:671
+#: src/ntasker/app.py:681
 msgid "Split"
 msgstr ""
 
-#: src/ntasker/app.py:672
+#: src/ntasker/app.py:682
 msgid "Conversation and terminal side by side"
 msgstr ""
 
-#: src/ntasker/app.py:673
+#: src/ntasker/app.py:683
 msgid "Prompt"
 msgstr ""
 
-#: src/ntasker/app.py:674
+#: src/ntasker/app.py:684
 msgid "Answer"
 msgstr ""
 
-#: src/ntasker/app.py:675
+#: src/ntasker/app.py:685
 #, python-brace-format
 msgid "Steps: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:676
+#: src/ntasker/app.py:686
 msgid "Working ..."
 msgstr ""
 
-#: src/ntasker/app.py:677
+#: src/ntasker/app.py:687
 msgid "Interrupt"
 msgstr ""
 
-#: src/ntasker/app.py:678
+#: src/ntasker/app.py:688
 msgid "Interrupt the agent (Esc)"
 msgstr ""
 
-#: src/ntasker/app.py:679
+#: src/ntasker/app.py:689
 msgid "Waiting for your next instruction."
 msgstr ""
 
-#: src/ntasker/app.py:680
+#: src/ntasker/app.py:690
 msgid "The session has ended."
 msgstr ""
 
-#: src/ntasker/app.py:681
+#: src/ntasker/app.py:691
 msgid "No conversation yet -- the agent is starting up."
 msgstr ""
 
-#: src/ntasker/app.py:682
+#: src/ntasker/app.py:692
 msgid "No text answer yet."
 msgstr ""
 
-#: src/ntasker/app.py:683
+#: src/ntasker/app.py:693
 msgid "Expand all"
 msgstr ""
 
-#: src/ntasker/app.py:684
+#: src/ntasker/app.py:694
 msgid "Collapse all"
 msgstr ""
 
-#: src/ntasker/app.py:685
+#: src/ntasker/app.py:695
 msgid "Reply to the agent ... (Enter sends, Shift+Enter new line)"
 msgstr ""
 
-#: src/ntasker/app.py:686
+#: src/ntasker/app.py:696
 #, python-brace-format
 msgid "{text}   (Tab accepts)"
 msgstr ""
 
-#: src/ntasker/app.py:687
+#: src/ntasker/app.py:697
 msgid "Send"
 msgstr ""
 
-#: src/ntasker/app.py:688
+#: src/ntasker/app.py:698
 msgid "Copy code"
 msgstr ""
 
-#: src/ntasker/app.py:689
+#: src/ntasker/app.py:699
 msgid "Code copied"
 msgstr ""
 
-#: src/ntasker/app.py:690
+#: src/ntasker/app.py:700
 msgid "Run in the terminal"
 msgstr ""
 
-#: src/ntasker/app.py:691
+#: src/ntasker/app.py:701
 msgid "Command sent to the terminal"
 msgstr ""
 
-#: src/ntasker/app.py:692
+#: src/ntasker/app.py:702
 msgid "No live session -- the command cannot run."
 msgstr ""
 
-#: src/ntasker/app.py:693
+#: src/ntasker/app.py:703
 msgid "The agent is busy -- run the command once its turn is over."
 msgstr ""
 
-#: src/ntasker/app.py:694
+#: src/ntasker/app.py:704
 msgid "More send options"
 msgstr ""
 
-#: src/ntasker/app.py:695
+#: src/ntasker/app.py:705
 msgid "Send using fresh context"
 msgstr ""
 
-#: src/ntasker/app.py:696
+#: src/ntasker/app.py:706
 msgid ""
 "Clear the conversation context first, then send the message into the "
 "fresh one"
 msgstr ""
 
-#: src/ntasker/app.py:697
+#: src/ntasker/app.py:707
 msgid "Remove attachment"
 msgstr ""
 
-#: src/ntasker/app.py:698
+#: src/ntasker/app.py:708
 msgid "Waiting -- goes in as soon as the agent can take it"
 msgstr ""
 
-#: src/ntasker/app.py:699
+#: src/ntasker/app.py:709
 msgid "Send now"
 msgstr ""
 
-#: src/ntasker/app.py:700
+#: src/ntasker/app.py:710
 msgid "Hand it to the agent right away -- it takes it in at its next step"
 msgstr ""
 
-#: src/ntasker/app.py:701
+#: src/ntasker/app.py:711
 msgid "Handed over"
 msgstr ""
 
-#: src/ntasker/app.py:702
+#: src/ntasker/app.py:712
 msgid "Remove from the queue"
 msgstr ""
 
-#: src/ntasker/app.py:703
+#: src/ntasker/app.py:713
 msgid "Fresh context"
 msgstr ""
 
-#: src/ntasker/app.py:704
+#: src/ntasker/app.py:714
 #, python-brace-format
 msgid "Attachments: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:705
+#: src/ntasker/app.py:715
 msgid "Sent while it worked"
 msgstr ""
 
-#: src/ntasker/app.py:706
+#: src/ntasker/app.py:716
 #, python-brace-format
 msgid "Message from {name}"
 msgstr ""
 
-#: src/ntasker/app.py:707
+#: src/ntasker/app.py:717
 #, python-brace-format
 msgid "Message to {name}"
 msgstr ""
 
-#: src/ntasker/app.py:708
+#: src/ntasker/app.py:718
 #, python-brace-format
 msgid "Waits for {name}"
 msgstr ""
 
-#: src/ntasker/app.py:709
+#: src/ntasker/app.py:719
 msgid "Run views"
 msgstr ""
 
-#: src/ntasker/app.py:710
+#: src/ntasker/app.py:720
 msgid "Terminal"
 msgstr ""
 
-#: src/ntasker/app.py:711
+#: src/ntasker/app.py:721
 msgid "Show the report beside the current view"
 msgstr ""
 
-#: src/ntasker/app.py:714
+#: src/ntasker/app.py:724
 msgid ""
 "The conversation went on after this report -- it may be out of date until"
 " the agent rewrites it."
 msgstr ""
 
-#: src/ntasker/app.py:716
+#: src/ntasker/app.py:726
 msgid "Update report"
 msgstr ""
 
-#: src/ntasker/app.py:718
+#: src/ntasker/app.py:728
 #, python-brace-format
 msgid ""
 "Rewrite the report for task #{id} so it covers everything done in this "
@@ -883,1558 +912,1573 @@ msgid ""
 "report on stdin. Do not change the task's phase or status."
 msgstr ""
 
-#: src/ntasker/app.py:723
+#: src/ntasker/app.py:733
 msgid "Usage limit reached"
 msgstr ""
 
-#: src/ntasker/app.py:725
+#: src/ntasker/app.py:735
 msgid ""
 "The agent cannot go on until the limit resets. Reply then to continue, or"
 " switch the model in the terminal."
 msgstr ""
 
-#: src/ntasker/app.py:727
+#: src/ntasker/app.py:737
 msgid "nTasker tells the agent to continue at"
 msgstr ""
 
-#: src/ntasker/app.py:728
+#: src/ntasker/app.py:738
 msgid "Not logged in"
 msgstr ""
 
-#: src/ntasker/app.py:729
+#: src/ntasker/app.py:739
 msgid "Open the terminal and run /login, then send your instruction again."
 msgstr ""
 
-#: src/ntasker/app.py:730
+#: src/ntasker/app.py:740
 msgid "Billing problem"
 msgstr ""
 
-#: src/ntasker/app.py:731
+#: src/ntasker/app.py:741
 msgid "Check the account's credit or plan, then send your instruction again."
 msgstr ""
 
-#: src/ntasker/app.py:732
+#: src/ntasker/app.py:742
 msgid "The agent cannot reach the model"
 msgstr ""
 
-#: src/ntasker/app.py:733
+#: src/ntasker/app.py:743
 msgid "Check the network connection, then reply to try again."
 msgstr ""
 
-#: src/ntasker/app.py:734 src/ntasker/app.py:917
+#: src/ntasker/app.py:744 src/ntasker/app.py:927
 msgid "Task"
 msgstr ""
 
-#: src/ntasker/app.py:735
+#: src/ntasker/app.py:745
 msgid "Result"
 msgstr ""
 
-#: src/ntasker/app.py:736
+#: src/ntasker/app.py:746
 msgid "Current state"
 msgstr ""
 
-#: src/ntasker/app.py:737
+#: src/ntasker/app.py:747
 #, python-brace-format
 msgid "Progress notes: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:738
+#: src/ntasker/app.py:748
 msgid "Edited:"
 msgstr ""
 
-#: src/ntasker/app.py:739
+#: src/ntasker/app.py:749
 #, python-brace-format
 msgid "Show the changes to {file}"
 msgstr ""
 
-#: src/ntasker/app.py:740
+#: src/ntasker/app.py:750
 #, python-brace-format
 msgid "{n} tokens"
 msgstr ""
 
-#: src/ntasker/app.py:741
+#: src/ntasker/app.py:751
 #, python-brace-format
 msgid "Context {pct} % / {limit}"
 msgstr ""
 
-#: src/ntasker/app.py:742
+#: src/ntasker/app.py:752
 #, python-brace-format
 msgid "Context window: {used} of {limit} tokens in use"
 msgstr ""
 
-#: src/ntasker/app.py:743
+#: src/ntasker/app.py:753
 #, python-brace-format
 msgid "in {input} (+{cached} cache) / out {output}"
 msgstr ""
 
-#: src/ntasker/app.py:744
+#: src/ntasker/app.py:754
 #, python-brace-format
 msgid "in {input} / out {output}"
 msgstr ""
 
-#: src/ntasker/app.py:745
+#: src/ntasker/app.py:755
 #, python-brace-format
 msgid "Input {input} tokens ({cached} from cache) -- output {output} tokens"
 msgstr ""
 
-#: src/ntasker/app.py:746
+#: src/ntasker/app.py:756
 #, python-brace-format
 msgid "The agent wants to use {tool}."
 msgstr ""
 
-#: src/ntasker/app.py:747
+#: src/ntasker/app.py:757
 msgid ""
 "Allow and Deny answer the dialog in the terminal. For more options open "
 "the terminal."
 msgstr ""
 
-#: src/ntasker/app.py:748 src/ntasker/app.py:756
+#: src/ntasker/app.py:758 src/ntasker/app.py:766
 msgid "Allow"
 msgstr ""
 
-#: src/ntasker/app.py:749
+#: src/ntasker/app.py:759
 msgid "Folder not trusted yet"
 msgstr ""
 
-#: src/ntasker/app.py:750
+#: src/ntasker/app.py:760
 msgid "Trust folder"
 msgstr ""
 
-#: src/ntasker/app.py:751
+#: src/ntasker/app.py:761
 msgid "Exit"
 msgstr ""
 
-#: src/ntasker/app.py:753
+#: src/ntasker/app.py:763
 msgid ""
 "The agent may read, edit and run files in this folder. Only trust your "
 "own code or projects you know."
 msgstr ""
 
-#: src/ntasker/app.py:755
+#: src/ntasker/app.py:765
 msgid "Instructions from outside the project"
 msgstr ""
 
-#: src/ntasker/app.py:757
+#: src/ntasker/app.py:767
 msgid "Ignore"
 msgstr ""
 
-#: src/ntasker/app.py:759
+#: src/ntasker/app.py:769
 msgid ""
 "The project's CLAUDE.md links these files outside the project folder. "
 "Never allow this for projects from third parties."
 msgstr ""
 
-#: src/ntasker/app.py:762
+#: src/ntasker/app.py:772
 msgid "Deny"
 msgstr ""
 
-#: src/ntasker/app.py:763
+#: src/ntasker/app.py:773
 msgid "Answer in the terminal"
 msgstr ""
 
-#: src/ntasker/app.py:765
+#: src/ntasker/app.py:775
 msgid "Decision"
 msgstr ""
 
-#: src/ntasker/app.py:766
+#: src/ntasker/app.py:776
 msgid "Not answered"
 msgstr ""
 
-#: src/ntasker/app.py:767
+#: src/ntasker/app.py:777
 msgid "Something else ..."
 msgstr ""
 
-#: src/ntasker/app.py:768
+#: src/ntasker/app.py:778
 msgid "Send answers"
 msgstr ""
 
-#: src/ntasker/app.py:769
+#: src/ntasker/app.py:779
 msgid ""
 "Your answers go into the dialog in the terminal. To discuss instead, open"
 " the terminal."
 msgstr ""
 
-#: src/ntasker/app.py:770
+#: src/ntasker/app.py:780
 #, python-brace-format
 msgid "Edited: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:771
+#: src/ntasker/app.py:781
 #, python-brace-format
 msgid "Read: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:772
+#: src/ntasker/app.py:782
 #, python-brace-format
 msgid "Commands: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:773
+#: src/ntasker/app.py:783
 #, python-brace-format
 msgid "Searches: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:774
+#: src/ntasker/app.py:784
 #, python-brace-format
 msgid "Web: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:775
+#: src/ntasker/app.py:785
 #, python-brace-format
 msgid "Subagents: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:776
+#: src/ntasker/app.py:786
 #, python-brace-format
 msgid "Skills: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:777
+#: src/ntasker/app.py:787
 #, python-brace-format
 msgid "Questions: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:778
+#: src/ntasker/app.py:788
 #, python-brace-format
 msgid "Other: {n}"
 msgstr ""
 
-#: src/ntasker/app.py:779
+#: src/ntasker/app.py:789
 #, python-brace-format
 msgid "Editing {what}"
 msgstr ""
 
-#: src/ntasker/app.py:780
+#: src/ntasker/app.py:790
 #, python-brace-format
 msgid "Reading {what}"
 msgstr ""
 
-#: src/ntasker/app.py:781
+#: src/ntasker/app.py:791
 #, python-brace-format
 msgid "Running: {what}"
 msgstr ""
 
-#: src/ntasker/app.py:782
+#: src/ntasker/app.py:792
 #, python-brace-format
 msgid "Searching: {what}"
 msgstr ""
 
-#: src/ntasker/app.py:783
+#: src/ntasker/app.py:793
 #, python-brace-format
 msgid "Researching: {what}"
 msgstr ""
 
-#: src/ntasker/app.py:784
+#: src/ntasker/app.py:794
 #, python-brace-format
 msgid "Delegating: {what}"
 msgstr ""
 
-#: src/ntasker/app.py:785
+#: src/ntasker/app.py:795
 #, python-brace-format
 msgid "Loading skill {what}"
 msgstr ""
 
-#: src/ntasker/app.py:786
-msgid "Asking you a question"
-msgstr ""
-
-#: src/ntasker/app.py:787
-#, python-brace-format
-msgid "Using {tool}"
-msgstr ""
-
-#: src/ntasker/app.py:789
-msgid "Diff"
-msgstr ""
-
-#: src/ntasker/app.py:790
-msgid "Show what this run changed"
-msgstr ""
-
-#: src/ntasker/app.py:791
-#, python-brace-format
-msgid "{n} files"
-msgstr ""
-
-#: src/ntasker/app.py:792
-msgid "No changes yet."
-msgstr ""
-
-#: src/ntasker/app.py:793
-msgid "Not a git repository."
-msgstr ""
-
-#: src/ntasker/app.py:794
-msgid "Reload"
-msgstr ""
-
-#: src/ntasker/app.py:795
-#, python-brace-format
-msgid "in {name}"
-msgstr ""
-
 #: src/ntasker/app.py:796
-#, python-brace-format
-msgid "#{a} waits for #{b}"
+msgid "Asking you a question"
 msgstr ""
 
 #: src/ntasker/app.py:797
 #, python-brace-format
-msgid "#{a} now depends on #{b}."
+msgid "Using {tool}"
 msgstr ""
 
-#: src/ntasker/app.py:798 src/ntasker/plugins/voice/__init__.py:88
-msgid "Undo"
+#: src/ntasker/app.py:799
+msgid "Diff"
+msgstr ""
+
+#: src/ntasker/app.py:800
+msgid "Show what this run changed"
 msgstr ""
 
 #: src/ntasker/app.py:801
+#, python-brace-format
+msgid "{n} files"
+msgstr ""
+
+#: src/ntasker/app.py:802
+msgid "No changes yet."
+msgstr ""
+
+#: src/ntasker/app.py:803
+msgid "Not a git repository."
+msgstr ""
+
+#: src/ntasker/app.py:804
+msgid "Reload"
+msgstr ""
+
+#: src/ntasker/app.py:805
+#, python-brace-format
+msgid "in {name}"
+msgstr ""
+
+#: src/ntasker/app.py:806
+#, python-brace-format
+msgid "#{a} waits for #{b}"
+msgstr ""
+
+#: src/ntasker/app.py:807
+#, python-brace-format
+msgid "#{a} now depends on #{b}."
+msgstr ""
+
+#: src/ntasker/app.py:808 src/ntasker/plugins/voice/__init__.py:88
+msgid "Undo"
+msgstr ""
+
+#: src/ntasker/app.py:811
 msgid ""
 "Please configure the projects directory -- otherwise the project list "
 "stays empty."
 msgstr ""
 
-#: src/ntasker/app.py:803
+#: src/ntasker/app.py:813
 msgid "Go to settings"
 msgstr ""
 
-#: src/ntasker/app.py:805 src/ntasker/app.py:2331
+#: src/ntasker/app.py:815 src/ntasker/app.py:2341
 #: src/ntasker/templates/index.html:809
 msgid "New task"
 msgstr ""
 
-#: src/ntasker/app.py:806 src/ntasker/app.py:1042 src/ntasker/cli.py:121
-#: src/ntasker/templates/index.html:854 src/ntasker/templates/index.html:2239
+#: src/ntasker/app.py:816 src/ntasker/app.py:1052 src/ntasker/cli.py:121
+#: src/ntasker/templates/index.html:861 src/ntasker/templates/index.html:2286
 msgid "Project"
 msgstr ""
 
-#: src/ntasker/app.py:807
+#: src/ntasker/app.py:817
 msgid "Project name (leave empty for cross-project)"
 msgstr ""
 
-#: src/ntasker/app.py:808
+#: src/ntasker/app.py:818
 #, python-brace-format
 msgid "New project -- a directory will be created at {path}"
 msgstr ""
 
-#: src/ntasker/app.py:810
+#: src/ntasker/app.py:820
 msgid ""
 "New project -- set a projects directory in the settings to have it "
 "created automatically"
 msgstr ""
 
-#: src/ntasker/app.py:812 src/ntasker/cli.py:123
-#: src/ntasker/templates/index.html:913 src/ntasker/templates/index.html:2279
+#: src/ntasker/app.py:822 src/ntasker/cli.py:123
+#: src/ntasker/templates/index.html:920 src/ntasker/templates/index.html:2326
 msgid "Phase"
 msgstr ""
 
-#: src/ntasker/app.py:813
+#: src/ntasker/app.py:823
 msgid "--"
 msgstr ""
 
-#: src/ntasker/app.py:821 src/ntasker/templates/index.html:823
-#: src/ntasker/templates/index.html:2333
+#: src/ntasker/app.py:831 src/ntasker/templates/index.html:830
+#: src/ntasker/templates/index.html:2380
 msgid "Title"
 msgstr ""
 
-#: src/ntasker/app.py:822
+#: src/ntasker/app.py:832
 msgid "What needs to be done?"
 msgstr ""
 
-#: src/ntasker/app.py:823 src/ntasker/cli.py:152
-#: src/ntasker/templates/index.html:832 src/ntasker/templates/index.html:2337
+#: src/ntasker/app.py:833 src/ntasker/cli.py:152
+#: src/ntasker/templates/index.html:839 src/ntasker/templates/index.html:2384
 msgid "Description"
 msgstr ""
 
-#: src/ntasker/app.py:824
+#: src/ntasker/app.py:834
 msgid "Describe the task in more detail (optional)"
 msgstr ""
 
-#: src/ntasker/app.py:825
+#: src/ntasker/app.py:835
 msgid "Type a tag, Enter to add"
 msgstr ""
 
-#: src/ntasker/app.py:826
+#: src/ntasker/app.py:836
 msgid "Remove tag"
 msgstr ""
 
-#: src/ntasker/app.py:827
+#: src/ntasker/app.py:837
 msgid "Type a task title or #id"
 msgstr ""
 
-#: src/ntasker/app.py:828
+#: src/ntasker/app.py:838
 msgid "Remove dependency"
 msgstr ""
 
-#: src/ntasker/app.py:830
+#: src/ntasker/app.py:840
 msgid "Blocked: a dependency is not done yet."
 msgstr ""
 
-#: src/ntasker/app.py:831
+#: src/ntasker/app.py:841
 msgid "blocked by:"
 msgstr ""
 
-#: src/ntasker/app.py:832 src/ntasker/plugins/workspace/__init__.py:123
-#: src/ntasker/templates/index.html:1124
+#: src/ntasker/app.py:842 src/ntasker/plugins/workspace/__init__.py:123
+#: src/ntasker/templates/index.html:1131
 msgid "Create"
 msgstr ""
 
-#: src/ntasker/app.py:834
+#: src/ntasker/app.py:844
 msgid "Search in title and description..."
 msgstr ""
 
-#: src/ntasker/app.py:835 src/ntasker/templates/index.html:670
+#: src/ntasker/app.py:845 src/ntasker/templates/index.html:670
 #: src/ntasker/templates/tags.html:68
 msgid "Clear search"
 msgstr ""
 
-#: src/ntasker/app.py:836
+#: src/ntasker/app.py:846
 msgid "Show all tasks"
 msgstr ""
 
-#: src/ntasker/app.py:837
+#: src/ntasker/app.py:847
 msgid "Clear search and all filters -- show every task"
 msgstr ""
 
-#: src/ntasker/app.py:839
+#: src/ntasker/app.py:849
 msgid "Restart server"
 msgstr ""
 
-#: src/ntasker/app.py:840
+#: src/ntasker/app.py:850
 msgid "Restarting server..."
 msgstr ""
 
-#: src/ntasker/app.py:841
+#: src/ntasker/app.py:851
 msgid "Restart failed -- the server is not running as a service."
 msgstr ""
 
-#: src/ntasker/app.py:842
+#: src/ntasker/app.py:852
 msgid "Server did not come back in time -- reload manually."
 msgstr ""
 
-#: src/ntasker/app.py:844
+#: src/ntasker/app.py:854
 msgid ""
 "The server never restarted -- the same process is still answering. Check "
 "`ntasker service status`: something else may be holding the port."
 msgstr ""
 
-#: src/ntasker/app.py:848
+#: src/ntasker/app.py:858
 #, python-brace-format
 msgid ""
 "Restart blocked -- {n} task session(s) still running. A restart would "
 "interrupt them; wait until they finish."
 msgstr ""
 
-#: src/ntasker/app.py:852
+#: src/ntasker/app.py:862
 msgid "Clean up database"
 msgstr ""
 
-#: src/ntasker/app.py:853
+#: src/ntasker/app.py:863
 msgid "Cleaning up..."
 msgstr ""
 
-#: src/ntasker/app.py:854
+#: src/ntasker/app.py:864
 #, python-brace-format
 msgid "Database cleaned up -- {freed} freed."
 msgstr ""
 
-#: src/ntasker/app.py:855
+#: src/ntasker/app.py:865
 msgid "Database cleaned up -- already compact."
 msgstr ""
 
-#: src/ntasker/app.py:856
+#: src/ntasker/app.py:866
 msgid "Cleanup failed -- try again."
 msgstr ""
 
-#: src/ntasker/app.py:858 src/ntasker/app.py:958
+#: src/ntasker/app.py:868 src/ntasker/app.py:968
 msgid "Installed"
 msgstr ""
 
-#: src/ntasker/app.py:859
+#: src/ntasker/app.py:869
 msgid "Not installed"
 msgstr ""
 
-#: src/ntasker/app.py:860
+#: src/ntasker/app.py:870
 msgid "Install"
 msgstr ""
 
-#: src/ntasker/app.py:861
+#: src/ntasker/app.py:871
 msgid "Remove"
 msgstr ""
 
-#: src/ntasker/app.py:862
+#: src/ntasker/app.py:872
 msgid "Completion installed -- open a new shell to use it."
 msgstr ""
 
-#: src/ntasker/app.py:863 src/ntasker/cli.py:2735
+#: src/ntasker/app.py:873 src/ntasker/cli.py:2792
 msgid "Completion removed."
 msgstr ""
 
-#: src/ntasker/app.py:864
+#: src/ntasker/app.py:874
 msgid "Could not change the completion setup -- try again."
 msgstr ""
 
-#: src/ntasker/app.py:866 src/ntasker/app.py:1120
-#: src/ntasker/templates/index.html:1586 src/ntasker/templates/tags.html:77
+#: src/ntasker/app.py:876 src/ntasker/app.py:1130
+#: src/ntasker/templates/index.html:1620 src/ntasker/templates/tags.html:77
 msgid "Open"
 msgstr ""
 
-#: src/ntasker/app.py:868 src/ntasker/templates/index.html:1596
+#: src/ntasker/app.py:878 src/ntasker/templates/index.html:1630
 #: src/ntasker/templates/settings.html:198
 msgid "Archive"
 msgstr ""
 
-#: src/ntasker/app.py:870
+#: src/ntasker/app.py:880
 #, python-brace-format
 msgid "Click to copy: #{id}"
 msgstr ""
 
-#: src/ntasker/app.py:871
+#: src/ntasker/app.py:881
 #, python-brace-format
 msgid "Filter: project {name}"
 msgstr ""
 
-#: src/ntasker/app.py:872
+#: src/ntasker/app.py:882
 msgid "Project menu"
 msgstr ""
 
-#: src/ntasker/app.py:873
+#: src/ntasker/app.py:883
 msgid "Hide"
 msgstr ""
 
-#: src/ntasker/app.py:874
+#: src/ntasker/app.py:884
 msgid "Unhide"
 msgstr ""
 
-#: src/ntasker/app.py:875
+#: src/ntasker/app.py:885
 msgid "Delete project"
 msgstr ""
 
-#: src/ntasker/app.py:876
+#: src/ntasker/app.py:886
 msgid "Directory no longer exists"
 msgstr ""
 
-#: src/ntasker/app.py:878
+#: src/ntasker/app.py:888
 #, python-brace-format
 msgid "Project \"{name}\" -- delete its Claude session data permanently?"
 msgstr ""
 
-#: src/ntasker/app.py:881
+#: src/ntasker/app.py:891
 #, python-brace-format
 msgid ""
 "Project \"{name}\" -- delete its Claude session data and {count} task(s) "
 "permanently?"
 msgstr ""
 
-#: src/ntasker/app.py:883
+#: src/ntasker/app.py:893
 msgid "Project deleted."
 msgstr ""
 
-#: src/ntasker/app.py:884
+#: src/ntasker/app.py:894
 msgid "Group..."
 msgstr ""
 
-#: src/ntasker/app.py:886
+#: src/ntasker/app.py:896
 msgid "Projects with the same group name are folded together in the sidebar"
 msgstr ""
 
-#: src/ntasker/app.py:888
+#: src/ntasker/app.py:898
 msgid "Group name -- same name = same group, empty = none"
 msgstr ""
 
-#: src/ntasker/app.py:889
+#: src/ntasker/app.py:899
 msgid "Fold related projects"
 msgstr ""
 
-#: src/ntasker/app.py:890
-msgid "Show related projects"
-msgstr ""
-
-#: src/ntasker/app.py:891
-#, python-brace-format
-msgid "{name} -- related projects, click to unfold"
-msgstr ""
-
-#: src/ntasker/app.py:892
-#, python-brace-format
-msgid "{n} related projects folded, {open} open tasks"
-msgstr ""
-
-#: src/ntasker/app.py:893
-msgid "Select / deselect all projects in this group"
-msgstr ""
-
-#: src/ntasker/app.py:894
-msgid "Filter: cross-project"
-msgstr ""
-
-#: src/ntasker/app.py:895
-msgid "Filter: phase In Progress"
-msgstr ""
-
-#: src/ntasker/app.py:896
-msgid "Filter: phase Planned"
-msgstr ""
-
-#: src/ntasker/app.py:897
-msgid "Filter: phase Review"
-msgstr ""
-
-#: src/ntasker/app.py:898
-msgid "Filter: priority Critical"
-msgstr ""
-
-#: src/ntasker/app.py:899
-msgid "Filter: priority High"
-msgstr ""
-
 #: src/ntasker/app.py:900
-msgid "Filter: priority Low"
+msgid "Show related projects"
 msgstr ""
 
 #: src/ntasker/app.py:901
 #, python-brace-format
-msgid "Filter: tag {name}"
+msgid "{name} -- related projects, click to unfold"
 msgstr ""
 
-#: src/ntasker/app.py:902 src/ntasker/plugins/workspace/__init__.py:119
-msgid "Edit"
+#: src/ntasker/app.py:902
+#, python-brace-format
+msgid "{n} related projects folded, {open} open tasks"
+msgstr ""
+
+#: src/ntasker/app.py:903
+msgid "Select / deselect all projects in this group"
+msgstr ""
+
+#: src/ntasker/app.py:904
+msgid "Filter: cross-project"
 msgstr ""
 
 #: src/ntasker/app.py:905
-msgid "Archive task"
+msgid "Filter: phase In Progress"
 msgstr ""
 
 #: src/ntasker/app.py:906
-msgid "Restore"
+msgid "Filter: phase Planned"
 msgstr ""
 
 #: src/ntasker/app.py:907
-msgid "Delete permanently"
+msgid "Filter: phase Review"
 msgstr ""
 
-#: src/ntasker/app.py:908 src/ntasker/app.py:1142
-#: src/ntasker/plugins/voice/__init__.py:86
-#: src/ntasker/templates/index.html:2491
-msgid "Delete"
+#: src/ntasker/app.py:908
+msgid "Filter: priority Critical"
 msgstr ""
 
-#: src/ntasker/app.py:910 src/ntasker/templates/index.html:1849
-msgid "No tasks"
+#: src/ntasker/app.py:909
+msgid "Filter: priority High"
+msgstr ""
+
+#: src/ntasker/app.py:910
+msgid "Filter: priority Low"
 msgstr ""
 
 #: src/ntasker/app.py:911
-msgid "No matches for the active filters."
+#, python-brace-format
+msgid "Filter: tag {name}"
 msgstr ""
 
-#: src/ntasker/app.py:912
-msgid "All done. Or nothing created yet."
+#: src/ntasker/app.py:912 src/ntasker/plugins/workspace/__init__.py:119
+msgid "Edit"
 msgstr ""
 
-#: src/ntasker/app.py:913
-msgid "Nothing finished yet."
-msgstr ""
-
-#: src/ntasker/app.py:914
-msgid "Archive is empty."
+#: src/ntasker/app.py:915
+msgid "Archive task"
 msgstr ""
 
 #: src/ntasker/app.py:916
+msgid "Restore"
+msgstr ""
+
+#: src/ntasker/app.py:917
+msgid "Delete permanently"
+msgstr ""
+
+#: src/ntasker/app.py:918 src/ntasker/app.py:1152
+#: src/ntasker/plugins/voice/__init__.py:86
+#: src/ntasker/templates/index.html:2538
+msgid "Delete"
+msgstr ""
+
+#: src/ntasker/app.py:920 src/ntasker/templates/index.html:1890
+msgid "No tasks"
+msgstr ""
+
+#: src/ntasker/app.py:921
+msgid "No matches for the active filters."
+msgstr ""
+
+#: src/ntasker/app.py:922
+msgid "All done. Or nothing created yet."
+msgstr ""
+
+#: src/ntasker/app.py:923
+msgid "Nothing finished yet."
+msgstr ""
+
+#: src/ntasker/app.py:924
+msgid "Archive is empty."
+msgstr ""
+
+#: src/ntasker/app.py:926
 msgid "Edit task"
 msgstr ""
 
-#: src/ntasker/app.py:918 src/ntasker/plugins/workspace/__init__.py:102
-#: src/ntasker/templates/index.html:2601 src/ntasker/templates/index.html:2694
+#: src/ntasker/app.py:928 src/ntasker/plugins/workspace/__init__.py:102
+#: src/ntasker/templates/index.html:2648 src/ntasker/templates/index.html:2751
 msgid "Close"
 msgstr ""
 
-#: src/ntasker/app.py:919
+#: src/ntasker/app.py:929
 msgid "Options that differ from their default"
 msgstr ""
 
-#: src/ntasker/app.py:920 src/ntasker/plugins/workspace/__init__.py:122
-#: src/ntasker/templates/index.html:2494 src/ntasker/templates/tags.html:146
+#: src/ntasker/app.py:930 src/ntasker/plugins/workspace/__init__.py:122
+#: src/ntasker/templates/index.html:2541 src/ntasker/templates/tags.html:146
 #: src/ntasker/templates/tags.html:197
 msgid "Cancel"
 msgstr ""
 
-#: src/ntasker/app.py:921 src/ntasker/plugins/workspace/__init__.py:121
-#: src/ntasker/templates/index.html:2498 src/ntasker/templates/tags.html:151
+#: src/ntasker/app.py:931 src/ntasker/plugins/workspace/__init__.py:121
+#: src/ntasker/templates/index.html:2545 src/ntasker/templates/tags.html:151
 msgid "Save"
 msgstr ""
 
-#: src/ntasker/app.py:923
+#: src/ntasker/app.py:933
 msgid "Create failed."
 msgstr ""
 
-#: src/ntasker/app.py:924
+#: src/ntasker/app.py:934
 #, python-brace-format
 msgid "Task #{id} created."
 msgstr ""
 
-#: src/ntasker/app.py:925
+#: src/ntasker/app.py:935
 #, python-brace-format
 msgid "Task #{id} created -- hidden by an active filter."
 msgstr ""
 
-#: src/ntasker/app.py:926 src/ntasker/app.py:1139
+#: src/ntasker/app.py:936 src/ntasker/app.py:1149
 msgid "Delete failed."
 msgstr ""
 
-#: src/ntasker/app.py:927
+#: src/ntasker/app.py:937
 msgid "Save failed."
 msgstr ""
 
-#: src/ntasker/app.py:928
+#: src/ntasker/app.py:938
 msgid "Update failed."
 msgstr ""
 
-#: src/ntasker/app.py:929
+#: src/ntasker/app.py:939
 msgid "Only archived tasks can be deleted."
 msgstr ""
 
-#: src/ntasker/app.py:930
+#: src/ntasker/app.py:940
 #, python-brace-format
 msgid "\"{title}\" -- delete permanently?"
 msgstr ""
 
-#: src/ntasker/app.py:931
+#: src/ntasker/app.py:941
 #, python-brace-format
 msgid "Copied: {text}"
 msgstr ""
 
-#: src/ntasker/app.py:932
+#: src/ntasker/app.py:942
 msgid "Copy failed"
 msgstr ""
 
-#: src/ntasker/app.py:933
+#: src/ntasker/app.py:943
 msgid "Cleanup failed."
 msgstr ""
 
-#: src/ntasker/app.py:934
+#: src/ntasker/app.py:944
 msgid "No unused tags."
 msgstr ""
 
-#: src/ntasker/app.py:935
+#: src/ntasker/app.py:945
 #, python-brace-format
 msgid "{n} unused tags removed: {head}{tail}"
 msgstr ""
 
-#: src/ntasker/app.py:936
+#: src/ntasker/app.py:946
 #, python-brace-format
 msgid ", +{n} more"
 msgstr ""
 
-#: src/ntasker/app.py:939 src/ntasker/templates/_page_header.html:9
+#: src/ntasker/app.py:949 src/ntasker/templates/_page_header.html:9
 msgid "back to tasks"
 msgstr ""
 
-#: src/ntasker/app.py:940 src/ntasker/templates/settings.html:81
+#: src/ntasker/app.py:950 src/ntasker/templates/settings.html:81
 msgid "(not set yet)"
 msgstr ""
 
-#: src/ntasker/app.py:941
+#: src/ntasker/app.py:951
 msgid "Saved."
 msgstr ""
 
-#: src/ntasker/app.py:942
+#: src/ntasker/app.py:952
 msgid "Reset to default."
 msgstr ""
 
-#: src/ntasker/app.py:943
+#: src/ntasker/app.py:953
 #, python-brace-format
 msgid "{on} of {total} on"
 msgstr ""
 
-#: src/ntasker/app.py:944 src/ntasker/settings.py:851
+#: src/ntasker/app.py:954 src/ntasker/settings.py:851
 #: src/ntasker/settings.py:855 src/ntasker/settings.py:859
 #: src/ntasker/settings.py:863 src/ntasker/settings.py:867
 #: src/ntasker/settings.py:871
 msgid "On"
 msgstr ""
 
-#: src/ntasker/app.py:945 src/ntasker/settings.py:852
+#: src/ntasker/app.py:955 src/ntasker/settings.py:852
 #: src/ntasker/settings.py:856 src/ntasker/settings.py:860
 #: src/ntasker/settings.py:864 src/ntasker/settings.py:868
 #: src/ntasker/settings.py:872
 msgid "Off"
 msgstr ""
 
-#: src/ntasker/app.py:946
+#: src/ntasker/app.py:956
 msgid "Reset"
 msgstr ""
 
-#: src/ntasker/app.py:947
+#: src/ntasker/app.py:957
 msgid "Reset to default"
 msgstr ""
 
-#: src/ntasker/app.py:948
+#: src/ntasker/app.py:958
 msgid "AI agent integration"
 msgstr ""
 
-#: src/ntasker/app.py:950
+#: src/ntasker/app.py:960
 msgid ""
 "nTasker ships a skill (SKILL.md) and a /task <id> slash command for each "
 "agent. This shows the install status per agent -- writes go exclusively "
 "through the CLI."
 msgstr ""
 
-#: src/ntasker/app.py:954 src/ntasker/settings.py:812
+#: src/ntasker/app.py:964 src/ntasker/settings.py:812
 msgid "Default agent"
 msgstr ""
 
-#: src/ntasker/app.py:956
+#: src/ntasker/app.py:966
 msgid "Agent new tasks use, and the fallback for any task without one."
 msgstr ""
 
-#: src/ntasker/app.py:959
+#: src/ntasker/app.py:969
 msgid "Package version"
 msgstr ""
 
-#: src/ntasker/app.py:960
+#: src/ntasker/app.py:970
 msgid "Drift"
 msgstr ""
 
-#: src/ntasker/app.py:961
+#: src/ntasker/app.py:971
 msgid "Config home"
 msgstr ""
 
-#: src/ntasker/app.py:963
+#: src/ntasker/app.py:973
 msgid ""
 "CLI not found on PATH -- runs are disabled for this agent until it is "
 "installed."
 msgstr ""
 
-#: src/ntasker/app.py:965
+#: src/ntasker/app.py:975
 msgid "CLI available"
 msgstr ""
 
-#: src/ntasker/app.py:966
+#: src/ntasker/app.py:976
 msgid "Integration missing"
 msgstr ""
 
-#: src/ntasker/app.py:967
+#: src/ntasker/app.py:977
 msgid "Integration outdated"
 msgstr ""
 
-#: src/ntasker/app.py:968
+#: src/ntasker/app.py:978
 msgid "CLI missing"
 msgstr ""
 
-#: src/ntasker/app.py:969
+#: src/ntasker/app.py:979
 msgid "yes"
 msgstr ""
 
-#: src/ntasker/app.py:970
+#: src/ntasker/app.py:980
 msgid "no"
 msgstr ""
 
-#: src/ntasker/app.py:971
+#: src/ntasker/app.py:981
 msgid "Skill + slash command are not installed yet."
 msgstr ""
 
-#: src/ntasker/app.py:973
+#: src/ntasker/app.py:983
 msgid ""
 "Installed files differ from the package version. Updating keeps a .bak of"
 " each changed file."
 msgstr ""
 
-#: src/ntasker/app.py:975 src/ntasker/app.py:984
+#: src/ntasker/app.py:985 src/ntasker/app.py:994
 msgid "Install now"
 msgstr ""
 
-#: src/ntasker/app.py:976
+#: src/ntasker/app.py:986
 msgid "Update now"
 msgstr ""
 
-#: src/ntasker/app.py:977
+#: src/ntasker/app.py:987
 msgid "Integration installed."
 msgstr ""
 
-#: src/ntasker/app.py:978
+#: src/ntasker/app.py:988
 msgid "Installing the integration failed."
 msgstr ""
 
-#: src/ntasker/app.py:979 src/ntasker/templates/settings.html:638
+#: src/ntasker/app.py:989 src/ntasker/templates/settings.html:638
 msgid "Or via CLI:"
 msgstr ""
 
-#: src/ntasker/app.py:980
+#: src/ntasker/app.py:990
 msgid "Open items"
 msgstr ""
 
-#: src/ntasker/app.py:981
+#: src/ntasker/app.py:991
 msgid "Fix all"
 msgstr ""
 
-#: src/ntasker/app.py:982
+#: src/ntasker/app.py:992
 msgid "All open items fixed."
 msgstr ""
 
-#: src/ntasker/app.py:983
+#: src/ntasker/app.py:993
 #, python-brace-format
 msgid "Needs the ntasker[{extra}] extra, not installed yet: {pkgs}"
 msgstr ""
 
-#: src/ntasker/app.py:985
+#: src/ntasker/app.py:995
 msgid "Installing..."
 msgstr ""
 
-#: src/ntasker/app.py:986
+#: src/ntasker/app.py:996
 #, python-brace-format
 msgid "ntasker[{extra}] installed."
 msgstr ""
 
-#: src/ntasker/app.py:987
+#: src/ntasker/app.py:997
 #, python-brace-format
 msgid "Installing ntasker[{extra}] failed:"
 msgstr ""
 
-#: src/ntasker/app.py:989
+#: src/ntasker/app.py:999
 #, python-brace-format
 msgid ""
 "ntasker[{extra}] is installed -- restart the server (Maintenance tab) so "
 "it takes effect."
 msgstr ""
 
-#: src/ntasker/app.py:991
+#: src/ntasker/app.py:1001
 msgid "Auto-approve actions (--auto)"
 msgstr ""
 
-#: src/ntasker/app.py:993
+#: src/ntasker/app.py:1003
 msgid "Run OpenCode sessions with --auto, so it accepts its own actions."
 msgstr ""
 
-#: src/ntasker/app.py:995 src/ntasker/settings.py:968
+#: src/ntasker/app.py:1005 src/ntasker/settings.py:968
 msgid "CLI path"
 msgstr ""
 
-#: src/ntasker/app.py:997
+#: src/ntasker/app.py:1007
 msgid ""
 "Full path to the agent's CLI when it is not on the server's PATH (e.g. "
 "run as a service without nvm). Leave empty to auto-detect."
 msgstr ""
 
-#: src/ntasker/app.py:1000
+#: src/ntasker/app.py:1010
 msgid "All settings (DB content)"
 msgstr ""
 
-#: src/ntasker/app.py:1001 src/ntasker/templates/settings.html:649
+#: src/ntasker/app.py:1011 src/ntasker/templates/settings.html:649
 msgid "Key"
 msgstr ""
 
-#: src/ntasker/app.py:1002 src/ntasker/templates/settings.html:650
+#: src/ntasker/app.py:1012 src/ntasker/templates/settings.html:650
 msgid "Value"
 msgstr ""
 
-#: src/ntasker/app.py:1003 src/ntasker/templates/settings.html:651
+#: src/ntasker/app.py:1013 src/ntasker/templates/settings.html:651
 msgid "updated"
 msgstr ""
 
-#: src/ntasker/app.py:1004 src/ntasker/templates/settings.html:674
+#: src/ntasker/app.py:1014 src/ntasker/templates/settings.html:674
 msgid "No settings configured."
 msgstr ""
 
-#: src/ntasker/app.py:1006
+#: src/ntasker/app.py:1016
 msgid "Configure a known key above, or set one via CLI:"
 msgstr ""
 
-#: src/ntasker/app.py:1011
+#: src/ntasker/app.py:1021
 msgid "Start"
 msgstr ""
 
-#: src/ntasker/app.py:1012
+#: src/ntasker/app.py:1022
 msgid "Watch"
 msgstr ""
 
-#: src/ntasker/app.py:1013
+#: src/ntasker/app.py:1023
 msgid "Reply"
 msgstr ""
 
-#: src/ntasker/app.py:1014
+#: src/ntasker/app.py:1024
 msgid "Check"
 msgstr ""
 
-#: src/ntasker/app.py:1015
+#: src/ntasker/app.py:1025
 msgid "External"
 msgstr ""
 
-#: src/ntasker/app.py:1016
+#: src/ntasker/app.py:1026
 msgid "Resume"
 msgstr ""
 
-#: src/ntasker/app.py:1018
+#: src/ntasker/app.py:1028
 msgid "The agent handed the task over -- open the conversation to check its work"
 msgstr ""
 
-#: src/ntasker/app.py:1022
+#: src/ntasker/app.py:1032
 msgid ""
 "Continue this task's last session -- the run button next to it would "
 "start over with a fresh prompt."
 msgstr ""
 
-#: src/ntasker/app.py:1025
+#: src/ntasker/app.py:1035
 msgid "Start over with a fresh prompt"
 msgstr ""
 
-#: src/ntasker/app.py:1026
+#: src/ntasker/app.py:1036
 msgid "More actions"
 msgstr ""
 
-#: src/ntasker/app.py:1027 src/ntasker/settings.py:826
+#: src/ntasker/app.py:1037 src/ntasker/settings.py:826
 msgid "Quick prompts"
 msgstr ""
 
-#: src/ntasker/app.py:1028
+#: src/ntasker/app.py:1038
 msgid "Switch to session"
 msgstr ""
 
-#: src/ntasker/app.py:1029
+#: src/ntasker/app.py:1039
 msgid "The agent is waiting for your input"
 msgstr ""
 
-#: src/ntasker/app.py:1031
+#: src/ntasker/app.py:1041
 msgid ""
 "This task is being worked on in an external process (e.g. a terminal) -- "
 "it cannot be started here until that session ends."
 msgstr ""
 
-#: src/ntasker/app.py:1034
+#: src/ntasker/app.py:1044
 msgid "Running in an external terminal"
 msgstr ""
 
-#: src/ntasker/app.py:1036
+#: src/ntasker/app.py:1046
 msgid "Pick up a session"
 msgstr ""
 
-#: src/ntasker/app.py:1037
+#: src/ntasker/app.py:1047
 msgid "Sessions started in a terminal"
 msgstr ""
 
-#: src/ntasker/app.py:1039
+#: src/ntasker/app.py:1049
 msgid ""
 "Sessions running in a terminal on this machine right now. Taking one over"
 " ends it there, files it as a new task here and starts it."
 msgstr ""
 
-#: src/ntasker/app.py:1043
+#: src/ntasker/app.py:1053
 msgid "No terminal sessions recorded for this project."
 msgstr ""
 
-#: src/ntasker/app.py:1044
+#: src/ntasker/app.py:1054
 msgid "No terminal session is running right now."
 msgstr ""
 
-#: src/ntasker/app.py:1045
+#: src/ntasker/app.py:1055
 msgid "Choose a project to see its sessions."
 msgstr ""
 
-#: src/ntasker/app.py:1046
+#: src/ntasker/app.py:1056
 msgid "Also show finished sessions"
 msgstr ""
 
-#: src/ntasker/app.py:1047
+#: src/ntasker/app.py:1057
 msgid "Hide finished sessions"
 msgstr ""
 
-#: src/ntasker/app.py:1048
+#: src/ntasker/app.py:1058
 msgid "Continue here"
 msgstr ""
 
-#: src/ntasker/app.py:1049
+#: src/ntasker/app.py:1059
 msgid "End and continue here"
 msgstr ""
 
-#: src/ntasker/app.py:1050
+#: src/ntasker/app.py:1060
 #, python-brace-format
 msgid "Already on task #{id}"
 msgstr ""
 
-#: src/ntasker/app.py:1051
+#: src/ntasker/app.py:1061
 msgid "Running"
 msgstr ""
 
-#: src/ntasker/app.py:1053
+#: src/ntasker/app.py:1063
 msgid ""
 "nTasker only sees which sessions are running with \"Pick up terminal "
 "sessions\" switched on."
 msgstr ""
 
-#: src/ntasker/app.py:1056 src/ntasker/plugins/voice/__init__.py:62
+#: src/ntasker/app.py:1066 src/ntasker/plugins/voice/__init__.py:62
 #: src/ntasker/plugins/workspace/__init__.py:68
 msgid "Open settings"
 msgstr ""
 
-#: src/ntasker/app.py:1057
+#: src/ntasker/app.py:1067
 msgid "Session from a terminal"
 msgstr ""
 
-#: src/ntasker/app.py:1058
+#: src/ntasker/app.py:1068
 msgid "Could not attach that session"
 msgstr ""
 
-#: src/ntasker/app.py:1059
+#: src/ntasker/app.py:1069
 msgid "That session did not end -- close it in its terminal"
 msgstr ""
 
-#: src/ntasker/app.py:1060
+#: src/ntasker/app.py:1070
 msgid "Back"
 msgstr ""
 
-#: src/ntasker/app.py:1061
+#: src/ntasker/app.py:1071
 msgid "Pause"
 msgstr ""
 
-#: src/ntasker/app.py:1063
+#: src/ntasker/app.py:1073
 msgid ""
 "End the session for now. The task stays in the queue -- resume the "
 "session from there (Claude) or start it over."
 msgstr ""
 
-#: src/ntasker/app.py:1066
+#: src/ntasker/app.py:1076
 msgid "Mark done"
 msgstr ""
 
-#: src/ntasker/app.py:1067
+#: src/ntasker/app.py:1077
 msgid "Could not connect to the agent session."
 msgstr ""
 
-#: src/ntasker/app.py:1068
+#: src/ntasker/app.py:1078
 msgid "Connection to the session lost."
 msgstr ""
 
-#: src/ntasker/app.py:1070
+#: src/ntasker/app.py:1080
 msgid "The terminal component failed to load -- reload the page (Ctrl+Shift+R)."
 msgstr ""
 
-#: src/ntasker/app.py:1072
+#: src/ntasker/app.py:1082
 msgid "File is too large to drop into the terminal (max 25 MB)."
 msgstr ""
 
-#: src/ntasker/app.py:1074
+#: src/ntasker/app.py:1084
 msgid "Another agent is live in this project -- a run waits for it."
 msgstr ""
 
-#: src/ntasker/app.py:1076
+#: src/ntasker/app.py:1086
 msgid "New task in this project -- opens the form to fill in"
 msgstr ""
 
-#: src/ntasker/app.py:1077
+#: src/ntasker/app.py:1087
 msgid "Only this project"
 msgstr ""
 
-#: src/ntasker/app.py:1079
+#: src/ntasker/app.py:1089
 msgid ""
 "Show only this project's tasks, all phases -- planned, in progress, "
 "review, done"
 msgstr ""
 
-#: src/ntasker/app.py:1082
+#: src/ntasker/app.py:1092
 msgid ""
 "Start an agent in this project right away -- creates a task and opens a "
 "session with an empty prompt"
 msgstr ""
 
-#: src/ntasker/app.py:1085
+#: src/ntasker/app.py:1095
 msgid "Quick task: prompt for the agent…"
 msgstr ""
 
-#: src/ntasker/app.py:1086
+#: src/ntasker/app.py:1096
 msgid "Start the agent with this prompt"
 msgstr ""
 
-#: src/ntasker/app.py:1088
+#: src/ntasker/app.py:1098
 msgid "Search projects ..."
 msgstr ""
 
-#: src/ntasker/app.py:1089
+#: src/ntasker/app.py:1099
 msgid "No matching project."
 msgstr ""
 
-#: src/ntasker/app.py:1091
+#: src/ntasker/app.py:1101
 msgid "New project"
 msgstr ""
 
-#: src/ntasker/app.py:1092
+#: src/ntasker/app.py:1102
 msgid "Create a new project directory and put it into a group"
 msgstr ""
 
-#: src/ntasker/app.py:1093 src/ntasker/plugins/workspace/__init__.py:87
+#: src/ntasker/app.py:1103 src/ntasker/plugins/workspace/__init__.py:87
 msgid "Project name"
 msgstr ""
 
-#: src/ntasker/app.py:1094
+#: src/ntasker/app.py:1104
 msgid "e.g. my-new-tool"
 msgstr ""
 
-#: src/ntasker/app.py:1095
+#: src/ntasker/app.py:1105
 msgid "Sub-folder"
 msgstr ""
 
-#: src/ntasker/app.py:1096
+#: src/ntasker/app.py:1106
 msgid "e.g. CodingProjects"
 msgstr ""
 
-#: src/ntasker/app.py:1097
+#: src/ntasker/app.py:1107
 msgid "Group"
 msgstr ""
 
-#: src/ntasker/app.py:1098
+#: src/ntasker/app.py:1108
 msgid "Group in the sidebar"
 msgstr ""
 
-#: src/ntasker/app.py:1099
+#: src/ntasker/app.py:1109
 msgid "Initialise a git repository"
 msgstr ""
 
-#: src/ntasker/app.py:1100
+#: src/ntasker/app.py:1110
 msgid "Start an agent session right away"
 msgstr ""
 
-#: src/ntasker/app.py:1101
+#: src/ntasker/app.py:1111
 msgid "Create project"
 msgstr ""
 
-#: src/ntasker/app.py:1103
+#: src/ntasker/app.py:1113
 msgid "No projects directory configured -- set one in the settings first."
 msgstr ""
 
-#: src/ntasker/app.py:1105
+#: src/ntasker/app.py:1115
 #, python-brace-format
 msgid "Project created: {path}"
 msgstr ""
 
-#: src/ntasker/app.py:1106
+#: src/ntasker/app.py:1116
 #, python-brace-format
 msgid "Project created, but git init failed: {error}"
 msgstr ""
 
-#: src/ntasker/app.py:1108 src/ntasker/cli.py:125
+#: src/ntasker/app.py:1118 src/ntasker/cli.py:125
 msgid "Agent"
 msgstr ""
 
-#: src/ntasker/app.py:1109 src/ntasker/service.py:533
+#: src/ntasker/app.py:1119 src/ntasker/service.py:533
 msgid "not installed"
 msgstr ""
 
-#: src/ntasker/app.py:1110 src/ntasker/cli.py:126 src/ntasker/settings.py:924
+#: src/ntasker/app.py:1120 src/ntasker/cli.py:126 src/ntasker/settings.py:924
 msgid "Model"
 msgstr ""
 
-#: src/ntasker/app.py:1111
+#: src/ntasker/app.py:1121
 msgid "agent default"
 msgstr ""
 
-#: src/ntasker/app.py:1112
+#: src/ntasker/app.py:1122
 msgid "Overrides the agent's model setting for this task only."
 msgstr ""
 
-#: src/ntasker/app.py:1116 src/ntasker/templates/tags.html:59
+#: src/ntasker/app.py:1126 src/ntasker/templates/tags.html:59
 msgid ""
 "Rename, merge or delete tags. Renaming a tag to an existing name merges "
 "the two; deleting strips the tag from every task."
 msgstr ""
 
-#: src/ntasker/app.py:1119 src/ntasker/templates/tags.html:76
+#: src/ntasker/app.py:1129 src/ntasker/templates/tags.html:76
 msgid "Tag"
 msgstr ""
 
-#: src/ntasker/app.py:1121 src/ntasker/templates/tags.html:78
+#: src/ntasker/app.py:1131 src/ntasker/templates/tags.html:78
 msgid "Total"
 msgstr ""
 
-#: src/ntasker/app.py:1122 src/ntasker/templates/tags.html:79
+#: src/ntasker/app.py:1132 src/ntasker/templates/tags.html:79
 msgid "Actions"
 msgstr ""
 
-#: src/ntasker/app.py:1123
+#: src/ntasker/app.py:1133
 msgid "Rename / merge"
 msgstr ""
 
-#: src/ntasker/app.py:1124
+#: src/ntasker/app.py:1134
 #, python-brace-format
 msgid "Rename or merge “#{name}”"
 msgstr ""
 
-#: src/ntasker/app.py:1126 src/ntasker/templates/tags.html:137
+#: src/ntasker/app.py:1136 src/ntasker/templates/tags.html:137
 msgid ""
 "Type a new name. If it already exists, the two tags are merged and every "
 "task is updated."
 msgstr ""
 
-#: src/ntasker/app.py:1129 src/ntasker/templates/tags.html:138
+#: src/ntasker/app.py:1139 src/ntasker/templates/tags.html:138
 msgid "New tag name"
 msgstr ""
 
-#: src/ntasker/app.py:1130
+#: src/ntasker/app.py:1140
 #, python-brace-format
 msgid "“#{name}” already exists -- the tags will be merged."
 msgstr ""
 
-#: src/ntasker/app.py:1131
+#: src/ntasker/app.py:1141
 #, python-brace-format
 msgid "{n} task(s) updated to #{name}."
 msgstr ""
 
-#: src/ntasker/app.py:1132
+#: src/ntasker/app.py:1142
 msgid "Rename/merge failed."
 msgstr ""
 
-#: src/ntasker/app.py:1133
+#: src/ntasker/app.py:1143
 msgid "Delete tag"
 msgstr ""
 
-#: src/ntasker/app.py:1134
+#: src/ntasker/app.py:1144
 #, python-brace-format
 msgid "Delete “#{name}”?"
 msgstr ""
 
-#: src/ntasker/app.py:1135
+#: src/ntasker/app.py:1145
 msgid "This tag is not used by any task."
 msgstr ""
 
-#: src/ntasker/app.py:1136
+#: src/ntasker/app.py:1146
 msgid "The following tasks still use this tag:"
 msgstr ""
 
-#: src/ntasker/app.py:1137
+#: src/ntasker/app.py:1147
 msgid "This removes the tag from those tasks. It cannot be undone."
 msgstr ""
 
-#: src/ntasker/app.py:1138
+#: src/ntasker/app.py:1148
 #, python-brace-format
 msgid "Tag #{name} deleted."
 msgstr ""
 
-#: src/ntasker/app.py:1140 src/ntasker/templates/tags.html:114
+#: src/ntasker/app.py:1150 src/ntasker/templates/tags.html:114
 msgid "No tags yet."
 msgstr ""
 
-#: src/ntasker/app.py:1141 src/ntasker/templates/index.html:667
+#: src/ntasker/app.py:1151 src/ntasker/templates/index.html:667
 #: src/ntasker/templates/tags.html:65
 msgid "Filter tags..."
 msgstr ""
 
-#: src/ntasker/app.py:1143 src/ntasker/plugins/workspace/__init__.py:103
+#: src/ntasker/app.py:1153 src/ntasker/plugins/workspace/__init__.py:103
 msgid "Loading..."
 msgstr ""
 
-#: src/ntasker/app.py:1146 src/ntasker/templates/info.html:49
+#: src/ntasker/app.py:1156 src/ntasker/templates/info.html:49
 msgid "News"
 msgstr ""
 
-#: src/ntasker/app.py:1147
+#: src/ntasker/app.py:1157
 msgid "A new version is available"
 msgstr ""
 
-#: src/ntasker/app.py:1149
+#: src/ntasker/app.py:1159
 #, python-brace-format
 msgid "You are running {current}, but {latest} is available on PyPI. Update with:"
 msgstr ""
 
-#: src/ntasker/app.py:1152
+#: src/ntasker/app.py:1162
 msgid "nTasker is up to date."
 msgstr ""
 
-#: src/ntasker/app.py:1153
+#: src/ntasker/app.py:1163
 msgid "Could not reach PyPI to check for updates."
 msgstr ""
 
-#: src/ntasker/app.py:1154
+#: src/ntasker/app.py:1164
 msgid "Checking for updates..."
 msgstr ""
 
-#: src/ntasker/app.py:1155 src/ntasker/templates/info.html:100
+#: src/ntasker/app.py:1165 src/ntasker/templates/info.html:100
 msgid "About"
 msgstr ""
 
-#: src/ntasker/app.py:1156 src/ntasker/templates/info.html:124
+#: src/ntasker/app.py:1166 src/ntasker/templates/info.html:124
 msgid "Made by"
 msgstr ""
 
-#: src/ntasker/app.py:1157 src/ntasker/templates/info.html:122
+#: src/ntasker/app.py:1167 src/ntasker/templates/info.html:122
 msgid "License"
 msgstr ""
 
-#: src/ntasker/app.py:1158 src/ntasker/templates/info.html:136
+#: src/ntasker/app.py:1168 src/ntasker/templates/info.html:136
 msgid "View on GitHub"
 msgstr ""
 
-#: src/ntasker/app.py:1159 src/ntasker/templates/info.html:141
+#: src/ntasker/app.py:1169 src/ntasker/templates/info.html:141
 msgid "Report an issue"
 msgstr ""
 
-#: src/ntasker/app.py:1161 src/ntasker/templates/settings.html:161
+#: src/ntasker/app.py:1171 src/ntasker/templates/settings.html:161
 #: src/ntasker/templates/settings.html:335
 msgid "Plugins"
 msgstr ""
 
-#: src/ntasker/app.py:1163
+#: src/ntasker/app.py:1173
 msgid ""
 "Switch optional features and agent integrations on or off. Takes effect "
 "immediately; at least one agent stays enabled."
 msgstr ""
 
-#: src/ntasker/app.py:1494 src/ntasker/app.py:1503
+#: src/ntasker/app.py:1504 src/ntasker/app.py:1513
 msgid "Unknown shell"
 msgstr ""
 
-#: src/ntasker/app.py:1689 src/ntasker/app.py:1707
+#: src/ntasker/app.py:1699 src/ntasker/app.py:1717
 msgid "Setting not found"
 msgstr ""
 
-#: src/ntasker/app.py:1776
+#: src/ntasker/app.py:1786
 msgid "Unknown agent"
 msgstr ""
 
-#: src/ntasker/app.py:1798
+#: src/ntasker/app.py:1808
 msgid "Unknown plugin"
 msgstr ""
 
-#: src/ntasker/app.py:1877
+#: src/ntasker/app.py:1887
 msgid "Queue planner"
 msgstr ""
 
-#: src/ntasker/app.py:1922 src/ntasker/app.py:2048 src/ntasker/app.py:2136
-#: src/ntasker/app.py:2156 src/ntasker/app.py:2497 src/ntasker/app.py:2520
-#: src/ntasker/app.py:2544 src/ntasker/app.py:2839 src/ntasker/app.py:2879
-#: src/ntasker/app.py:3393 src/ntasker/app.py:3441 src/ntasker/app.py:3580
-#: src/ntasker/app.py:3807 src/ntasker/app.py:3811 src/ntasker/app.py:3872
-#: src/ntasker/app.py:3983 src/ntasker/plugins/task_context/routes.py:137
+#: src/ntasker/app.py:1932 src/ntasker/app.py:2058 src/ntasker/app.py:2146
+#: src/ntasker/app.py:2166 src/ntasker/app.py:2507 src/ntasker/app.py:2530
+#: src/ntasker/app.py:2554 src/ntasker/app.py:2849 src/ntasker/app.py:2889
+#: src/ntasker/app.py:3406 src/ntasker/app.py:3455 src/ntasker/app.py:3594
+#: src/ntasker/app.py:3839 src/ntasker/app.py:3843 src/ntasker/app.py:3905
+#: src/ntasker/app.py:4111 src/ntasker/plugins/task_context/routes.py:137
 #: src/ntasker/plugins/task_context/routes.py:177
 #: src/ntasker/plugins/workspace/routes.py:223
 msgid "Task not found"
 msgstr ""
 
-#: src/ntasker/app.py:2021
+#: src/ntasker/app.py:2031
 msgid "Invalid session id"
 msgstr ""
 
-#: src/ntasker/app.py:2023
+#: src/ntasker/app.py:2033
 msgid "No running session with that id"
 msgstr ""
 
-#: src/ntasker/app.py:2078 src/ntasker/app.py:2113
+#: src/ntasker/app.py:2088 src/ntasker/app.py:2123
 #: src/ntasker/plugins/claude/routes.py:47
 msgid "No live session for this task"
 msgstr ""
 
-#: src/ntasker/app.py:2111
+#: src/ntasker/app.py:2121
 msgid "No question in the payload"
 msgstr ""
 
-#: src/ntasker/app.py:2230
+#: src/ntasker/app.py:2240
 msgid "Drafts and proposals are never started"
 msgstr ""
 
-#: src/ntasker/app.py:2245
+#: src/ntasker/app.py:2255
 msgid "Nothing to resume"
 msgstr ""
 
-#: src/ntasker/app.py:2260
+#: src/ntasker/app.py:2270
 msgid "This task cannot be started right now"
 msgstr ""
 
-#: src/ntasker/app.py:2283
+#: src/ntasker/app.py:2293
 msgid "Pick at least one task to plan"
 msgstr ""
 
-#: src/ntasker/app.py:2295
+#: src/ntasker/app.py:2305
 #, python-brace-format
 msgid "Not open tasks: {ids}"
 msgstr ""
 
-#: src/ntasker/app.py:2301
+#: src/ntasker/app.py:2311
 msgid "The queue planner is already running"
 msgstr ""
 
-#: src/ntasker/app.py:2326
+#: src/ntasker/app.py:2336
 msgid "Invalid project"
 msgstr ""
 
-#: src/ntasker/app.py:2385
+#: src/ntasker/app.py:2395
 #, python-brace-format
 msgid ""
 "{project} is held by task #{holder} -- `ntasker lock add {id} {project} "
 "--wait` queues you for it"
 msgstr ""
 
-#: src/ntasker/app.py:2691 src/ntasker/app.py:2918
+#: src/ntasker/app.py:2701 src/ntasker/app.py:2928
 #: src/ntasker/newproject.py:141
 msgid "Invalid project name"
 msgstr ""
 
-#: src/ntasker/app.py:2717
+#: src/ntasker/app.py:2727
 msgid "Project has no directory"
 msgstr ""
 
-#: src/ntasker/app.py:2763 src/ntasker/app.py:2875
+#: src/ntasker/app.py:2773 src/ntasker/app.py:2885
 msgid "Empty note"
 msgstr ""
 
-#: src/ntasker/app.py:2806 src/ntasker/app.py:2821
+#: src/ntasker/app.py:2816 src/ntasker/app.py:2831
 msgid "Inbox item not found"
 msgstr ""
 
-#: src/ntasker/app.py:2808
+#: src/ntasker/app.py:2818
 msgid "Only a failed note can be retried"
 msgstr ""
 
-#: src/ntasker/app.py:2841 src/ntasker/app.py:2881
+#: src/ntasker/app.py:2851 src/ntasker/app.py:2891
 msgid "Task is not an inbox proposal"
 msgstr ""
 
-#: src/ntasker/app.py:2948
+#: src/ntasker/app.py:2958
 msgid "Project is not stale"
 msgstr ""
 
-#: src/ntasker/app.py:3038
+#: src/ntasker/app.py:3048
 msgid "Target tag is empty."
 msgstr ""
 
-#: src/ntasker/app.py:3419
+#: src/ntasker/app.py:3433
 msgid "This task has not run yet"
 msgstr ""
 
-#: src/ntasker/app.py:3443
+#: src/ntasker/app.py:3457
 msgid "The task already is in a worktree"
 msgstr ""
 
-#: src/ntasker/app.py:3470 src/ntasker/worktrees.py:249
+#: src/ntasker/app.py:3484 src/ntasker/worktrees.py:249
 msgid "Worktree not found"
 msgstr ""
 
-#: src/ntasker/app.py:3610
+#: src/ntasker/app.py:3624
 msgid "A task cannot depend on itself."
 msgstr ""
 
-#: src/ntasker/app.py:3612
+#: src/ntasker/app.py:3626
 #, python-brace-format
 msgid "Dependency task #{id} does not exist."
 msgstr ""
 
-#: src/ntasker/app.py:3614
+#: src/ntasker/app.py:3628
 #, python-brace-format
 msgid "That dependency would create a cycle (via task #{id})."
 msgstr ""
 
-#: src/ntasker/app.py:3647 src/ntasker/app.py:3715
+#: src/ntasker/app.py:3675 src/ntasker/app.py:3747
 msgid "Invalid priority"
 msgstr ""
 
-#: src/ntasker/app.py:3649 src/ntasker/app.py:3718
+#: src/ntasker/app.py:3677 src/ntasker/app.py:3750
 msgid "Invalid agent"
 msgstr ""
 
-#: src/ntasker/app.py:3709
+#: src/ntasker/app.py:3741
 msgid "No fields to update"
 msgstr ""
 
-#: src/ntasker/app.py:3731
+#: src/ntasker/app.py:3763
 msgid "Invalid phase"
 msgstr ""
 
-#: src/ntasker/app.py:3975
+#: src/ntasker/app.py:4011
 msgid "Outcome not found"
+msgstr ""
+
+#: src/ntasker/app.py:4033
+#, python-brace-format
+msgid "Follow-up of #{id} {title}"
+msgstr ""
+
+#: src/ntasker/app.py:4040
+#, python-brace-format
+msgid "Follow-up #{id} not found"
+msgstr ""
+
+#: src/ntasker/app.py:4044
+#, python-brace-format
+msgid "Follow-up #{id} is already {state} -- only an open one can be decided"
 msgstr ""
 
 #: src/ntasker/cli.py:98
@@ -2466,7 +2510,7 @@ msgid "TITLE"
 msgstr ""
 
 #: src/ntasker/cli.py:114 src/ntasker/cli.py:1282 src/ntasker/cli.py:1506
-#: src/ntasker/cli.py:1749
+#: src/ntasker/cli.py:1806
 msgid "(cross)"
 msgstr ""
 
@@ -2486,8 +2530,8 @@ msgstr ""
 msgid "(agent default)"
 msgstr ""
 
-#: src/ntasker/cli.py:130 src/ntasker/templates/index.html:1008
-#: src/ntasker/templates/index.html:2397
+#: src/ntasker/cli.py:130 src/ntasker/templates/index.html:1015
+#: src/ntasker/templates/index.html:2444
 msgid "Depends on"
 msgstr ""
 
@@ -2495,14 +2539,14 @@ msgstr ""
 msgid "Archived"
 msgstr ""
 
-#: src/ntasker/cli.py:132 src/ntasker/templates/index.html:1797
-#: src/ntasker/templates/index.html:2015
+#: src/ntasker/cli.py:132 src/ntasker/templates/index.html:1838
+#: src/ntasker/templates/index.html:2062
 msgid "Draft"
 msgstr ""
 
-#: src/ntasker/cli.py:134 src/ntasker/templates/index.html:1111
-#: src/ntasker/templates/index.html:1807 src/ntasker/templates/index.html:2025
-#: src/ntasker/templates/index.html:2325
+#: src/ntasker/cli.py:134 src/ntasker/templates/index.html:1118
+#: src/ntasker/templates/index.html:1848 src/ntasker/templates/index.html:2072
+#: src/ntasker/templates/index.html:2372
 msgid "Fasttrack"
 msgstr ""
 
@@ -2663,7 +2707,7 @@ msgstr ""
 msgid "nTasker: summary failed: {err}"
 msgstr ""
 
-#: src/ntasker/cli.py:798 src/ntasker/cli.py:1614
+#: src/ntasker/cli.py:798 src/ntasker/cli.py:1671
 #, python-brace-format
 msgid "nTasker: cannot read {path}: {err}"
 msgstr ""
@@ -2683,7 +2727,7 @@ msgstr ""
 msgid "nTasker: delete #{id} {title!r} (archived={archived})? [y/N] "
 msgstr ""
 
-#: src/ntasker/cli.py:844 src/ntasker/cli.py:2477
+#: src/ntasker/cli.py:844 src/ntasker/cli.py:2534
 msgid "nTasker: aborted."
 msgstr ""
 
@@ -2860,15 +2904,16 @@ msgid "queue paused"
 msgstr ""
 
 #: src/ntasker/cli.py:1370 src/ntasker/cli.py:1415 src/ntasker/cli.py:1425
-#: src/ntasker/cli.py:1517 src/ntasker/cli.py:1561 src/ntasker/cli.py:1630
-#: src/ntasker/cli.py:1679 src/ntasker/cli.py:1695 src/ntasker/cli.py:1728
+#: src/ntasker/cli.py:1517 src/ntasker/cli.py:1561 src/ntasker/cli.py:1608
+#: src/ntasker/cli.py:1687 src/ntasker/cli.py:1736 src/ntasker/cli.py:1752
+#: src/ntasker/cli.py:1785
 #, python-brace-format
 msgid "nTasker: server not reachable ({err})"
 msgstr ""
 
 #: src/ntasker/cli.py:1373 src/ntasker/cli.py:1418 src/ntasker/cli.py:1520
-#: src/ntasker/cli.py:1564 src/ntasker/cli.py:1633 src/ntasker/cli.py:1682
-#: src/ntasker/cli.py:1698 src/ntasker/cli.py:1732
+#: src/ntasker/cli.py:1564 src/ntasker/cli.py:1611 src/ntasker/cli.py:1690
+#: src/ntasker/cli.py:1739 src/ntasker/cli.py:1755 src/ntasker/cli.py:1789
 #, python-brace-format
 msgid "nTasker: {detail}"
 msgstr ""
@@ -2928,756 +2973,804 @@ msgid ""
 "back"
 msgstr ""
 
-#: src/ntasker/cli.py:1637
+#: src/ntasker/cli.py:1644
+#, python-brace-format
+msgid "Follow-up #{fid} -> task #{id} {title}"
+msgstr ""
+
+#: src/ntasker/cli.py:1654
+#, python-brace-format
+msgid "Follow-up #{id} rejected"
+msgstr ""
+
+#: src/ntasker/cli.py:1694
 #, python-brace-format
 msgid ""
 "#{id} paused by the usage limit -- nTasker resumes this session at {at}. "
 "Stop now."
 msgstr ""
 
-#: src/ntasker/cli.py:1640
+#: src/ntasker/cli.py:1697
 #, python-brace-format
 msgid "#{id} finished: {status}"
 msgstr ""
 
-#: src/ntasker/cli.py:1654
+#: src/ntasker/cli.py:1711
 msgid "nTasker: name a task id or pass --title, not both."
 msgstr ""
 
-#: src/ntasker/cli.py:1660
+#: src/ntasker/cli.py:1717
 msgid ""
 "nTasker: no session id -- run this inside a Claude Code session, or pass "
 "--session <uuid>."
 msgstr ""
 
-#: src/ntasker/cli.py:1700
+#: src/ntasker/cli.py:1757
 #, python-brace-format
 msgid "#{id} adopted this session -- resume it from the board."
 msgstr ""
 
-#: src/ntasker/cli.py:1746
+#: src/ntasker/cli.py:1803
 msgid "(no running sessions)"
 msgstr ""
 
-#: src/ntasker/cli.py:1750
+#: src/ntasker/cli.py:1807
 msgid "holds"
 msgstr ""
 
-#: src/ntasker/cli.py:1752
+#: src/ntasker/cli.py:1809
 msgid "waits for"
 msgstr ""
 
-#: src/ntasker/cli.py:1755
+#: src/ntasker/cli.py:1812
 msgid "no task"
 msgstr ""
 
-#: src/ntasker/cli.py:1768
+#: src/ntasker/cli.py:1825
 #, python-brace-format
 msgid "Message #{mid} to #{id} -- it reaches the session once its turn is over."
 msgstr ""
 
-#: src/ntasker/cli.py:1771
+#: src/ntasker/cli.py:1828
 #, python-brace-format
 msgid "Message #{mid} to #{id} -- no session runs; it waits for the next one."
 msgstr ""
 
-#: src/ntasker/cli.py:1780 src/ntasker/cli.py:1795
+#: src/ntasker/cli.py:1837 src/ntasker/cli.py:1852
 msgid "nTasker: no task -- pass --task <id>."
 msgstr ""
 
-#: src/ntasker/cli.py:1787
+#: src/ntasker/cli.py:1844
 msgid "(no new messages)"
 msgstr ""
 
-#: src/ntasker/cli.py:1801
+#: src/ntasker/cli.py:1858
 #, python-brace-format
 msgid ""
 "#{own} waits for #{id}. End your turn now -- you are woken once #{id} is "
 "finished."
 msgstr ""
 
-#: src/ntasker/cli.py:2112
+#: src/ntasker/cli.py:2169
 msgid "(no Claude projects found)"
 msgstr ""
 
-#: src/ntasker/cli.py:2157
+#: src/ntasker/cli.py:2214
 msgid "Nothing to migrate -- task projects already match."
 msgstr ""
 
-#: src/ntasker/cli.py:2164
+#: src/ntasker/cli.py:2221
 msgid "Dry run -- no changes written."
 msgstr ""
 
-#: src/ntasker/cli.py:2170
+#: src/ntasker/cli.py:2227
 #, python-brace-format
 msgid "Migrated {n} project name(s)."
 msgstr ""
 
-#: src/ntasker/cli.py:2189
+#: src/ntasker/cli.py:2246
 msgid ""
 "nTasker: Claude Code still asks before every nTasker command. Run "
 "`ntasker config set claude_permissions on` to allow them."
 msgstr ""
 
-#: src/ntasker/cli.py:2222
+#: src/ntasker/cli.py:2279
 #, python-brace-format
 msgid "nTasker: {agent} assets not installed."
 msgstr ""
 
-#: src/ntasker/cli.py:2227
+#: src/ntasker/cli.py:2284
 #, python-brace-format
 msgid ""
 "nTasker: {agent} assets installed but out of date. Run `ntasker agent "
 "install {key} --force` to update."
 msgstr ""
 
-#: src/ntasker/cli.py:2232
+#: src/ntasker/cli.py:2289
 #, python-brace-format
 msgid "nTasker: {agent} assets up to date."
 msgstr ""
 
-#: src/ntasker/cli.py:2257
+#: src/ntasker/cli.py:2314
 msgid ""
 "nTasker: aborted -- one or more files differ. Pass --force to overwrite "
 "(with timestamped backup)."
 msgstr ""
 
-#: src/ntasker/cli.py:2264
+#: src/ntasker/cli.py:2321
 #, python-brace-format
 msgid "nTasker: would install to {path}"
 msgstr ""
 
-#: src/ntasker/cli.py:2266
+#: src/ntasker/cli.py:2323
 #, python-brace-format
 msgid "nTasker: installed to {path}"
 msgstr ""
 
-#: src/ntasker/cli.py:2281
+#: src/ntasker/cli.py:2338
 #, python-brace-format
 msgid "nTasker: unknown agent {key!r}. Known: {keys}"
 msgstr ""
 
-#: src/ntasker/cli.py:2288
+#: src/ntasker/cli.py:2345
 #, python-brace-format
 msgid "nTasker: plugin {name!r} is disabled."
 msgstr ""
 
-#: src/ntasker/cli.py:2376
+#: src/ntasker/cli.py:2433
 msgid "nTasker: httpx missing. Reinstall nTasker (httpx is a runtime dep)."
 msgstr ""
 
-#: src/ntasker/cli.py:2409
+#: src/ntasker/cli.py:2466
 #, python-brace-format
 msgid "  ERROR  {name:<22} HTTP error: {exc}"
 msgstr ""
 
-#: src/ntasker/cli.py:2420
+#: src/ntasker/cli.py:2477
 #, python-brace-format
 msgid "  HASH   {name:<22} SRI mismatch -- file discarded!"
 msgstr ""
 
-#: src/ntasker/cli.py:2441
+#: src/ntasker/cli.py:2498
 #, python-brace-format
 msgid ""
 "nTasker: assets fetch -- {written} written, {skipped} skipped, {failures}"
 " errors. Cache: {cache}"
 msgstr ""
 
-#: src/ntasker/cli.py:2464
+#: src/ntasker/cli.py:2521
 #, python-brace-format
 msgid "nTasker: no asset cache at {path}."
 msgstr ""
 
-#: src/ntasker/cli.py:2470
+#: src/ntasker/cli.py:2527
 #, python-brace-format
 msgid "nTasker: really delete cache {path}? [y/N] "
 msgstr ""
 
-#: src/ntasker/cli.py:2484
+#: src/ntasker/cli.py:2541
 #, python-brace-format
 msgid "nTasker: cache {path} removed."
 msgstr ""
 
-#: src/ntasker/cli.py:2575
+#: src/ntasker/cli.py:2632
 #, python-brace-format
 msgid "nTasker: installed from {source} -- switching to the PyPI release."
 msgstr ""
 
-#: src/ntasker/cli.py:2582
+#: src/ntasker/cli.py:2639
 #, python-brace-format
 msgid "nTasker: editable install -- reinstalling from {checkout}."
 msgstr ""
 
-#: src/ntasker/cli.py:2583
+#: src/ntasker/cli.py:2640
 #, python-brace-format
 msgid "nTasker: running `{cmd}`"
 msgstr ""
 
-#: src/ntasker/cli.py:2586
+#: src/ntasker/cli.py:2643
 #, python-brace-format
 msgid "nTasker: update command failed (exit {rc})"
 msgstr ""
 
-#: src/ntasker/cli.py:2595
+#: src/ntasker/cli.py:2652
 #, python-brace-format
 msgid "nTasker: now at {ver} (was {old})"
 msgstr ""
 
-#: src/ntasker/cli.py:2599 src/ntasker/cli.py:2706
+#: src/ntasker/cli.py:2656 src/ntasker/cli.py:2763
 msgid "nTasker: service restarted."
 msgstr ""
 
-#: src/ntasker/cli.py:2650
+#: src/ntasker/cli.py:2707
 msgid "nTasker: service started."
 msgstr ""
 
-#: src/ntasker/cli.py:2653 src/ntasker/cli.py:2667 src/ntasker/cli.py:2687
+#: src/ntasker/cli.py:2710 src/ntasker/cli.py:2724 src/ntasker/cli.py:2744
 msgid "nTasker: no service installed -- run `ntasker service install` first."
 msgstr ""
 
-#: src/ntasker/cli.py:2664
+#: src/ntasker/cli.py:2721
 msgid "nTasker: service stopped."
 msgstr ""
 
-#: src/ntasker/cli.py:2698
+#: src/ntasker/cli.py:2755
 #, python-brace-format
 msgid ""
 "nTasker: restart deferred -- {n} task session(s) still running ({ids}); a"
 " restart would kill them. Retry later or pass --force."
 msgstr ""
 
-#: src/ntasker/cli.py:2732
+#: src/ntasker/cli.py:2789
 #, python-brace-format
 msgid "Completion installed -- open a new shell or run: source {rc}"
 msgstr ""
 
-#: src/ntasker/cli.py:2737
+#: src/ntasker/cli.py:2794
 msgid "Completion was not installed."
 msgstr ""
 
-#: src/ntasker/cli.py:2746
+#: src/ntasker/cli.py:2803
 msgid "Lightweight local task tracker. Single-user, FastAPI + SQLite."
 msgstr ""
 
-#: src/ntasker/cli.py:2752
+#: src/ntasker/cli.py:2809
 msgid "DB path (overrides NTASKER_DB and the default)."
 msgstr ""
 
-#: src/ntasker/cli.py:2761
+#: src/ntasker/cli.py:2818
 msgid "Create / migrate the schema"
 msgstr ""
 
-#: src/ntasker/cli.py:2764
+#: src/ntasker/cli.py:2821
 msgid ""
 "Start the server as a detached background process. Idempotent: returns 0 "
 "if a server is already answering /healthz."
 msgstr ""
 
-#: src/ntasker/cli.py:2769
+#: src/ntasker/cli.py:2826
 msgid "Run the FastAPI server"
 msgstr ""
 
-#: src/ntasker/cli.py:2780
+#: src/ntasker/cli.py:2837
 msgid "Ask a running nTasker server to shut down (POST /shutdown)."
 msgstr ""
 
-#: src/ntasker/cli.py:2789
+#: src/ntasker/cli.py:2846
 msgid "Stop a running nTasker server, then start it again."
 msgstr ""
 
-#: src/ntasker/cli.py:2801
+#: src/ntasker/cli.py:2858
 msgid ""
 "Bypass the service manager and run the new server in this terminal "
 "instead of detaching it. Implied by --reload."
 msgstr ""
 
-#: src/ntasker/cli.py:2811
+#: src/ntasker/cli.py:2868
 msgid "List tasks"
 msgstr ""
 
-#: src/ntasker/cli.py:2827
+#: src/ntasker/cli.py:2884
 msgid "Show task detail"
 msgstr ""
 
-#: src/ntasker/cli.py:2833
+#: src/ntasker/cli.py:2890
 msgid "Create a task"
 msgstr ""
 
-#: src/ntasker/cli.py:2834
+#: src/ntasker/cli.py:2891
 msgid "Optional; defaults to the start of --description"
 msgstr ""
 
-#: src/ntasker/cli.py:2842
+#: src/ntasker/cli.py:2899
 msgid "AI coding agent for this task (default: the default_agent setting)."
 msgstr ""
 
-#: src/ntasker/cli.py:2846
+#: src/ntasker/cli.py:2903
 msgid ""
 "Model for this task's sessions, e.g. opus (default: the agent's model "
 "setting)."
 msgstr ""
 
-#: src/ntasker/cli.py:2851
+#: src/ntasker/cli.py:2908
 msgid "Comma-separated task ids this task depends on, e.g. 12,15."
 msgstr ""
 
-#: src/ntasker/cli.py:2855
+#: src/ntasker/cli.py:2912
 msgid "Comma-separated extra projects whose directories the run holds."
 msgstr ""
 
-#: src/ntasker/cli.py:2858
+#: src/ntasker/cli.py:2915
 msgid "Park as a draft: never started by anyone."
 msgstr ""
 
-#: src/ntasker/cli.py:2862 src/ntasker/cli.py:2930
+#: src/ntasker/cli.py:2919 src/ntasker/cli.py:2987
 msgid "Fasttrack: the agent commits and finishes the task itself."
 msgstr ""
 
-#: src/ntasker/cli.py:2866
+#: src/ntasker/cli.py:2923
 msgid "With --fasttrack: a failed run leaves the queue instead of blocking it."
 msgstr ""
 
-#: src/ntasker/cli.py:2870
+#: src/ntasker/cli.py:2927
 msgid ""
 "Run in a git worktree: 'new' creates one, an id joins an open one of the "
 "project."
 msgstr ""
 
-#: src/ntasker/cli.py:2875
+#: src/ntasker/cli.py:2932
 msgid "Drop a raw note into the inbox; the server triages it"
 msgstr ""
 
-#: src/ntasker/cli.py:2876
+#: src/ntasker/cli.py:2933
 msgid "The note; omitted or '-' reads stdin."
 msgstr ""
 
-#: src/ntasker/cli.py:2880
+#: src/ntasker/cli.py:2937
 msgid "Mark a task as done"
 msgstr ""
 
-#: src/ntasker/cli.py:2890
+#: src/ntasker/cli.py:2947
 msgid "Delete a task permanently (use with care)."
 msgstr ""
 
-#: src/ntasker/cli.py:2896
+#: src/ntasker/cli.py:2953
 msgid "Skip the confirmation prompt (for scripts)."
 msgstr ""
 
-#: src/ntasker/cli.py:2901
+#: src/ntasker/cli.py:2958
 msgid "Edit task fields"
 msgstr ""
 
-#: src/ntasker/cli.py:2910
+#: src/ntasker/cli.py:2967
 msgid "Set the task's agent (claude/opencode/pi; '' clears to default)."
 msgstr ""
 
-#: src/ntasker/cli.py:2914
+#: src/ntasker/cli.py:2971
 msgid "Set the task's model, e.g. opus ('' clears to the agent's model setting)."
 msgstr ""
 
-#: src/ntasker/cli.py:2926
+#: src/ntasker/cli.py:2983
 msgid ""
 "true parks the task as a draft (and drops it from the queue); false "
 "releases it."
 msgstr ""
 
-#: src/ntasker/cli.py:2934
+#: src/ntasker/cli.py:2991
 msgid "With fasttrack: a failed run leaves the queue instead of blocking it."
 msgstr ""
 
-#: src/ntasker/cli.py:2938
+#: src/ntasker/cli.py:2995
 msgid ""
 "Run in a git worktree: 'new' creates one, an id joins one, 'none' leaves "
 "it."
 msgstr ""
 
-#: src/ntasker/cli.py:2942
+#: src/ntasker/cli.py:2999
 msgid "Comma-separated task ids to depend on (replaces the set; '' clears)."
 msgstr ""
 
-#: src/ntasker/cli.py:2946
+#: src/ntasker/cli.py:3003
 msgid "Comma-separated extra projects to lock (replaces the set; '' clears)."
 msgstr ""
 
-#: src/ntasker/cli.py:2948
+#: src/ntasker/cli.py:3005
 msgid "The agent's final report, Markdown ('' clears)."
 msgstr ""
 
-#: src/ntasker/cli.py:2952
+#: src/ntasker/cli.py:3009
 msgid "Store the agent's final report for a task"
 msgstr ""
 
-#: src/ntasker/cli.py:2954
+#: src/ntasker/cli.py:3011
 msgid "Read the Markdown from this file instead of stdin."
 msgstr ""
 
-#: src/ntasker/cli.py:2958
+#: src/ntasker/cli.py:3015
 msgid "Report the run's outcome to the server"
 msgstr ""
 
-#: src/ntasker/cli.py:2961
+#: src/ntasker/cli.py:3018
 msgid "One line; defaults to the report's first line."
 msgstr ""
 
-#: src/ntasker/cli.py:2962
+#: src/ntasker/cli.py:3019
 msgid "The commit's sha, if you committed."
 msgstr ""
 
-#: src/ntasker/cli.py:2963
+#: src/ntasker/cli.py:3020
 msgid "Read the report from this file instead of stdin."
 msgstr ""
 
-#: src/ntasker/cli.py:2965
+#: src/ntasker/cli.py:3022
 msgid "Comma-separated changed paths (default: derived from the run's diff)."
 msgstr ""
 
-#: src/ntasker/cli.py:2969
-msgid "A follow-up suggestion for the user (repeatable); never creates a task."
+#: src/ntasker/cli.py:3026
+msgid ""
+"A follow-up suggestion for the user (repeatable); kept until the user "
+"accepts or rejects it, never creates a task by itself."
 msgstr ""
 
-#: src/ntasker/cli.py:2978
+#: src/ntasker/cli.py:3036
 msgid "Attach the session you are in to a task, so it can be resumed"
 msgstr ""
 
-#: src/ntasker/cli.py:2981
+#: src/ntasker/cli.py:3039
 msgid "Create a task with this title instead."
 msgstr ""
 
-#: src/ntasker/cli.py:2983
+#: src/ntasker/cli.py:3041
 msgid "Project for --title (default: derived from the directory)."
 msgstr ""
 
-#: src/ntasker/cli.py:2985
+#: src/ntasker/cli.py:3043
 msgid "Session id (default: the session you are in)."
 msgstr ""
 
-#: src/ntasker/cli.py:2986
+#: src/ntasker/cli.py:3044
 msgid "Directory the session runs in (default: here)."
 msgstr ""
 
-#: src/ntasker/cli.py:2992
+#: src/ntasker/cli.py:3050
 msgid "Add a tag"
 msgstr ""
 
-#: src/ntasker/cli.py:2997
+#: src/ntasker/cli.py:3055
 msgid "Remove a tag"
 msgstr ""
 
-#: src/ntasker/cli.py:3003
+#: src/ntasker/cli.py:3061
 msgid "Counts (open/done/archive)"
 msgstr ""
 
-#: src/ntasker/cli.py:3013
+#: src/ntasker/cli.py:3071
 msgid "Settings (KV store)"
 msgstr ""
 
-#: src/ntasker/cli.py:3016
+#: src/ntasker/cli.py:3074
 msgid "List all settings"
 msgstr ""
 
-#: src/ntasker/cli.py:3020
+#: src/ntasker/cli.py:3078
 msgid "Read one key"
 msgstr ""
 
-#: src/ntasker/cli.py:3025
+#: src/ntasker/cli.py:3083
 msgid "Write one key (validated)"
 msgstr ""
 
-#: src/ntasker/cli.py:3030
+#: src/ntasker/cli.py:3088
 msgid "Remove one key"
 msgstr ""
 
-#: src/ntasker/cli.py:3035
+#: src/ntasker/cli.py:3093
 msgid "Switch a plugin on (e.g. voice)"
 msgstr ""
 
-#: src/ntasker/cli.py:3039
+#: src/ntasker/cli.py:3097
 msgid "Switch a plugin off"
 msgstr ""
 
-#: src/ntasker/cli.py:3044
+#: src/ntasker/cli.py:3102
 msgid "Auto-run task queue"
 msgstr ""
 
-#: src/ntasker/cli.py:3047
+#: src/ntasker/cli.py:3105
 msgid "Show the queue in run order"
 msgstr ""
 
-#: src/ntasker/cli.py:3051
+#: src/ntasker/cli.py:3109
 msgid "Put tasks in the queue"
 msgstr ""
 
-#: src/ntasker/cli.py:3054
+#: src/ntasker/cli.py:3112
 msgid "Insert at the front instead of the end"
 msgstr ""
 
-#: src/ntasker/cli.py:3058
+#: src/ntasker/cli.py:3116
 msgid "Take tasks out of the queue"
 msgstr ""
 
-#: src/ntasker/cli.py:3062
+#: src/ntasker/cli.py:3120
 msgid "Empty the queue"
 msgstr ""
 
-#: src/ntasker/cli.py:3065
+#: src/ntasker/cli.py:3123
 msgid "Let the queue work through its tasks"
 msgstr ""
 
-#: src/ntasker/cli.py:3072
+#: src/ntasker/cli.py:3130
 msgid "Stop starting new tasks"
 msgstr ""
 
-#: src/ntasker/cli.py:3076
+#: src/ntasker/cli.py:3134
 msgid "Let an agent plan the given tasks and start the queue"
 msgstr ""
 
-#: src/ntasker/cli.py:3086
+#: src/ntasker/cli.py:3144
 msgid "Start a task in the UI -- the board's run button, from a terminal"
 msgstr ""
 
-#: src/ntasker/cli.py:3090
+#: src/ntasker/cli.py:3148
 msgid "Open the run view in a browser"
 msgstr ""
 
-#: src/ntasker/cli.py:3095
+#: src/ntasker/cli.py:3153
 msgid "Start at once, even while another run holds the project or a directory"
 msgstr ""
 
-#: src/ntasker/cli.py:3103
+#: src/ntasker/cli.py:3161
 msgid "Running agent sessions to talk to"
 msgstr ""
 
-#: src/ntasker/cli.py:3105
+#: src/ntasker/cli.py:3163
 msgid "Send a message to a task's session"
 msgstr ""
 
-#: src/ntasker/cli.py:3107
+#: src/ntasker/cli.py:3165
 msgid "The message; read from stdin when left out."
 msgstr ""
 
-#: src/ntasker/cli.py:3108
+#: src/ntasker/cli.py:3166
 msgid "Read the messages sent to your task"
 msgstr ""
 
-#: src/ntasker/cli.py:3110
+#: src/ntasker/cli.py:3168
 msgid "Wait for another task to finish; it is told so"
 msgstr ""
 
-#: src/ntasker/cli.py:3112
+#: src/ntasker/cli.py:3170
 msgid "Why you wait -- shown to the other session."
 msgstr ""
 
-#: src/ntasker/cli.py:3117
+#: src/ntasker/cli.py:3175
 msgid "Your task (default: NTASKER_TASK_ID)."
 msgstr ""
 
-#: src/ntasker/cli.py:3125
+#: src/ntasker/cli.py:3183
 msgid "Claude Code hook handlers (used by spawned sessions)"
 msgstr ""
 
-#: src/ntasker/cli.py:3140
+#: src/ntasker/cli.py:3198
 msgid "Directory locks a task's run holds"
 msgstr ""
 
-#: src/ntasker/cli.py:3143
+#: src/ntasker/cli.py:3201
 msgid "Lock more projects' directories for a task"
 msgstr ""
 
-#: src/ntasker/cli.py:3144
+#: src/ntasker/cli.py:3202
 msgid "Release directory locks"
 msgstr ""
 
-#: src/ntasker/cli.py:3145
+#: src/ntasker/cli.py:3203
 msgid "Show the directories a task holds"
 msgstr ""
 
-#: src/ntasker/cli.py:3154
+#: src/ntasker/cli.py:3212
 msgid "Held by another running task: queue for it instead of failing."
 msgstr ""
 
-#: src/ntasker/cli.py:3162
+#: src/ntasker/cli.py:3220
 msgid "Git worktrees tasks run in, and their end decision"
 msgstr ""
 
-#: src/ntasker/cli.py:3164
+#: src/ntasker/cli.py:3222
 msgid "List worktrees, pending decisions first"
 msgstr ""
 
-#: src/ntasker/cli.py:3165
+#: src/ntasker/cli.py:3223
 msgid "Include merged and discarded ones."
 msgstr ""
 
-#: src/ntasker/cli.py:3171
+#: src/ntasker/cli.py:3229
 msgid "Merge into the main checkout and remove it (an agent run if not clean)"
 msgstr ""
 
-#: src/ntasker/cli.py:3172
+#: src/ntasker/cli.py:3230
 msgid "Keep it for rework or a follow-up task"
 msgstr ""
 
-#: src/ntasker/cli.py:3173
+#: src/ntasker/cli.py:3231
 msgid "Remove checkout and branch after a short undo window"
 msgstr ""
 
-#: src/ntasker/cli.py:3174
+#: src/ntasker/cli.py:3232
 msgid "Take a pending discard back"
 msgstr ""
 
-#: src/ntasker/cli.py:3183
-msgid "Claude Code projects"
+#: src/ntasker/cli.py:3241
+msgid "Follow-up suggestions from finished runs -- the user decides"
 msgstr ""
 
-#: src/ntasker/cli.py:3186
-msgid "List discovered Claude projects"
+#: src/ntasker/cli.py:3243
+msgid "List open follow-ups, oldest first"
 msgstr ""
 
-#: src/ntasker/cli.py:3191
-msgid "Rename task projects to their Claude-project path form"
+#: src/ntasker/cli.py:3244
+msgid "Include accepted and rejected ones."
 msgstr ""
 
-#: src/ntasker/cli.py:3194
-msgid "Show planned renames without writing."
+#: src/ntasker/cli.py:3245
+msgid "Only this project (repeatable)."
 msgstr ""
 
-#: src/ntasker/cli.py:3199
-msgid "One project's data"
+#: src/ntasker/cli.py:3248
+msgid "Create a task from a follow-up"
 msgstr ""
 
-#: src/ntasker/cli.py:3202
-msgid "Show, set or regenerate the summary the inbox triage sees"
+#: src/ntasker/cli.py:3250
+msgid "Default: the follow-up's first line"
 msgstr ""
 
-#: src/ntasker/cli.py:3207
-msgid "Generate a new summary with Claude."
-msgstr ""
-
-#: src/ntasker/cli.py:3209
-msgid "Store this text ('' deletes)."
-msgstr ""
-
-#: src/ntasker/cli.py:3216
-msgid "Manage AI coding agents (list, install /task integration)."
-msgstr ""
-
-#: src/ntasker/cli.py:3221
-msgid "List agents with CLI availability + integration status."
-msgstr ""
-
-#: src/ntasker/cli.py:3228
-msgid "Install / check an agent's skill + /task slash command."
-msgstr ""
-
-#: src/ntasker/cli.py:3234 src/ntasker/cli.py:3264
-msgid "Slash command file name (default: task -> /task <id>)."
-msgstr ""
-
-#: src/ntasker/cli.py:3239 src/ntasker/cli.py:3269
-msgid "Overwrite divergent files (timestamped backup is created)."
-msgstr ""
-
-#: src/ntasker/cli.py:3242 src/ntasker/cli.py:3274
-msgid "Show planned actions without writing."
-msgstr ""
-
-#: src/ntasker/cli.py:3247 src/ntasker/cli.py:3279
-msgid "Read-only status check. Exit 0=identical, 1=drift, 2=not installed."
+#: src/ntasker/cli.py:3251
+msgid "Default: the rest of the text plus a link to the source task"
 msgstr ""
 
 #: src/ntasker/cli.py:3252
+msgid "Default: the source task's project"
+msgstr ""
+
+#: src/ntasker/cli.py:3255
+msgid "Reject a follow-up; the decision is kept"
+msgstr ""
+
+#: src/ntasker/cli.py:3263
+msgid "Claude Code projects"
+msgstr ""
+
+#: src/ntasker/cli.py:3266
+msgid "List discovered Claude projects"
+msgstr ""
+
+#: src/ntasker/cli.py:3271
+msgid "Rename task projects to their Claude-project path form"
+msgstr ""
+
+#: src/ntasker/cli.py:3274
+msgid "Show planned renames without writing."
+msgstr ""
+
+#: src/ntasker/cli.py:3279
+msgid "One project's data"
+msgstr ""
+
+#: src/ntasker/cli.py:3282
+msgid "Show, set or regenerate the summary the inbox triage sees"
+msgstr ""
+
+#: src/ntasker/cli.py:3287
+msgid "Generate a new summary with Claude."
+msgstr ""
+
+#: src/ntasker/cli.py:3289
+msgid "Store this text ('' deletes)."
+msgstr ""
+
+#: src/ntasker/cli.py:3296
+msgid "Manage AI coding agents (list, install /task integration)."
+msgstr ""
+
+#: src/ntasker/cli.py:3301
+msgid "List agents with CLI availability + integration status."
+msgstr ""
+
+#: src/ntasker/cli.py:3308
+msgid "Install / check an agent's skill + /task slash command."
+msgstr ""
+
+#: src/ntasker/cli.py:3314 src/ntasker/cli.py:3344
+msgid "Slash command file name (default: task -> /task <id>)."
+msgstr ""
+
+#: src/ntasker/cli.py:3319 src/ntasker/cli.py:3349
+msgid "Overwrite divergent files (timestamped backup is created)."
+msgstr ""
+
+#: src/ntasker/cli.py:3322 src/ntasker/cli.py:3354
+msgid "Show planned actions without writing."
+msgstr ""
+
+#: src/ntasker/cli.py:3327 src/ntasker/cli.py:3359
+msgid "Read-only status check. Exit 0=identical, 1=drift, 2=not installed."
+msgstr ""
+
+#: src/ntasker/cli.py:3332
 msgid "Override the agent's config home (also via its *_DIR/*_HOME env var)."
 msgstr ""
 
-#: src/ntasker/cli.py:3259
+#: src/ntasker/cli.py:3339
 msgid "Deprecated: use `ntasker agent install claude`."
 msgstr ""
 
-#: src/ntasker/cli.py:3284
+#: src/ntasker/cli.py:3364
 msgid "Override ~/.claude (also via NTASKER_CLAUDE_HOME env var)."
 msgstr ""
 
-#: src/ntasker/cli.py:3291
+#: src/ntasker/cli.py:3371
 msgid "Manage vendor assets (CDN by default, opt-in local cache)."
 msgstr ""
 
-#: src/ntasker/cli.py:3297
+#: src/ntasker/cli.py:3377
 msgid "Fetch vendor assets via HTTP into the user-data cache (SRI-verified)."
 msgstr ""
 
-#: src/ntasker/cli.py:3302
+#: src/ntasker/cli.py:3382
 msgid "Re-fetch existing files even when their SRI already matches."
 msgstr ""
 
-#: src/ntasker/cli.py:3306
+#: src/ntasker/cli.py:3386
 msgid "Delete the user-data asset cache."
 msgstr ""
 
-#: src/ntasker/cli.py:3310
+#: src/ntasker/cli.py:3390
 msgid "Skip the confirmation prompt."
 msgstr ""
 
-#: src/ntasker/cli.py:3314
+#: src/ntasker/cli.py:3394
 msgid "Show cache state + active mode."
 msgstr ""
 
-#: src/ntasker/cli.py:3321
+#: src/ntasker/cli.py:3401
 msgid "Install nTasker as an OS service (systemd / launchd)."
 msgstr ""
 
-#: src/ntasker/cli.py:3325
+#: src/ntasker/cli.py:3405
 msgid "Install + enable the service."
 msgstr ""
 
-#: src/ntasker/cli.py:3331
+#: src/ntasker/cli.py:3411
 msgid "Also install a daily timer that runs `ntasker self-update`."
 msgstr ""
 
-#: src/ntasker/cli.py:3335
+#: src/ntasker/cli.py:3415
 msgid "Disable + remove the service."
 msgstr ""
 
-#: src/ntasker/cli.py:3338
+#: src/ntasker/cli.py:3418
 msgid "Show service install / active state."
 msgstr ""
 
-#: src/ntasker/cli.py:3341
+#: src/ntasker/cli.py:3421
 msgid "Start the installed service."
 msgstr ""
 
-#: src/ntasker/cli.py:3344
+#: src/ntasker/cli.py:3424
 msgid "Stop the running service."
 msgstr ""
 
-#: src/ntasker/cli.py:3349
+#: src/ntasker/cli.py:3429
 msgid "Restart the service to pick up a deployed version (deploy hook)."
 msgstr ""
 
-#: src/ntasker/cli.py:3356
+#: src/ntasker/cli.py:3436
 msgid "Restart even while task sessions run (they get killed)."
 msgstr ""
 
-#: src/ntasker/cli.py:3363
+#: src/ntasker/cli.py:3443
 msgid "Upgrade nTasker from PyPI, then restart the service."
 msgstr ""
 
-#: src/ntasker/cli.py:3368
+#: src/ntasker/cli.py:3448
 msgid "Upgrade only; do not restart the running service."
 msgstr ""
 
-#: src/ntasker/cli.py:3375
+#: src/ntasker/cli.py:3455
 msgid "Print or install the shell completion script (bash, zsh)."
 msgstr ""
 
-#: src/ntasker/cli.py:3382
+#: src/ntasker/cli.py:3462
 msgid ""
 "Write the script to the user-data dir and source it from the shell's rc "
 "file."
 msgstr ""
 
-#: src/ntasker/cli.py:3385
+#: src/ntasker/cli.py:3465
 msgid "Remove the script and the rc-file line."
 msgstr ""
 
-#: src/ntasker/cli.py:3455
+#: src/ntasker/cli.py:3535
 #, python-brace-format
 msgid "nTasker: creating DB at {path}"
 msgstr ""
@@ -4138,7 +4231,7 @@ msgstr ""
 msgid "Queue starts tasks automatically"
 msgstr ""
 
-#: src/ntasker/settings.py:817 src/ntasker/templates/index.html:1148
+#: src/ntasker/settings.py:817 src/ntasker/templates/index.html:1155
 #: src/ntasker/templates/settings.html:325
 msgid "Inbox"
 msgstr ""
@@ -5365,19 +5458,19 @@ msgstr ""
 msgid "Hidden"
 msgstr ""
 
-#: src/ntasker/templates/index.html:843
+#: src/ntasker/templates/index.html:850
 msgid "More options"
 msgstr ""
 
-#: src/ntasker/templates/index.html:1115 src/ntasker/templates/index.html:2329
+#: src/ntasker/templates/index.html:1122 src/ntasker/templates/index.html:2376
 msgid "Continue on failure"
 msgstr ""
 
-#: src/ntasker/templates/index.html:1133
+#: src/ntasker/templates/index.html:1140
 msgid "Create + Run"
 msgstr ""
 
-#: src/ntasker/templates/index.html:2321
+#: src/ntasker/templates/index.html:2368
 msgid "This task is a draft"
 msgstr ""
 

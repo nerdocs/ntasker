@@ -1598,6 +1598,63 @@ def cmd_worktree_decide(args: argparse.Namespace) -> int:
     return 0
 
 
+def _followup_request(
+    args: argparse.Namespace, method: str, path: str, body: dict | None = None
+) -> tuple[int, Any]:
+    """One call for ``ntasker followup``; prints errors, returns ``(rc, body)``."""
+    try:
+        status, data = _api_call(_server_base(args), method, path, body)
+    except OSError as exc:
+        print(_("nTasker: server not reachable ({err})").format(err=exc), file=sys.stderr)
+        return 1, {}
+    if status >= 400:
+        print(_("nTasker: {detail}").format(detail=data.get("detail", status)), file=sys.stderr)
+        return 1, data
+    return 0, data
+
+
+def cmd_followup_list(args: argparse.Namespace) -> int:
+    """Open follow-ups (``--all``: decided ones too), oldest first."""
+    from urllib.parse import urlencode  # noqa: PLC0415
+
+    states = ["open", "accepted", "rejected"] if args.all else ["open"]
+    query = urlencode([("state", s) for s in states] + [("project", p) for p in args.project])
+    rc, items = _followup_request(args, "GET", f"/api/followups?{query}")
+    if rc:
+        return rc
+    if args.json:
+        print(json.dumps(items, indent=2, ensure_ascii=False))
+        return 0
+    for f in items:
+        state = f["state"] if f["state"] != "accepted" else f"-> #{f['task_id']}"
+        print(f"{f['id']:>4}  {state:<9} #{f['source_task_id']} {f['source_title']}")
+        print(f"      {f['text']}")
+    return 0
+
+
+def cmd_followup_accept(args: argparse.Namespace) -> int:
+    """Create a task from an open follow-up (the user's decision, never an agent's)."""
+    body: dict[str, Any] = {"by": "cli"}
+    for key in ("title", "description", "project", "priority"):
+        if getattr(args, key) is not None:
+            body[key] = getattr(args, key)
+    rc, task = _followup_request(args, "POST", f"/api/followups/{args.followup_id}/accept", body)
+    if rc:
+        return rc
+    print(_("Follow-up #{fid} -> task #{id} {title}").format(
+        fid=args.followup_id, id=task["id"], title=task["title"]))
+    return 0
+
+
+def cmd_followup_reject(args: argparse.Namespace) -> int:
+    """Reject an open follow-up; the decision is recorded (the user's, never an agent's)."""
+    rc, _data = _followup_request(args, "POST", f"/api/followups/{args.followup_id}/reject", {"by": "cli"})
+    if rc:
+        return rc
+    print(_("Follow-up #{id} rejected").format(id=args.followup_id))
+    return 0
+
+
 def cmd_finish(args: argparse.Namespace) -> int:
     """Report the run's outcome -- the agent's one hand-off call.
 
@@ -2966,7 +3023,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sp_finish.add_argument(
         "--next", action="append", dest="next",
-        help=_("A follow-up suggestion for the user (repeatable); never creates a task."),
+        help=_("A follow-up suggestion for the user (repeatable); kept until the user "
+               "accepts or rejects it, never creates a task by itself."),
     )
     # Server to talk to; default NTASKER_URL (set inside spawned sessions).
     sp_finish.add_argument("--host", default=None)
@@ -3178,6 +3236,28 @@ def build_parser() -> argparse.ArgumentParser:
         wp.add_argument("--host", default=None)
         wp.add_argument("--port", type=int, default=None)
         wp.set_defaults(func=cmd_worktree_decide, action=action)
+
+    # followup ------------------------------------------------------------
+    sp_fu = sub.add_parser("followup", help=_("Follow-up suggestions from finished runs -- the user decides"))
+    fu_sub = sp_fu.add_subparsers(dest="followup_cmd", required=True)
+    fp = fu_sub.add_parser("list", help=_("List open follow-ups, oldest first"))
+    fp.add_argument("--all", action="store_true", help=_("Include accepted and rejected ones."))
+    fp.add_argument("--project", action="append", default=[], help=_("Only this project (repeatable)."))
+    fp.add_argument("--json", action="store_true")
+    fp.set_defaults(func=cmd_followup_list)
+    fp = fu_sub.add_parser("accept", help=_("Create a task from a follow-up"))
+    fp.add_argument("followup_id", type=int)
+    fp.add_argument("--title", help=_("Default: the follow-up's first line"))
+    fp.add_argument("--description", help=_("Default: the rest of the text plus a link to the source task"))
+    fp.add_argument("--project", help=_("Default: the source task's project"))
+    fp.add_argument("--priority", choices=["critical", "high", "normal", "low"])
+    fp.set_defaults(func=cmd_followup_accept)
+    fp = fu_sub.add_parser("reject", help=_("Reject a follow-up; the decision is kept"))
+    fp.add_argument("followup_id", type=int)
+    fp.set_defaults(func=cmd_followup_reject)
+    for fp in fu_sub.choices.values():
+        fp.add_argument("--host", default=None)
+        fp.add_argument("--port", type=int, default=None)
 
     # projects ------------------------------------------------------------
     sp_proj = sub.add_parser("projects", help=_("Claude Code projects"))
@@ -3424,9 +3504,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "assets" and getattr(args, "assets_cmd", None) in {"fetch", "remove"}:
         set_active_language(resolve_for_cli())
         return args.func(args)
-    # `stop`, `lock`, `finish`, `hook` and messaging are pure HTTP requests to a running
-    # server -- never create a DB for them (hooks fire inside every spawned session).
-    if args.command in {"stop", "lock", "finish", "hook", "peers", "msg", "inbox", "wait-for"}:
+    # `stop`, `lock`, `finish`, `hook`, `followup` and messaging are pure HTTP requests to
+    # a running server -- never create a DB for them (hooks fire inside every spawned session).
+    if args.command in {"stop", "lock", "finish", "hook", "followup", "peers", "msg", "inbox", "wait-for"}:
         set_active_language(resolve_for_cli())
         return args.func(args)
     # `service` (install/uninstall/status), `self-update` and `completion`

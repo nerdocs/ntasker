@@ -91,6 +91,12 @@ until you say so.
 
 See [docs/inbox.md](docs/inbox.md).
 
+## Follow-ups
+
+When an agent finishes a task and suggests further work (`ntasker finish --next "..."`), each suggestion is kept as a
+follow-up in its own section between the queue and the task list -- until you turn it into a task (prefilled, editable)
+or reject it. See [docs/followups.md](docs/followups.md).
+
 ## Projects
 
 The sidebar lists every project under your `projects_dir` as a tree of families and groups, with a search field by
@@ -140,6 +146,7 @@ slots: [docs/plugins.md](docs/plugins.md).
 | [Worktree runs](docs/worktrees.md) | Tasks in a shared git worktree on their own branch; merge, keep or discard at the end |
 | [Kanban view](docs/kanban.md) | Board vs. list view, drag-and-drop, keyboard shortcuts |
 | [Inbox](docs/inbox.md) | Raw notes triaged into task proposals by a stateless `claude -p` call |
+| [Follow-ups](docs/followups.md) | Agents' `finish --next` suggestions, kept until you accept or reject them |
 | [Projects](docs/projects.md) | Sidebar tree, project families, search, new-project dialog, misc project |
 | [Service](docs/service.md) | systemd / launchd, auto-update, uninstall |
 | [Development](docs/development.md) | Repo setup, smoke test, translations |

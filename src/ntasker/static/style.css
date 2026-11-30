@@ -1730,3 +1730,9 @@ h3 + p + .setting-row {
 .kanban-card:has(.plan-pick:checked) {
     box-shadow: inset 0 0 0 2px var(--tblr-primary);
 }
+
+/* Follow-ups section: an agent's suggestion keeps its line breaks. */
+.followup-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

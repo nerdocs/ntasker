@@ -494,6 +494,9 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         outcomes: [],
         outcomesOpen: false,
         _outcomesRaw: null,
+        // Open follow-ups (/api/followups) under the sidebar's project filter,
+        // oldest first -- the section between the queue and the task list.
+        followups: [],
         // Git worktrees tasks run in (/api/worktrees): open ones, pending
         // decisions first. ``wtDecision`` = the tree in the decision dialog
         // (with its git facts), null when closed.
@@ -709,6 +712,7 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             draft: false,      // parked idea: never started by anyone
             fasttrack: false,  // the agent commits + finishes the task itself
             fail_continue: false, // with fasttrack: a failed run leaves the queue
+            followupId: null,  // set by "Create task" on a follow-up: saving accepts it
         },
         // Dependency autocomplete suggestions for the currently focused
         // input (form or edit -- only one is open at a time).
@@ -1532,6 +1536,7 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         toggleNewTaskForm() {
             this.formOpen = !this.formOpen;
             this.formProjectLocked = false;
+            if (!this.formOpen) this.form.followupId = null;
             if (this.formOpen) {
                 this.$nextTick(() => requestAnimationFrame(
                     () => this.$refs.titleInput?.focus()));
@@ -2141,18 +2146,6 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             return files.length > 5 ? `${head}, +${files.length - 5}` : head;
         },
 
-        // A suggested follow-up -> the new-task form, prefilled. Nothing is
-        // created until the user presses Create (agents never create tasks).
-        prefillTask(outcome, title) {
-            this.form.title = title;
-            this.form.project = outcome.project || '';
-            this.form.description = _i('outcome_followup_of', { id: outcome.task_id, title: outcome.title });
-            this.formOpen = true;
-            this.formMoreOpen = true;
-            if (this.claudeView !== null) location.hash = '#/';
-            this.$nextTick(() => this.$refs.titleInput?.focus());
-        },
-
         // Take a /api/queue payload into state.
         _applyQueue(d) {
             this.queue = d.items || [];
@@ -2513,8 +2506,66 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         },
 
         async loadTasks() {
-            this.tasks = this._mergeTasks(await this._fetchTasks(this.viewMode));
+            const [rows] = await Promise.all([this._fetchTasks(this.viewMode), this.loadFollowups()]);
+            this.tasks = this._mergeTasks(rows);
             await this.loadCounts();
+        },
+
+        // ---- Follow-ups (agents' `finish --next`; only the user decides) ----
+        // Reloaded with the task list, so the project filter applies to both.
+        async loadFollowups() {
+            const params = new URLSearchParams();
+            for (const v of this.projectFilter) params.append('project', v);
+            try {
+                const r = await fetch('/api/followups?' + params);
+                if (r.ok) this.followups = await r.json();
+            } catch (_e) { /* leave the last known list */ }
+        },
+
+        // "Create task": the new-task form, prefilled and editable; saving it
+        // accepts the follow-up (see createTask).
+        acceptFollowup(f) {
+            this.form.title = f.title;
+            this.form.description = f.description;
+            this.form.project = f.project || '';
+            this.form.followupId = f.id;
+            this.formOpen = true;
+            this.formMoreOpen = true;
+            if (this.claudeView !== null) location.hash = '#/';
+            this.$nextTick(() => {
+                const el = this.$refs.titleInput;
+                if (!el) return;
+                el.focus();
+                el.scrollIntoView({ block: 'nearest' });
+            });
+        },
+
+        async rejectFollowup(f) {
+            const r = await fetch(`/api/followups/${f.id}/reject`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ by: 'ui' }),
+            });
+            if (!r.ok) {
+                this.showToast(await this._errorDetail(r, 'update_failed'), 'danger');
+                return;
+            }
+            if (this.form.followupId === f.id) this.form.followupId = null;
+            this.showToast(_i('followup_rejected'), 'success');
+            await this.loadTasks();
+        },
+
+        openFollowups(task) {
+            return (task.followups || []).filter(f => f.state === 'open');
+        },
+
+        followupStateLabel(f) {
+            return _i('followup_state_' + f.state, { id: f.task_id });
+        },
+
+        followupBadgeTitle(task) {
+            return _i('followups') + '\n' + (task.followups || [])
+                .map(f => `${f.title} — ${this.followupStateLabel(f)}`).join('\n');
         },
 
         // Rows for ``view`` ('list' | 'kanban') under the current filters.
@@ -2626,7 +2677,10 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
                 fail_continue: this.form.fasttrack && this.form.fail_continue,
             };
             if (typeof this.pluginCreatePayload === 'function') this.pluginCreatePayload(body);
-            const r = await fetch('/api/tasks', {
+            // From a follow-up: the same task, created by accepting it.
+            const followupId = this.form.followupId;
+            if (followupId) body.by = 'ui';
+            const r = await fetch(followupId ? `/api/followups/${followupId}/accept` : '/api/tasks', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body),
@@ -2651,6 +2705,7 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             this.form.draft = false;
             this.form.fasttrack = false;
             this.form.fail_continue = false;
+            this.form.followupId = null;
             if (typeof this.pluginResetForm === 'function') this.pluginResetForm();
             // Keep project selection for rapid same-project entry.
             await this.refreshAll();

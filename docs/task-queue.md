@@ -278,6 +278,7 @@ ntasker queue start [--host --port]  # resume
 ntasker queue pause
 ntasker queue plan [--host --port]    # let an agent order the queue and start it (needs a running server)
 ntasker run <id...> [--open] [--host --port]   # the run button, from a terminal (needs a running server)
+ntasker run --project <name> [--prompt "..."] [--open]   # the sidebar's quick run (a new Quicktask)
 ntasker report <id> [--file f.md]  # store the agent's final report (Markdown from stdin)
 ntasker patch <id> --report "..."  # same; '' clears
 ntasker finish <id> --status ok|failed|blocked [--summary "..."] [--commit sha] [--next "..."] [--files a,b]
@@ -292,6 +293,11 @@ to `wip`, clear an `ended` flag. It answers with the position in that lane -- `1
 run view's URL (`http://<host>:<port>/#/run/<id>`), which `--open` opens in a browser. A paused queue is pointed out,
 because then nothing starts at all. Several ids in one call are queued in the order given. With `--now` the task
 does not wait for its lane (`POST /api/queue/start-now`) -- the panel's start-now button.
+
+`ntasker run --project <name>` is the sidebar's quick run instead (`POST /api/projects/quick-run`): it creates a new
+`wip` task in that project and queues it as a Quicktask -- without `--prompt` a placeholder the agent names itself,
+with it the prompt is the task. It prints the new id and its run view's URL. Ids and `--project` are mutually
+exclusive; `--now` only goes with ids (a Quicktask bypasses the lanes anyway, see `quicktasks_bypass_lanes`).
 
 `ntasker queue add <id...>` is the *worklist* edit next to it -- the CLI twin of dragging cards onto the panel. It
 writes the DB directly (no server needed), appends or, with `--top`, jumps the line; it does not move a task to `wip`

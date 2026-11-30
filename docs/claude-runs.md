@@ -74,6 +74,7 @@ The run button has a CLI twin -- the *remote* start, for when the board is not t
 ```
 ntasker run 123            # queue it and print where to watch it
 ntasker run 123 --open     # ... and open that view in a browser
+ntasker run --project foo [--prompt "..."]   # the sidebar's quick run: a new task, started at once
 ```
 
 It posts to the same endpoint the button uses, so everything above applies unchanged: the task lands in its project's

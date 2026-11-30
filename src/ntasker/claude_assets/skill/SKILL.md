@@ -439,6 +439,7 @@ own instead of doing it here:
 
 ```bash
 ntasker run 43 [--open]     # the board's run button; prints lane pos + URL
+ntasker run --project p [--prompt "..."]   # the sidebar's quick run -- creates a task
 ```
 
 Server-only. It starts an agent session, so it is the user's call, never the

@@ -22,6 +22,7 @@ Every command honours the global flags below and resolves the database via the
 | `ntasker tag-rm  <id> <t>`  | Remove a tag                                                  |
 | `ntasker stats [filters]`   | Tab counts (open/done/archive) honoring filters               |
 | `ntasker run <id...>`       | Start tasks like the board's run button; `--open` opens the run view |
+| `ntasker run --project <p>` | The sidebar's quick run: new task in `<p>`, started at once; `--prompt` = the task |
 | `ntasker queue list`        | Show the auto-run queue in run order, plus its on/off state   |
 | `ntasker queue add <id...>` | Queue tasks (`--top` inserts at the front); an already-queued id moves |
 | `ntasker queue rm <id...>`  | Take tasks out of the queue                                   |

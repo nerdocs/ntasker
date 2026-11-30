@@ -1401,8 +1401,25 @@ def cmd_run(args: argparse.Namespace) -> int:
     free. Server-only -- the worker lives in the running server, so without one
     nothing would ever start. Prints the run view's URL, which ``--open``
     opens. ``--now`` adds the panel's start-now button: the task starts even
-    while its lane or a directory it needs is taken.
+    while its lane or a directory it needs is taken. ``--project`` instead of
+    ids is the sidebar's quick run (:func:`_run_quick`).
     """
+    if bool(args.task_id) == bool(args.project):
+        print(
+            _("nTasker: give either task ids or --project <name> -- e.g. `ntasker run 43` "
+              "or `ntasker run --project myproject`"),
+            file=sys.stderr,
+        )
+        return 2
+    if args.prompt is not None and not args.project:
+        print(_("nTasker: --prompt only goes with --project"), file=sys.stderr)
+        return 2
+    if args.now and args.project:
+        print(_("nTasker: --now only goes with task ids -- a quick run starts at once anyway"),
+              file=sys.stderr)
+        return 2
+    if args.project:
+        return _run_quick(args)
     rc = _reject_unqueueable(args.task_id)
     if rc is not None:
         return rc
@@ -1452,6 +1469,43 @@ def cmd_run(args: argparse.Namespace) -> int:
         import webbrowser  # noqa: PLC0415
 
         webbrowser.open(f"{base}/#/run/{args.task_id[0]}")
+    return 0
+
+
+def _run_quick(args: argparse.Namespace) -> int:
+    """The sidebar's quick run from a terminal (``POST /api/projects/quick-run``).
+
+    Creates a new ``wip`` task in ``--project`` and queues it as a Quicktask:
+    without ``--prompt`` a placeholder the agent names itself, with it the
+    prompt is the task. Prints the new id and its run view's URL.
+    """
+    base = _server_base(args)
+    try:
+        status, data = _api_call(
+            base, "POST", "/api/projects/quick-run",
+            {"project": args.project, "prompt": args.prompt},
+        )
+    except OSError as exc:
+        print(_("nTasker: server not reachable ({err})").format(err=exc), file=sys.stderr)
+        return 1
+    if status >= 400:
+        print(_("nTasker: {detail}").format(detail=data.get("detail", status)), file=sys.stderr)
+        return 1
+    url = f"{base}/#/run/{data['id']}"
+    print(_("#{id} quick run in {project}; watch it at {url}").format(
+        id=data["id"], project=data["project"], url=url
+    ))
+    from ntasker.settings import get_queue_enabled  # noqa: PLC0415
+
+    if not get_queue_enabled():   # a Quicktask also waits while the queue is paused
+        print(
+            _("nTasker: note -- the queue is paused; `ntasker queue start` runs it"),
+            file=sys.stderr,
+        )
+    if args.open:
+        import webbrowser  # noqa: PLC0415
+
+        webbrowser.open(url)
     return 0
 
 
@@ -3143,7 +3197,17 @@ def build_parser() -> argparse.ArgumentParser:
     sp_run = sub.add_parser(
         "run", help=_("Start a task in the UI -- the board's run button, from a terminal")
     )
-    sp_run.add_argument("task_id", type=_task_id, nargs="+")
+    sp_run.add_argument("task_id", type=_task_id, nargs="*")
+    sp_run.add_argument(
+        "--project",
+        default=None,
+        help=_("Quick run: a new task in this project, started at once -- the sidebar's quick run"),
+    )
+    sp_run.add_argument(
+        "--prompt",
+        default=None,
+        help=_("With --project: the prompt for the agent (the task); without, the agent names it"),
+    )
     sp_run.add_argument(
         "--open", action="store_true", help=_("Open the run view in a browser")
     )

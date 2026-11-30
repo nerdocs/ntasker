@@ -100,3 +100,37 @@ def test_run_without_a_server_exits_1(env, monkeypatch, capsys):
     monkeypatch.setattr(cli, "_api_call", boom)
     assert cli.main(["--db", env, "run", str(tid)]) == 1
     assert "not reachable" in capsys.readouterr().err
+
+
+def test_run_project_posts_the_quick_run(env, monkeypatch, capsys):
+    calls: list = []
+
+    def api_call(base, method, path, body=None, timeout=5.0):
+        calls.append((method, path, body))
+        return 201, {"id": 7, "project": "p"}
+
+    monkeypatch.setattr(cli, "_api_call", api_call)
+    assert cli.main(["--db", env, "run", "--project", "p", "--prompt", "do it"]) == 0
+    assert calls == [("POST", "/api/projects/quick-run", {"project": "p", "prompt": "do it"})]
+    assert f"{BASE}/#/run/7" in capsys.readouterr().out
+
+
+def test_run_project_without_prompt_sends_none(env, monkeypatch):
+    calls: list = []
+    monkeypatch.setattr(
+        cli, "_api_call",
+        lambda b, m, p, body=None, timeout=5.0: calls.append(body) or (201, {"id": 1, "project": "p"}),
+    )
+    assert cli.main(["--db", env, "run", "--project", "p"]) == 0
+    assert calls == [{"project": "p", "prompt": None}]
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [["run"], ["run", "1", "--project", "p"], ["run", "1", "--prompt", "x"],
+     ["run", "--project", "p", "--now"]],
+)
+def test_run_rejects_bad_combinations(env, fake_server, argv, capsys):
+    assert cli.main(["--db", env, *argv]) == 2
+    assert fake_server == []
+    assert capsys.readouterr().err

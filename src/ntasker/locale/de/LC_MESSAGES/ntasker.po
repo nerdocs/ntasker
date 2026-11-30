@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ntasker 1.3.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 11:58+0100\n"
+"POT-Creation-Date: 2026-11-30 13:00+0100\n"
 "PO-Revision-Date: 2026-05-02 09:19+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -848,14 +848,8 @@ msgid "No live session -- the command cannot run."
 msgstr "Keine laufende Session -- der Befehl kann nicht laufen."
 
 #: src/ntasker/app.py:703
-#, fuzzy
 msgid "The agent is busy -- run the command once its turn is over."
-msgstr ""
-"Der Agent arbeitet noch -- führe den Befehl aus, sobald er fertig ist.Der"
-" Agent arbeitet noch -- führe den Befehl aus, sobald er fertig ist.Der "
-"Agent arbeitet noch -- führe den Befehl aus, sobald er fertig "
-"ist.Nachricht #{mid} an #{id} -- sie erreicht die Session, sobald deren "
-"Zug vorbei ist."
+msgstr "Der Agent arbeitet noch -- führe den Befehl aus, sobald er fertig ist."
 
 #: src/ntasker/app.py:704
 msgid "More send options"

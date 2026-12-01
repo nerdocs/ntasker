@@ -21,6 +21,8 @@ const LS_KEY_SORT_MODE = 'ntasker.sortMode';
 const LS_KEY_KANBAN_DONE_COLLAPSED = 'ntasker.kanbanDoneCollapsed';
 const LS_KEY_SHOW_EMPTY_PROJECTS = 'ntasker.showEmptyProjects';
 const LS_KEY_FORM_MORE_OPEN = 'ntasker.formMoreOpen';
+// Follow-ups card on the task page: unfolded by default.
+const LS_KEY_FOLLOWUPS_OPEN = 'ntasker.followupsOpen';
 const LS_KEY_EXPANDED_PROJECT_GROUPS = 'ntasker.expandedProjectGroups';
 const LS_KEY_SHOW_HIDDEN_PROJECTS = 'ntasker.showHiddenProjects';
 // Sidebar tree: a project name is split at the first of these to find the
@@ -417,6 +419,8 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         // Everything but title + description sits behind "More options";
         // folded by default, the user's choice is persisted.
         formMoreOpen: localStorage.getItem(LS_KEY_FORM_MORE_OPEN) === '1',
+        // Follow-ups card folded or not; persisted (see toggleFollowupsOpen).
+        followupsOpen: localStorage.getItem(LS_KEY_FOLLOWUPS_OPEN) !== '0',
         // The project field is locked while the form was opened from a
         // project's "+" (the project is given); the header toggle unlocks it.
         formProjectLocked: false,
@@ -2524,6 +2528,12 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         },
 
         // "Create task": the new-task form, prefilled and editable; saving it
+        // Folds / unfolds the follow-ups card; the choice survives reloads.
+        toggleFollowupsOpen() {
+            this.followupsOpen = !this.followupsOpen;
+            localStorage.setItem(LS_KEY_FOLLOWUPS_OPEN, this.followupsOpen ? '1' : '0');
+        },
+
         // accepts the follow-up (see createTask).
         acceptFollowup(f) {
             this.form.title = f.title;

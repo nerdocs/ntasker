@@ -1588,14 +1588,18 @@
                 {# ===== Follow-ups ===== #}
                 {# Open suggestions agents reported with `ntasker finish --next`, filtered by the sidebar's #}
                 {# project filter and the search box. Only the user decides: create a task (prefilled form) or reject. #}
+                {# The header folds the card (persisted); unfolded, the list scrolls after about ten rows. #}
                 <div class="card mb-3 followups" x-show="followups.length" x-cloak>
-                    <div class="card-header py-2">
+                    <button type="button" class="card-header py-2 followups-toggle" @click="toggleFollowupsOpen()"
+                            :aria-expanded="followupsOpen ? 'true' : 'false'"
+                            :title="followupsOpen ? $i18n('followups_fold') : $i18n('followups_unfold')">
+                        <i class="ti me-1" :class="followupsOpen ? 'ti-chevron-down' : 'ti-chevron-right'"></i>
                         <h3 class="card-title mb-0">
                             <i class="ti ti-arrow-forward-up me-1"></i><span x-text="$i18n('followups')"></span>
                         </h3>
                         <span class="badge bg-orange-lt ms-2" x-text="followups.length"></span>
-                    </div>
-                    <div class="list-group list-group-flush">
+                    </button>
+                    <div class="list-group list-group-flush followups-list" x-show="followupsOpen">
                         <template x-for="f in followups" :key="f.id">
                             <div class="list-group-item followup-item d-flex align-items-start gap-2">
                                 <div class="flex-fill min-w-0">

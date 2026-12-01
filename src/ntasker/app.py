@@ -636,6 +636,8 @@ def build_js_strings() -> dict[str, str]:
         "followup_from": _("Creating a task from follow-up #{id}"),
         "followup_detach": _("Create a plain task instead"),
         "followup_source": _("from #{id}"),
+        "followups_fold": _("Fold follow-ups"),
+        "followups_unfold": _("Show follow-ups"),
         "followup_state_open": _("open"),
         "followup_state_accepted": _("task #{id} created"),
         "followup_state_rejected": _("rejected"),

@@ -1736,6 +1736,18 @@ h3 + p + .setting-row {
     box-shadow: inset 0 0 0 2px var(--tblr-primary);
 }
 
+/* Follow-ups card: the whole header folds it; the list scrolls after about ten rows. */
+.followups-toggle {
+    width: 100%;
+    border: 0;
+    background: none;
+    text-align: start;
+}
+.followups-list {
+    max-height: 36rem;
+    overflow-y: auto;
+}
+
 /* Follow-ups section: an agent's suggestion keeps its line breaks. */
 .followup-text {
     white-space: pre-wrap;

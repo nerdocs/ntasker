@@ -1,4 +1,5 @@
 <!doctype html>
+{% from "_project_chip.html" import project_chip %}
 <html lang="{{ language }}" data-bs-theme="light">
 <head>
     <meta charset="utf-8">
@@ -1597,9 +1598,14 @@
                             <div class="list-group-item followup-item d-flex align-items-start gap-2">
                                 <div class="flex-fill min-w-0">
                                     <div class="followup-text" x-text="f.text"></div>
-                                    <div class="text-secondary small">
-                                        <span class="font-monospace" x-text="`#${f.source_task_id}`"></span>
-                                        <span x-text="f.source_title"></span>
+                                    {# Project chip (same as the task list's) + the task the suggestion came from. #}
+                                    <div class="d-flex flex-wrap align-items-center gap-1 text-secondary small">
+                                        {{ project_chip('f.project') }}
+                                        <span class="ms-1" :title="f.source_title">
+                                            <i class="ti ti-corner-down-right"></i>
+                                            <span x-text="$i18n('followup_source', {id: f.source_task_id})"></span>
+                                            <span x-text="f.source_title"></span>
+                                        </span>
                                         <span class="ms-2" :title="formatAbsolute(f.created_at)"
                                               x-text="formatRelative(f.created_at)"></span>
                                     </div>
@@ -1707,35 +1713,7 @@
                                                 </span>
                                             </template>
 
-                                            {# Project badge -- click to toggle project filter #}
-                                            <template x-if="task.project && !isMisc(task.project)">
-                                                <span class="badge bg-blue-lt"
-                                                      role="button"
-                                                      style="cursor: pointer"
-                                                      :title="$i18n('filter_project', {name: task.project})"
-                                                      @click.stop="toggleProject(task.project)"
-                                                      x-text="task.project"></span>
-                                            </template>
-                                            {# Misc project: grey badge with the fixed label #}
-                                            <template x-if="isMisc(task.project)">
-                                                <span class="badge bg-secondary-lt"
-                                                      role="button"
-                                                      style="cursor: pointer"
-                                                      :title="$i18n('filter_project', {name: task.project})"
-                                                      @click.stop="toggleProject(task.project)">
-                                                    <i class="ti ti-inbox me-1"></i><span x-text="$i18n('misc_project')"></span>
-                                                </span>
-                                            </template>
-                                            {# Cross-project marker (no project) -- click toggles __none__ #}
-                                            <template x-if="!task.project">
-                                                <span class="badge bg-secondary-lt"
-                                                      role="button"
-                                                      style="cursor: pointer"
-                                                      :title="$i18n('filter_cross_project')"
-                                                      @click.stop="toggleProject('__none__')">
-                                                    <i class="ti ti-asterisk me-1"></i>—
-                                                </span>
-                                            </template>
+                                            {{ project_chip('task.project') }}
 
                                             {# Phase badge -- click to toggle phase filter #}
                                             <template x-if="task.phase === 'wip'">
@@ -2000,19 +1978,7 @@
                                                  x-cloak></div>
 
                                             <div class="d-flex flex-wrap gap-1 small">
-                                                <template x-if="task.project && !isMisc(task.project)">
-                                                    <span class="badge bg-blue-lt" x-text="task.project"></span>
-                                                </template>
-                                                <template x-if="isMisc(task.project)">
-                                                    <span class="badge bg-secondary-lt" :title="task.project">
-                                                        <i class="ti ti-inbox me-1"></i><span x-text="$i18n('misc_project')"></span>
-                                                    </span>
-                                                </template>
-                                                <template x-if="!task.project">
-                                                    <span class="badge bg-secondary-lt">
-                                                        <i class="ti ti-asterisk"></i>
-                                                    </span>
-                                                </template>
+                                                {{ project_chip('task.project', clickable=False) }}
 
                                                 <template x-if="task.priority === 'critical'">
                                                     <span class="badge bg-danger text-white">

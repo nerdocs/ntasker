@@ -510,7 +510,9 @@
         {# ("thrito", "thrito-meta", ...). A family folds behind a chevron; #}
         {# its head is the prefix project itself when one exists, else a   #}
         {# label-only header carrying the family's open-task total.        #}
-        <template x-for="row in projectTree" :key="row.name">
+        {# The key tells both kinds apart: a reused row flipping from project #}
+        {# to label-only would re-run its stale bindings on a null project.  #}
+        <template x-for="row in projectTree" :key="(row.project ? 'p:' : 'f:') + row.name">
             <div class="project-node"
                  :class="{ 'is-open': row.expanded, 'is-family': row.children.length, 'drop-target': dragOverFamily === row.name && row.name !== '__none__' }"
                  @dragover.prevent="onProjectDragOver($event, row)"

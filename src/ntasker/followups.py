@@ -47,13 +47,21 @@ def record(
     """Store one open follow-up per non-empty text of ``task``'s ``finish``.
 
     Source title and project are copied, so the row stays readable after the
-    source task is gone. The text is kept in full. Returns the new ids.
+    source task is gone. The text is kept in full. A text the project already
+    has as a follow-up -- in any state, compared by :func:`_norm` -- is
+    skipped: a rejected suggestion is not asked again, an open or accepted one
+    not twice. Returns the new ids.
     """
+    seen = {
+        _norm(r["text"])
+        for r in conn.execute("SELECT text FROM followups WHERE project IS ?", (task["project"],))
+    }
     ids = []
     for text in texts:
         text = text.strip()
-        if not text:
+        if not text or _norm(text) in seen:
             continue
+        seen.add(_norm(text))
         cur = conn.execute(
             "INSERT INTO followups (source_task_id, source_title, project, outcome_id, text) "
             "VALUES (?, ?, ?, ?, ?)",
@@ -61,6 +69,11 @@ def record(
         )
         ids.append(int(cur.lastrowid or 0))
     return ids
+
+
+def _norm(text: str) -> str:
+    """Duplicate key of a follow-up text: case and whitespace runs ignored."""
+    return " ".join(text.split()).casefold()
 
 
 def split_text(text: str) -> tuple[str, str]:

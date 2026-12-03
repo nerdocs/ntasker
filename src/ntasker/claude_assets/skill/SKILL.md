@@ -258,7 +258,17 @@ line = the title it would get, the rest = its description). Since v3.23 every
 `--next` of every `finish` -- fasttrack or not, any status -- is stored as an
 open follow-up and stays visible to the user until they create a task from it
 or reject it; it **never** creates a task by itself. Don't repeat follow-ups
-only in the report prose -- put each into its own `--next`. `--file <path>` instead of stdin also works. `finish` talks to the
+only in the report prose -- put each into its own `--next`.
+
+**Be stingy with `--next`** -- every one costs the user a decision:
+- At most **two** per `finish`; usually none. Pick the most important.
+- Only concrete, self-contained work a separate task is worth: a real bug, a
+  missing piece the task deliberately left out. State what and where.
+- **Not** a follow-up: commit messages, "check whether ...", vague
+  refactoring ideas, cleanup you could have done in the task, anything
+  already reported earlier. Mention minor observations in the report instead.
+- An identical text the project already has as a follow-up (open, accepted or
+  rejected) is silently dropped -- a rejected suggestion stays rejected. `--file <path>` instead of stdin also works. `finish` talks to the
 running server (`NTASKER_URL` inside a spawned session, `--host/--port`
 otherwise) and stores the report on the task (`report`, `report_at`; one
 per task, a new run overwrites) -- shown via the report icon on the card,

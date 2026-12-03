@@ -641,6 +641,12 @@ def build_js_strings() -> dict[str, str]:
         "followup_state_open": _("open"),
         "followup_state_accepted": _("task #{id} created"),
         "followup_state_rejected": _("rejected"),
+        "fu_decision_title": _("Follow-ups of #{id}"),
+        "fu_decision_hint": _("Tick what should become a task. Everything else is rejected."),
+        "fu_apply": _("Create {n} task(s), reject the rest"),
+        "fu_later": _("Decide later"),
+        "fu_later_hint": _("Keep all open in the follow-ups list"),
+        "followups_decided": _("{created} task(s) created, {rejected} follow-up(s) rejected"),
         # Inbox (see ntasker.triage)
         "inbox_placeholder": _("Drop an idea -- \"project: ...\" picks the project -- Ctrl+K"),
         "inbox_stored": _("Stored -- the inbox triages it"),

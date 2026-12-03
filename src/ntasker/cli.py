@@ -3077,8 +3077,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sp_finish.add_argument(
         "--next", action="append", dest="next",
-        help=_("A follow-up suggestion for the user (repeatable); kept until the user "
-               "accepts or rejects it, never creates a task by itself."),
+        help=_("A follow-up suggestion for the user (repeatable, at most two, concrete work only); kept "
+               "until the user accepts or rejects it, never creates a task by itself."),
     )
     # Server to talk to; default NTASKER_URL (set inside spawned sessions).
     sp_finish.add_argument("--host", default=None)

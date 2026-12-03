@@ -2626,6 +2626,47 @@
         </div>
     </div>
 
+    {# Follow-up decision -- on closing a task: picked follow-ups become tasks, the rest is rejected. #}
+    <div class="modal modal-blur fade" tabindex="-1" x-show="fuDecision" x-cloak
+         :class="fuDecision ? 'show d-block' : ''"
+         :style="fuDecision ? 'background-color: rgba(0,0,0,0.4)' : ''"
+         @keydown.escape.window="fuDecision && decideFollowups(true)">
+        <div class="modal-dialog modal-lg" role="document" x-show="fuDecision" @click.outside="fuDecision && decideFollowups(true)">
+            <div class="modal-content" x-show="fuDecision">
+                <template x-if="fuDecision">
+                <div>
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="ti ti-arrow-forward-up me-1"></i>
+                        <span x-text="$i18n('fu_decision_title', {id: fuDecision.task.id})"></span>
+                    </h5>
+                    <button type="button" class="btn-close" @click="decideFollowups(true)" :aria-label="$i18n('close')"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-secondary small mb-2" x-text="$i18n('fu_decision_hint')"></div>
+                    <div class="list-group">
+                        <template x-for="f in fuDecision.items" :key="f.id">
+                            <label class="list-group-item d-flex align-items-start gap-2">
+                                <input type="checkbox" class="form-check-input mt-1 flex-shrink-0" x-model="f.pick">
+                                <span class="followup-text" x-text="f.text"></span>
+                            </label>
+                        </template>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-ghost-secondary me-auto" :disabled="fuBusy"
+                            @click="decideFollowups(true)" :title="$i18n('fu_later_hint')">
+                        <i class="ti ti-clock me-1"></i><span x-text="$i18n('fu_later')"></span>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-primary" :disabled="fuBusy" @click="decideFollowups()"
+                            x-text="$i18n('fu_apply', {n: fuDecision.items.filter(f => f.pick).length})"></button>
+                </div>
+                </div>
+                </template>
+            </div>
+        </div>
+    </div>
+
     {# Worktree decision -- what happens to a finished git worktree: merge, keep or discard. #}
     <div class="modal modal-blur fade" tabindex="-1" x-show="wtDecision" x-cloak
          :class="wtDecision ? 'show d-block' : ''"

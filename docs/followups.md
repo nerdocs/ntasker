@@ -14,11 +14,24 @@ Each follow-up is in exactly one state:
 | `accepted` | A task was created from it; the follow-up points at that task (`task_id`)                |
 | `rejected` | You rejected it; the decision (when, via `ui` / `cli` / `api`) is recorded, the row stays |
 
+A suggestion whose text the project already has as a follow-up -- in any state, ignoring case and whitespace -- is
+dropped on `finish`: a rejected suggestion is not asked again, an open or accepted one not twice.
+
 A follow-up keeps its full text, its source task id and title, the project (taken from the source task) and the run
 it came from (`outcome_id`, fasttrack runs only). Nothing deletes it: it survives the source task being done,
 archived or deleted.
 
 ## UI
+
+### Deciding when closing a task
+
+When you close a task in the UI (status `done` -- checkbox, drag to Done, the run header's button) and it has open
+follow-ups, a dialog lists them, **all unticked**. Tick what should become a task; **Create n task(s), reject the
+rest** creates those tasks (suggested title, description and project, as with **Create task** below) and rejects all
+others. **Decide later** (or Esc / clicking outside) leaves every one open in the list below. A pending worktree
+decision for the task is asked right after. A task closed elsewhere (CLI, fasttrack) shows no dialog.
+
+### Follow-ups list
 
 Open follow-ups appear in their own **Follow-ups** section below the queue and above the task list, filtered by the
 sidebar's project filter and the search box (substring of the text). Each shows its text, the source as `#<id> <title>`

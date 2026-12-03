@@ -501,6 +501,10 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         // Open follow-ups (/api/followups) under the sidebar's project filter,
         // oldest first -- the section between the queue and the task list.
         followups: [],
+        // Follow-up decision dialog, opened when a task with open follow-ups
+        // is closed here: { task, items: [{...followup, pick}] }, null = closed.
+        fuDecision: null,
+        fuBusy: false,
         // Git worktrees tasks run in (/api/worktrees): open ones, pending
         // decisions first. ``wtDecision`` = the tree in the decision dialog
         // (with its git facts), null when closed.
@@ -2075,12 +2079,23 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             await this.refreshAll();
         },
 
-        // After a task was closed here: if that left its tree waiting for a
-        // decision, ask now. A task closed elsewhere (CLI, fasttrack) only
-        // lands its tree in the pending list -- no surprise pop-ups.
-        async _afterDone(id) {
+        // After a task was closed here: first decide its open follow-ups, then
+        // -- if that left its tree waiting for a decision -- the tree. A task
+        // closed elsewhere (CLI, fasttrack) only lands both in their lists --
+        // no surprise pop-ups.
+        _afterDone(id) {
             const task = this.tasks.find(t => t.id === id);
-            if (!task || !task.worktree_id) return;
+            if (!task) return;
+            const open = this.openFollowups(task);
+            if (open.length) {
+                this.fuDecision = { task, items: open.map(f => ({ ...f, pick: false })) };
+                return;
+            }
+            this._askTree(task);
+        },
+
+        async _askTree(task) {
+            if (!task.worktree_id) return;
             const r = await fetch(`/api/worktrees/${task.worktree_id}`);
             if (!r.ok) return;
             const w = await r.json();
@@ -2564,6 +2579,38 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             if (this.form.followupId === f.id) this.form.followupId = null;
             this.showToast(_i('followup_rejected'), 'success');
             await this.loadTasks();
+        },
+
+        // The follow-up decision: picked items become tasks (with the
+        // suggested title/description/project), the rest is rejected.
+        // ``later`` closes without deciding -- all stay open in the list.
+        async decideFollowups(later = false) {
+            const d = this.fuDecision;
+            if (!d || this.fuBusy) return;
+            this.fuBusy = true;
+            let created = 0, rejected = 0, failed = false;
+            try {
+                if (!later) {
+                    for (const f of d.items) {
+                        const r = await fetch(`/api/followups/${f.id}/${f.pick ? 'accept' : 'reject'}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ by: 'ui' }),
+                        });
+                        if (!r.ok) {
+                            this.showToast(await this._errorDetail(r, 'update_failed'), 'danger');
+                            failed = true;
+                        } else if (f.pick) created++;
+                        else rejected++;
+                    }
+                    if (!failed) this.showToast(_i('followups_decided', { created, rejected }), 'success');
+                }
+                this.fuDecision = null;
+            } finally {
+                this.fuBusy = false;
+            }
+            await this.refreshAll();
+            this._askTree(d.task);
         },
 
         openFollowups(task) {

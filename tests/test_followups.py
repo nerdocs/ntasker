@@ -223,3 +223,16 @@ def test_list_filters_by_search(env):
     env["finish"](a, "Refactor the parser", "Write docs")
     assert [f["text"] for f in _open(env["client"], search="parser")] == ["Refactor the parser"]
     assert _open(env["client"], search="nomatch") == []
+
+
+def test_duplicate_texts_are_skipped_per_project(env):
+    a = env["add"]("A")
+    b = env["add"]("B")
+    other = env["add"]("C", project="y")
+    env["finish"](a, "Extract the service", "extract  THE service")
+    (f,) = _open(env["client"])
+    env["client"].post(f"/api/followups/{f['id']}/reject", json={"by": "ui"})
+    env["finish"](b, "Extract the service", "New one")
+    env["finish"](other, "Extract the service")
+    texts = sorted((x["project"], x["text"]) for x in _open(env["client"]))
+    assert texts == [("x", "New one"), ("y", "Extract the service")]

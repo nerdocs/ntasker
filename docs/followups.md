@@ -23,13 +23,25 @@ archived or deleted.
 
 ## UI
 
+### Decision dialog
+
+The dialog lists a task's open follow-ups, **all unticked**. Tick what should become a task; per ticked follow-up,
+**Fasttrack** creates the task as fasttrack and **Queue** appends it to the queue right away. **Create n task(s),
+reject the rest** creates those tasks (suggested title, description and project, as with **Create task** below) and
+rejects all others. **Decide later** (or Esc / clicking outside) leaves every one open. A pending worktree decision for
+the task is asked right after.
+
+### In the task's run view
+
+As soon as the agent reports follow-ups, the conversation shows them in a card below the last turn -- no pop-up.
+**Decide** opens the decision dialog, so follow-up tasks can be created while the task is being finished. The card
+disappears once nothing is open.
+
 ### Deciding when closing a task
 
-When you close a task in the UI (status `done` -- checkbox, drag to Done, the run header's button) and it has open
-follow-ups, a dialog lists them, **all unticked**. Tick what should become a task; **Create n task(s), reject the
-rest** creates those tasks (suggested title, description and project, as with **Create task** below) and rejects all
-others. **Decide later** (or Esc / clicking outside) leaves every one open in the list below. A pending worktree
-decision for the task is asked right after. A task closed elsewhere (CLI, fasttrack) shows no dialog.
+When you close a task on the main screen (status `done` -- checkbox, drag to Done) and it has open follow-ups, the
+decision dialog opens. Closed from its own run view, no dialog opens -- the card there offers the decision. A task
+closed elsewhere (CLI, fasttrack) shows no dialog.
 
 ### Follow-ups list
 

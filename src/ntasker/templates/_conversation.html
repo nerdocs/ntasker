@@ -227,6 +227,25 @@
             </div>
         </template>
 
+        {# Open follow-ups the agent suggested (finish --next): shown as soon as they arrive; the button opens the decision dialog. #}
+        <template x-if="runTask && openFollowups(runTask).length">
+            <div class="card card-sm border-orange mb-3 claude-conv-followups">
+                <div class="card-header py-2">
+                    <i class="ti ti-arrow-forward-up me-1 text-orange"></i>
+                    <span class="fw-medium" x-text="$i18n('followups')"></span>
+                    <span class="badge bg-orange-lt ms-2" x-text="openFollowups(runTask).length"></span>
+                    <button type="button" class="btn btn-sm btn-primary ms-auto" @click="openFollowupDecision(runTask)">
+                        <i class="ti ti-check me-1"></i><span x-text="$i18n('fu_decide')"></span>
+                    </button>
+                </div>
+                <div class="list-group list-group-flush">
+                    <template x-for="f in openFollowups(runTask)" :key="f.id">
+                        <div class="list-group-item followup-text small" x-text="f.text"></div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
         {# Live state of the session under the last turn. x-if, not x-show: #}
         {# Tabler's d-flex is !important and beats display:none. #}
         <template x-if="activeTab">

@@ -2626,7 +2626,7 @@
         </div>
     </div>
 
-    {# Follow-up decision -- on closing a task: picked follow-ups become tasks, the rest is rejected. #}
+    {# Follow-up decision -- on closing a task or from the run view's card: picked follow-ups become tasks, the rest is rejected. #}
     <div class="modal modal-blur fade" tabindex="-1" x-show="fuDecision" x-cloak
          :class="fuDecision ? 'show d-block' : ''"
          :style="fuDecision ? 'background-color: rgba(0,0,0,0.4)' : ''"
@@ -2646,10 +2646,23 @@
                     <div class="text-secondary small mb-2" x-text="$i18n('fu_decision_hint')"></div>
                     <div class="list-group">
                         <template x-for="f in fuDecision.items" :key="f.id">
-                            <label class="list-group-item d-flex align-items-start gap-2">
-                                <input type="checkbox" class="form-check-input mt-1 flex-shrink-0" x-model="f.pick">
-                                <span class="followup-text" x-text="f.text"></span>
-                            </label>
+                            <div class="list-group-item d-flex align-items-start gap-2">
+                                <label class="d-flex align-items-start gap-2 flex-fill mb-0">
+                                    <input type="checkbox" class="form-check-input mt-1 flex-shrink-0" x-model="f.pick">
+                                    <span class="followup-text" x-text="f.text"></span>
+                                </label>
+                                {# Only for a ticked follow-up: the new task's fasttrack flag, and queueing it right away. #}
+                                <div class="d-flex flex-column gap-1 flex-shrink-0" :class="f.pick ? '' : 'opacity-50'">
+                                    <label class="form-check mb-0" :title="$i18n('fasttrack_badge')">
+                                        <input type="checkbox" class="form-check-input" x-model="f.fasttrack" :disabled="!f.pick">
+                                        <span class="form-check-label">{{ t('Fasttrack') }}</span>
+                                    </label>
+                                    <label class="form-check mb-0" :title="$i18n('fu_queue_hint')">
+                                        <input type="checkbox" class="form-check-input" x-model="f.queue" :disabled="!f.pick">
+                                        <span class="form-check-label" x-text="$i18n('fu_queue')"></span>
+                                    </label>
+                                </div>
+                            </div>
                         </template>
                     </div>
                 </div>

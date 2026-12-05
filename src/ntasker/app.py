@@ -645,6 +645,9 @@ def build_js_strings() -> dict[str, str]:
         "fu_decision_hint": _("Tick what should become a task. Everything else is rejected."),
         "fu_apply": _("Create {n} task(s), reject the rest"),
         "fu_later": _("Decide later"),
+        "fu_decide": _("Decide"),
+        "fu_queue": _("Queue"),
+        "fu_queue_hint": _("Append the new task to the queue so it starts right away"),
         "fu_later_hint": _("Keep all open in the follow-ups list"),
         "followups_decided": _("{created} task(s) created, {rejected} follow-up(s) rejected"),
         # Inbox (see ntasker.triage)

@@ -1478,7 +1478,17 @@
                                       x-text="`#${item.id}`"></span>
 {{ agent_badge('item') }}
 
-                                <i class="ti ti-bolt text-teal flex-shrink-0" x-show="item.fasttrack"
+                                {# Not started yet: the fasttrack flag is a toggle (green = on); once started, only a badge. #}
+                                <template x-if="queueNotStarted(item)">
+                                    <button type="button" class="btn btn-sm px-1 py-0 flex-shrink-0 task-queue-fasttrack"
+                                            :class="{'task-queue-fasttrack-on': item.fasttrack}"
+                                            @click.stop="toggleFlag(item, 'fasttrack')" :aria-pressed="!!item.fasttrack"
+                                            :aria-label="$i18n(item.fasttrack ? 'fasttrack_off' : 'fasttrack_on')"
+                                            :title="$i18n(item.fasttrack ? 'fasttrack_off' : 'fasttrack_on')">
+                                        <i class="ti ti-bolt fs-3"></i>
+                                    </button>
+                                </template>
+                                <i class="ti ti-bolt text-teal flex-shrink-0" x-show="item.fasttrack && !queueNotStarted(item)"
                                    :title="$i18n('fasttrack_badge')"></i>
 
                                 {# Why an entry is being passed over, when it is. The #}

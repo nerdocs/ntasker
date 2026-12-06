@@ -635,6 +635,28 @@ body {
 }
 /* Resume / start-now entry: a ghost button, so "click to act on the entry" is
  * recognisable -- the border only shows on hover, keeping the row quiet. */
+/* Fasttrack toggle on a queue entry not started yet: dim when off, green when on. */
+.task-queue-fasttrack,
+.task-queue-fasttrack:hover,
+.task-queue-fasttrack:focus {
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+}
+.task-queue-fasttrack {
+    color: var(--tblr-secondary);
+    opacity: 0.5;
+}
+.task-queue-fasttrack:hover {
+    color: var(--tblr-secondary);
+    opacity: 1;
+}
+.task-queue-fasttrack-on,
+.task-queue-fasttrack-on:hover {
+    color: var(--tblr-green);
+    opacity: 1;
+}
+
 .task-queue-state-btn,
 .task-queue-state-btn:focus {
     padding: 0 0.375rem;

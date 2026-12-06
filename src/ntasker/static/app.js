@@ -4231,6 +4231,12 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         // could run -- its project has a live or ended run, or a directory it
         // needs is held / dirty. Not for an ended entry (run again / resume),
         // an open dependency or a missing agent, and not while paused.
+        // A queue entry no session has picked up yet (neither live nor ended).
+        queueNotStarted(item) {
+            return this.taskRunPhase(item.id) === null
+                && (this.queueSkipped[item.id] || {}).reason !== 'ended';
+        },
+
         canStartNow(item) {
             if (!this.queueEnabled || this.taskRunPhase(item.id) !== null) return false;
             const ended = t => (this.queueSkipped[t.id] || {}).reason === 'ended';

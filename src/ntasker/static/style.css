@@ -580,6 +580,7 @@ body {
  * not decoration -- so it is spelled out rather than implied by stacking. */
 .task-queue-pos {
     position: relative;
+    align-self: flex-start;  /* level with the title line, not between the two lines */
     flex: 0 0 1.25rem;
     height: 1.25rem;
     display: inline-flex;
@@ -605,20 +606,32 @@ body {
     color: #fff;
 }
 
-/* One line per task, however long the titles get: the title is the elastic
- * element, the id and blocker badges are not. A badge is a handful of
- * characters and useless once truncated ("#1" -> "…") -- and the id badge does
- * not clip, so squeezed it would spill its digits over the title -- while a
- * clipped title still reads. */
+/* Two lines per task: the title alone on the first, so it gets the full lane
+ * width; id, agent, blocker, state and remove below it. A badge is a handful
+ * of characters and useless once truncated ("#1" -> "…"), so the badges keep
+ * their size and only the blocker may clip on a very narrow lane. */
+.task-queue-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.task-queue-title {
+    font-weight: 500;
+}
+.task-queue-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 1.5rem;
+}
 .task-queue-item .task-id {
     flex: 0 0 auto;
 }
-.task-queue-title {
-    flex: 1 1 auto;
-    min-width: 8rem;
-}
 .task-queue-blocker {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    min-width: 0;
 }
 /* Resume / start-now entry: a ghost button, so "click to act on the entry" is
  * recognisable -- the border only shows on hover, keeping the row quiet. */

@@ -1457,6 +1457,11 @@
                                 <span class="task-queue-pos" :title="$i18n('queue_position', {n: idx + 1})"
                                       x-text="idx + 1"></span>
 
+                                {# Two lines: the title gets the full width, everything else sits below it. #}
+                                <div class="task-queue-body">
+                                <span class="task-queue-title text-truncate" :title="item.title"
+                                      x-text="item.title"></span>
+                                <div class="task-queue-meta">
                                 <span class="task-id badge bg-secondary-lt text-secondary font-monospace"
                                       role="button"
                                       :title="$i18n('click_to_copy_id', {id: item.id})"
@@ -1466,8 +1471,6 @@
 
                                 <i class="ti ti-bolt text-teal flex-shrink-0" x-show="item.fasttrack"
                                    :title="$i18n('fasttrack_badge')"></i>
-                                <span class="task-queue-title text-truncate" :title="item.title"
-                                      x-text="item.title"></span>
 
                                 {# Why an entry is being passed over, when it is. The #}
                                 {# queue keeps it and moves to the next task in that #}
@@ -1503,11 +1506,13 @@
                                     </template>
                                 </span>
 
-                                <button type="button" class="btn btn-sm btn-ghost-secondary px-1 py-0 flex-shrink-0"
+                                <button type="button" class="btn btn-sm btn-ghost-secondary px-1 py-0 flex-shrink-0 ms-auto"
                                         @click.stop="removeFromQueue(item.id)"
                                         :aria-label="$i18n('queue_remove')" :title="$i18n('queue_remove')">
                                     <i class="ti ti-x fs-3"></i>
                                 </button>
+                                </div>
+                                </div>
                             </li>
                         </template>
                     </ol>

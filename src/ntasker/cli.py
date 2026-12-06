@@ -1564,6 +1564,9 @@ def _print_locks(task: dict) -> None:
     print(_("#{id} holds: {own}{extra}").format(
         id=task["id"], own=own, extra=("".join(f", {p}" for p in extra))
     ))
+    if task.get("lock_waits"):
+        print(_("#{id} waits for: {projects}").format(
+            id=task["id"], projects=", ".join(task["lock_waits"])))
 
 
 def _lock_request(args: argparse.Namespace, method: str, path: str, body: dict | None) -> int:
@@ -1607,6 +1610,32 @@ def cmd_lock_rm(args: argparse.Namespace) -> int:
 
 def cmd_lock_list(args: argparse.Namespace) -> int:
     return _lock_request(args, "GET", f"/api/tasks/{args.task_id}", None)
+
+
+def cmd_lock_queue(args: argparse.Namespace) -> int:
+    """Waiting lock requests in grant order, each with the current holder."""
+    from urllib.parse import urlencode  # noqa: PLC0415
+
+    path = "/api/locks/queue" + (f"?{urlencode({'project': args.project})}" if args.project else "")
+    try:
+        status, data = _api_call(_server_base(args), "GET", path, None)
+    except OSError as exc:
+        print(_("nTasker: server not reachable ({err})").format(err=exc), file=sys.stderr)
+        return 1
+    if status >= 400:
+        print(_("nTasker: {detail}").format(detail=data.get("detail", status)), file=sys.stderr)
+        return 1
+    if args.json:
+        _print_json(data)
+        return 0
+    if not data:
+        print(_("(no lock requests)"))
+    for pos, req in enumerate(data, 1):
+        print(f"{pos}. #{req['task_id']} {req['title']}  ({req['since']})")
+        for p in req["projects"]:
+            holder = _("held by #{holder}").format(holder=p["holder"]) if p["holder"] else _("free")
+            print(f"     {p['project']}: {holder}")
+    return 0
 
 
 def _worktree_request(args: argparse.Namespace, method: str, path: str) -> tuple[int, dict | list]:
@@ -3281,6 +3310,12 @@ def build_parser() -> argparse.ArgumentParser:
         lp.add_argument("--host", default=None)
         lp.add_argument("--port", type=int, default=None)
         lp.set_defaults(func=func)
+    lq = lock_sub.add_parser("queue", help=_("Show the waiting lock requests in grant order"))
+    lq.add_argument("project", nargs="?", default=None)
+    lq.add_argument("--json", action="store_true")
+    lq.add_argument("--host", default=None)
+    lq.add_argument("--port", type=int, default=None)
+    lq.set_defaults(func=cmd_lock_queue)
 
     # worktree --------------------------------------------------------------
     sp_wt = sub.add_parser("worktree", help=_("Git worktrees tasks run in, and their end decision"))

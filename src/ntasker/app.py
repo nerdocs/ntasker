@@ -2508,6 +2508,7 @@ def api_wait_for(task_id: int, payload: WaitIn) -> JSONResponse:
 def _task_locks_response(conn: sqlite3.Connection, task_id: int) -> JSONResponse:
     row = conn.execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()
     task = row_to_task(row, load_tags_for(conn, task_id), load_deps_for(conn, task_id))
+    task["lock_waits"] = lockqueue.pending(conn, task_id)
     plugins.apply_task_hooks(conn, [task])
     return JSONResponse(task)
 
@@ -2556,6 +2557,16 @@ def api_remove_lock(task_id: int, project: str) -> JSONResponse:
         if len(kept) < len(held):
             messages.notify_lock_released(conn, task_id, [project])
         return _task_locks_response(conn, task_id)
+
+
+@app.get("/api/locks/queue")
+def api_locks_queue(project: str | None = None) -> JSONResponse:
+    """Waiting lock requests (``lock add --wait``) in grant order, with their holders.
+
+    See :func:`ntasker.lockqueue.queue`; ``project`` filters to one project.
+    """
+    with get_conn() as conn:
+        return JSONResponse(lockqueue.queue(conn, _occupied_ids(), project))
 
 
 @app.get("/api/locks/check")
@@ -3430,6 +3441,7 @@ def api_get_task(task_id: int) -> JSONResponse:
         depends = load_deps_for(conn, task_id)
         task = row_to_task(row, tags, depends)
         task["followups"] = followups.by_source(conn, [task_id]).get(task_id, [])
+        task["lock_waits"] = lockqueue.pending(conn, task_id)
         plugins.apply_task_hooks(conn, [task])
     return JSONResponse(task)
 

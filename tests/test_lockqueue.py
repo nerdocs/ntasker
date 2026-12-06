@@ -132,3 +132,20 @@ def test_ended_holder_session_tells_its_dependents(env):
     assert msg["kind"] == "lock" and "released its lock on thrito" in msg["body"]
     taskqueue._notify_ended({a})
     assert len(_msgs(a)) == 1
+
+
+def test_queue_and_task_show_pending_requests(env):
+    b = _add("Holder", "pb", '["shared"]')
+    a = _add("Waiter", "pa")
+    c = _add("Second", "pc")
+    env.post(f"/api/tasks/{a}/locks", json={"projects": ["shared"], "wait": True})
+    env.post(f"/api/tasks/{c}/locks", json={"projects": ["shared", "pb"], "wait": True})
+    assert env.get(f"/api/tasks/{a}").json()["lock_waits"] == ["shared"]
+    assert env.get(f"/api/tasks/{b}").json()["lock_waits"] == []
+    q = env.get("/api/locks/queue").json()
+    assert [r["task_id"] for r in q] == [a, c]
+    assert q[1]["projects"] == [{"project": "shared", "holder": b}, {"project": "pb", "holder": b}]
+    assert [r["task_id"] for r in env.get("/api/locks/queue?project=pb").json()] == [c]
+    env.post(f"/api/tasks/{b}/outcome", json={"status": "ok", "report": "done"})
+    q = env.get("/api/locks/queue").json()
+    assert q[0]["projects"] == [{"project": "shared", "holder": None}]

@@ -20,7 +20,7 @@ Interactive OpenAPI docs: <http://127.0.0.1:8766/api/docs>
 | GET | `/api/phases` | `[{value, label, open_count}]`, fixed workflow order: `wip`, `planned`, `later`, `__none__` |
 | GET | `/api/priorities` | `[{value, label, open_count}]`, fixed order: `critical`, `high`, `normal`, `low` |
 | GET | `/api/tasks` | Filters: `project` (multi), `tag` (multi, OR), `phase` (multi, OR; `__none__` = phase IS NULL), `priority` (multi), `status`, `archived`, `search`. Filters across params combine with **AND**. |
-| GET | `/api/tasks/{id}` | Single task incl. `tags` |
+| GET | `/api/tasks/{id}` | Single task incl. `tags`, `followups`, `lock_waits` (projects queued via `lock add --wait`) |
 | GET | `/api/stats` | Tab counts (`open`/`done`/`archive`/`inbox`), respects all filters |
 | POST | `/api/inbox` | `{text, source?}` -> 201 inbox row; the triage turns it into a proposal ([inbox.md](inbox.md)) |
 | GET | `/api/inbox` | `{items, tasks, summaries}`: notes not yet triaged + proposals + summary coverage; the only feed serving proposed tasks |

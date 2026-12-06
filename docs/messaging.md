@@ -28,6 +28,7 @@ pass `--task <id>`. A terminal `/task` session is recognised by its `CLAUDE_PID`
 | `ntasker msg <id> <text...>` | A note for task `<id>`'s session; text from stdin when left out |
 | `ntasker wait-for <id> [why...]` | Wait for `<id>`: it becomes a dependency and gets a `wait` message |
 | `ntasker lock add <id> <project> --wait` | Wait for a held lock: queued, the holder told, granted once free |
+| `ntasker lock queue [<project>]` | All waiting lock requests in grant order, with the current holder |
 | `ntasker inbox [--json]` | Print the own task's pending messages and mark them read |
 
 ## Delivery

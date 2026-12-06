@@ -37,7 +37,7 @@ With `dir_locks` off only the lane rule applies -- exactly the pre-3.1 behaviour
 |---|---|
 | New-task form / edit dialog | **Also locks** chip input -- pick from the dropdown (click / Tab / Enter) or type a name + Enter; the new-task form also takes a dropped sidebar project. |
 | CLI | `ntasker add --locks a,b`, `ntasker patch <id> --locks a,b` (`''` clears). |
-| CLI, against the running server | `ntasker lock add <id> <project...>`, `ntasker lock rm <id> <project...>`, `ntasker lock list <id>`. |
+| CLI, against the running server | `ntasker lock add <id> <project...>`, `ntasker lock rm <id> <project...>`, `ntasker lock list <id>`, `ntasker lock queue [<project>]`. |
 | API | `POST /api/tasks/<id>/locks {"projects": [...]}`, `DELETE /api/tasks/<id>/locks/<project>`, or the `locks` field on `POST`/`PATCH /api/tasks`. |
 
 A grant is **all or nothing** and immediate: when the task has a live session and another live task holds one of the
@@ -51,7 +51,16 @@ session ntasker spawned or an external `/task` session.
 `202 {"waiting": [{project, holder}]}`, a `lock_requests` row per project, and a `wait` message to each holder. The
 queue worker grants the queued locks on the first tick all of them are free -- all or nothing, oldest request first,
 and before a queued task could start into the freed directory -- and messages the waiter (*nTasker granted you the
-lock on X*). A request of a session that ended is dropped. `ntasker peers` shows what a task waits for.
+lock on X*). A request of a session that ended is dropped.
+
+Who waits is visible without the DB:
+
+| Where | Shows |
+|---|---|
+| `GET /api/tasks/<id>` | `lock_waits`: the projects the task is queued for, oldest first (also in the `lock add`/`rm` response). |
+| `ntasker lock list <id>` | the held directories, plus a `waits for:` line while requests are pending. |
+| `GET /api/locks/queue[?project=<p>]`, `ntasker lock queue [<project>] [--json]` | every waiting task in grant order (`[{task_id, title, since, projects: [{project, holder}]}]`); `holder` is the live task holding that directory now, `null` = free (granted on the next tick). |
+| `ntasker peers` | a `waits for:` line under each waiting session. |
 
 A wait that would close a circle -- the holder already waits, directly or through others, for the requester; lock
 requests and dependencies (`ntasker wait-for`) both count -- is refused with `409 "deadlock: ..."`, nothing is queued,
@@ -141,10 +150,10 @@ have no settings flag and keep the heuristic.
 | File | Role |
 |---|---|
 | `src/ntasker/locks.py` | `parse`/`dump`/`normalize`, `resolve_dir`, `task_dirs`, `held_dirs`, `conflict`, `dirty_dir`, `project_for_path`. |
-| `src/ntasker/lockqueue.py` | `lock add --wait`: `request`, `grant` (worker), `deadlock`. |
+| `src/ntasker/lockqueue.py` | `lock add --wait`: `request`, `grant` (worker), `queue` (read view, same order), `pending`, `deadlock`. |
 | `src/ntasker/taskqueue.py` | `_lock_reason` (shared by the start step and `skipped`), the gate and the grant in `tick`. |
-| `src/ntasker/app.py` | `locks` on create/update, `/api/tasks/<id>/locks`, `/api/locks/check`, the release in `/api/tasks/<id>/outcome`, `skipped` in `/api/queue`. |
-| `src/ntasker/cli.py` | `ntasker lock add\|rm\|list`, `--locks` on `add`/`patch`, `ntasker hook waiting\|running\|ask\|limit\|pretooluse`. |
+| `src/ntasker/app.py` | `locks` on create/update, `/api/tasks/<id>/locks`, `/api/locks/check`, `/api/locks/queue`, the release in `/api/tasks/<id>/outcome`, `skipped` in `/api/queue`. |
+| `src/ntasker/cli.py` | `ntasker lock add\|rm\|list\|queue`, `--locks` on `add`/`patch`, `ntasker hook waiting\|running\|ask\|limit\|pretooluse`. |
 | `src/ntasker/claude_assets/hooks/*.json`, `claude_assets.hooks_settings_path` | The two `--settings` files and which one a spawn gets. |
 | `src/ntasker/agents.py`, `plugins/claude` | `AgentSpec.settings_flag`, `build_spawn(settings_path=)`. |
 | `src/ntasker/claude_runner.py` | `TermSession.hook_waiting`, `set_hook_state`, `NTASKER_TASK_ID`/`NTASKER_URL` in the child env. |

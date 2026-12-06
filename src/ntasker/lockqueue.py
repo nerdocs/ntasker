@@ -140,17 +140,49 @@ def request(
     return blocked
 
 
+def _requesters(conn: sqlite3.Connection) -> list[sqlite3.Row]:
+    """One row per waiting task, in grant order (oldest request first)."""
+    return conn.execute(
+        "SELECT r.task_id, t.title, t.project, t.locks, t.status, MIN(r.created_at) AS since "
+        "FROM lock_requests r JOIN tasks t ON t.id = r.task_id "
+        "GROUP BY r.task_id ORDER BY since, MIN(r.rowid)"
+    ).fetchall()
+
+
+def queue(conn: sqlite3.Connection, live: set[int], project: str | None = None) -> list[dict]:
+    """The waiting lock requests in grant order, each with the current holders.
+
+    ``[{task_id, title, since, projects: [{project, holder}]}]`` -- ``holder``
+    is the live task holding that directory now, ``None`` when it is free
+    (granted on the worker's next tick). ``project`` keeps only the requests
+    for that project.
+    """
+    held = locks.held_dirs(conn, live)
+    out = []
+    for row in _requesters(conn):
+        tid = int(row["task_id"])
+        wanted = pending(conn, tid)
+        if project is not None and project not in wanted:
+            continue
+        out.append({
+            "task_id": tid,
+            "title": row["title"],
+            "since": row["since"],
+            "projects": [
+                {"project": p, "holder": h if (h := held.get(locks.resolve_dir(p))) != tid else None}
+                for p in wanted
+            ],
+        })
+    return out
+
+
 def grant(conn: sqlite3.Connection, live: set[int]) -> list[int]:
     """Hand freed directories to their waiters; returns the tasks granted.
 
     Oldest request first. A request of a task that no longer runs (or is
     done) is dropped -- a queued start re-checks its directories anyway.
     """
-    rows = conn.execute(
-        "SELECT r.task_id, t.project, t.locks, t.status, MIN(r.created_at) AS since "
-        "FROM lock_requests r JOIN tasks t ON t.id = r.task_id "
-        "GROUP BY r.task_id ORDER BY since, MIN(r.rowid)"
-    ).fetchall()
+    rows = _requesters(conn)
     if not rows:
         return []
     held = locks.held_dirs(conn, live)

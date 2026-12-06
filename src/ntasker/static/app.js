@@ -1552,6 +1552,40 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             }
         },
 
+        // Clears the new-task form back to its defaults; the project stays
+        // selected for rapid same-project entry.
+        resetNewTaskForm() {
+            this.form.title = '';
+            this.form.description = '';
+            this.form.phase = '';
+            this.form.priority = 'normal';
+            this.form.agent = '';
+            this.form.model = '';
+            this.form.tags = [];
+            this.form.tagInput = '';
+            this.form.depends = [];
+            this.form.depInput = '';
+            this.form.locks = [];
+            this.form.lockInput = '';
+            this.form.draft = false;
+            this.form.fasttrack = false;
+            this.form.fail_continue = false;
+            this.form.followupId = null;
+            if (typeof this.pluginResetForm === 'function') this.pluginResetForm();
+        },
+
+        // Bottom "Cancel" of the new-task form: discards the entry and closes
+        // the form. Opened from a follow-up, it rejects that follow-up too.
+        async cancelNewTask() {
+            const followupId = this.form.followupId;
+            if (followupId) {
+                await this.rejectFollowup({ id: followupId });
+                if (this.form.followupId) return;  // reject failed, toast shown
+            }
+            this.resetNewTaskForm();
+            if (this.formOpen) this.toggleNewTaskForm();
+        },
+
         toggleFormMore() {
             this.formMoreOpen = !this.formMoreOpen;
             localStorage.setItem(LS_KEY_FORM_MORE_OPEN, this.formMoreOpen ? '1' : '0');
@@ -2769,23 +2803,7 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
                 return;
             }
             const created = await r.json();
-            this.form.title = '';
-            this.form.description = '';
-            this.form.phase = '';
-            this.form.priority = 'normal';
-            this.form.agent = '';
-            this.form.model = '';
-            this.form.tags = [];
-            this.form.tagInput = '';
-            this.form.depends = [];
-            this.form.depInput = '';
-            this.form.locks = [];
-            this.form.lockInput = '';
-            this.form.draft = false;
-            this.form.fasttrack = false;
-            this.form.fail_continue = false;
-            this.form.followupId = null;
-            if (typeof this.pluginResetForm === 'function') this.pluginResetForm();
+            this.resetNewTaskForm();
             // Keep project selection for rapid same-project entry.
             await this.refreshAll();
             // Create + Run: queue the fresh task at the front of its lane. Its

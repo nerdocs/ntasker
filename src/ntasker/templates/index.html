@@ -1131,6 +1131,12 @@
                                 </div>
                                 <div class="col-12"><hr class="task-form-divider"></div>
                                 <div class="col-12 d-flex flex-wrap align-items-center justify-content-end gap-2">
+                                    {# Discards the entry; from a follow-up it rejects that follow-up as well. #}
+                                    <button type="button" class="btn btn-ghost-secondary me-auto" @click="cancelNewTask()"
+                                            :class="form.followupId ? 'text-danger' : ''">
+                                        <i class="ti ti-x me-1 fs-3"></i>
+                                        <span x-text="form.followupId ? $i18n('followup_discard') : $i18n('cancel')"></span>
+                                    </button>
                                     <button type="submit" class="btn btn-primary" :disabled="!form.title.trim()">
                                         <i class="ti ti-plus me-1 fs-3"></i>
                                         {{ t('Create') }}

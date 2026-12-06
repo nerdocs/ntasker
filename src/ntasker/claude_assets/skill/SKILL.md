@@ -203,7 +203,8 @@ not in the tracker. When finishing an assigned task, report each one with
 
 **Follow-ups are user-only (since v3.23).** Agents never accept or reject a
 follow-up -- not via `ntasker followup accept|reject`, not via
-`POST /api/followups/<id>/accept|reject`. Reading them (`ntasker followup
+`POST /api/followups/<id>/accept|reject`, and never delete one
+(`DELETE /api/followups/<id>`). Reading them (`ntasker followup
 list`, `GET /api/followups`) is allowed.
 
 **Closing on explicit request (since v2.4):** if the user explicitly

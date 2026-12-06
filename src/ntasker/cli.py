@@ -67,7 +67,7 @@ from ntasker.db import (
 from ntasker.i18n import _, resolve_for_cli, set_active_language
 from ntasker.middleware import ALLOWED_HOSTS_ENV, LOOPBACK_HOSTS
 from ntasker.paths import resolve_db_path, warn_if_missing
-from ntasker import locks, messages, taskqueue, worktrees
+from ntasker import followups, locks, messages, taskqueue, worktrees
 from ntasker.settings import (
     delete_setting,
     get_setting_raw,
@@ -1000,6 +1000,8 @@ def cmd_patch(args: argparse.Namespace) -> int:
                 f"UPDATE tasks SET {set_clause} WHERE id = ?",
                 [*fields.values(), args.task_id],
             )
+        if fields.get("archived"):
+            followups.discard_archived(conn)
         if dep_ids is not None:
             set_task_deps(conn, args.task_id, dep_ids)
             changed.append("depends")

@@ -43,6 +43,9 @@
         window.__quickPrompts = {{ quick_prompts | tojson }};
         // The inbox (the `triage_enabled` setting): topbar field + Inbox list.
         window.__triageEnabled = {{ triage_enabled | tojson }};
+        // Undecided follow-ups are kept (the `keep_followups` setting); false =
+        // dismissing the decision dialog deletes them.
+        window.__keepFollowups = {{ keep_followups | tojson }};
         // Agent reports (the `reports` setting): off hides every report button.
         window.__reportsEnabled = {{ reports_enabled | tojson }};
         // Names of the enabled plugins; plugin scripts register mixins on
@@ -2679,8 +2682,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-sm btn-ghost-secondary me-auto" :disabled="fuBusy"
-                            @click="decideFollowups(true)" :title="$i18n('fu_later_hint')">
-                        <i class="ti ti-clock me-1"></i><span x-text="$i18n('fu_later')"></span>
+                            @click="decideFollowups(true)" :title="$i18n(keepFollowups ? 'fu_later_hint' : 'fu_discard_hint')">
+                        <i class="ti me-1" :class="keepFollowups ? 'ti-clock' : 'ti-trash'"></i><span x-text="$i18n(keepFollowups ? 'fu_later' : 'fu_discard')"></span>
                     </button>
                     <button type="button" class="btn btn-sm btn-primary" :disabled="fuBusy" @click="decideFollowups()"
                             x-text="$i18n('fu_apply', {n: fuDecision.items.filter(f => f.pick).length})"></button>

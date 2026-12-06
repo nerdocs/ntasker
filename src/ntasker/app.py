@@ -126,6 +126,7 @@ from ntasker.settings import (
     get_assets_mode_resolved,
     get_auto_archive_days,
     get_claude_open_terminal,
+    get_keep_followups,
     get_default_agent,
     get_default_view,
     get_dir_locks,
@@ -650,6 +651,8 @@ def build_js_strings() -> dict[str, str]:
         "fu_queue": _("Queue"),
         "fu_queue_hint": _("Append the new task to the queue so it starts right away"),
         "fu_later_hint": _("Keep all open in the follow-ups list"),
+        "fu_discard": _("Discard all"),
+        "fu_discard_hint": _("Delete all these follow-ups -- closing the dialog does the same"),
         "followups_decided": _("{created} task(s) created, {rejected} follow-up(s) rejected"),
         # Inbox (see ntasker.triage)
         "inbox_placeholder": _("Drop an idea -- \"project: ...\" picks the project -- Ctrl+K"),
@@ -1356,7 +1359,11 @@ def auto_archive_sweep() -> int:
     if days <= 0:
         return 0
     cutoff = (datetime.now() - timedelta(days=days)).isoformat(timespec="seconds")
-    return archive_done_before(cutoff)
+    archived = archive_done_before(cutoff)
+    if archived:
+        with get_conn() as conn:
+            followups.discard_archived(conn)
+    return archived
 
 
 async def _auto_archive_loop() -> None:
@@ -1554,6 +1561,7 @@ def index(request: Request) -> HTMLResponse:
             "sidebar_sections": get_sidebar_sections(),
             "quick_prompts": get_quick_prompts(),
             "triage_enabled": get_triage_enabled(),
+            "keep_followups": get_keep_followups(),
             "reports_enabled": get_reports(),
             "links": LINKS,
             **_page_plugins(),
@@ -3856,6 +3864,9 @@ def api_update_task(task_id: int, payload: TaskUpdate) -> JSONResponse:
             if exists is None:
                 raise HTTPException(status_code=404, detail=_("Task not found"))
 
+        if fields.get("archived"):
+            followups.discard_archived(conn)
+
         if tags_raw is not None:
             set_task_tags(conn, task_id, normalize_tags(tags_raw))
 
@@ -4117,6 +4128,16 @@ def api_reject_followup(followup_id: int, payload: FollowupRejectIn) -> JSONResp
         except followups.FollowupError as e:
             raise _followup_http_error(e) from None
     return JSONResponse(_followup_json(fu))
+
+
+@app.delete("/api/followups/{followup_id}", status_code=204)
+def api_discard_followup(followup_id: int) -> None:
+    """Delete an open follow-up left undecided (``keep_followups`` off). 409 unless open."""
+    with get_conn() as conn:
+        try:
+            followups.discard(conn, followup_id)
+        except followups.FollowupError as e:
+            raise _followup_http_error(e) from None
 
 
 @app.delete("/api/tasks/{task_id}", status_code=204)

@@ -744,6 +744,8 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         // rows /api/inbox serves -- notes still being triaged (or failed) and
         // the proposals awaiting the user. Off = no field, no inbox list.
         triageEnabled: !!window.__triageEnabled,
+        // `keep_followups` setting: false = an undecided follow-up is deleted.
+        keepFollowups: !!window.__keepFollowups,
         // Agent reports on (the `reports` setting); off hides the report buttons.
         reportsEnabled: window.__reportsEnabled !== false,
         inboxText: '',
@@ -2625,14 +2627,20 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         // The follow-up decision: picked items become tasks (with the
         // suggested title/description/project, fasttrack if ticked, and
         // appended to the queue if ticked), the rest is rejected.
-        // ``later`` closes without deciding -- all stay open in the list.
+        // ``later`` closes without deciding -- all stay open in the list, or,
+        // with the `keep_followups` setting off, all are deleted.
         async decideFollowups(later = false) {
             const d = this.fuDecision;
             if (!d || this.fuBusy) return;
             this.fuBusy = true;
             let created = 0, rejected = 0, failed = false;
             try {
-                if (!later) {
+                if (later && !this.keepFollowups) {
+                    for (const f of d.items) {
+                        const r = await fetch(`/api/followups/${f.id}`, { method: 'DELETE' });
+                        if (!r.ok) this.showToast(await this._errorDetail(r, 'update_failed'), 'danger');
+                    }
+                } else if (!later) {
                     for (const f of d.items) {
                         const r = await fetch(`/api/followups/${f.id}/${f.pick ? 'accept' : 'reject'}`, {
                             method: 'POST',

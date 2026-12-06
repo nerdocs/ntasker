@@ -123,7 +123,8 @@ def test_reject_records_decision(env):
 
 
 @pytest.mark.parametrize("action", ["done", "archive", "delete"])
-def test_followups_survive_source_lifecycle(env, action):
+def test_followups_survive_source_lifecycle(env, action, monkeypatch):
+    monkeypatch.setenv("NTASKER_KEEP_FOLLOWUPS", "on")
     c = env["client"]
     a = env["add"]("Source")
     env["finish"](a, "Keep me")
@@ -178,6 +179,51 @@ def test_migrates_run_outcome_next_tasks_once(env):
     with sqlite3.connect(path) as conn:
         cols = [r[1] for r in conn.execute("PRAGMA table_info(run_outcomes)")]
     assert "next_tasks" not in cols
+
+
+def _states(task_id):
+    with get_conn() as conn:
+        return [r["state"] for r in conn.execute(
+            "SELECT state FROM followups WHERE source_task_id = ? ORDER BY id", (task_id,))]
+
+
+def test_discard_deletes_open_followup_only(env):
+    c = env["client"]
+    a = env["add"]("Source")
+    env["finish"](a, "Drop me", "Decided")
+    drop, decided = _open(c)
+    c.post(f"/api/followups/{decided['id']}/reject", json={})
+    assert c.delete(f"/api/followups/{drop['id']}").status_code == 204
+    assert c.delete(f"/api/followups/{drop['id']}").status_code == 404
+    assert c.delete(f"/api/followups/{decided['id']}").status_code == 409
+    assert _states(a) == ["rejected"]
+
+
+def test_archive_deletes_undecided_followups(env):
+    c = env["client"]
+    a, b = env["add"]("Archived"), env["add"]("Stays")
+    env["finish"](a, "Open one", "Rejected one")
+    env["finish"](b, "Other task")
+    c.post(f"/api/followups/{_open(c, source=a)[1]['id']}/reject", json={})
+    c.patch(f"/api/tasks/{a}", json={"archived": True})
+    assert _states(a) == ["rejected"]
+    assert _states(b) == ["open"]
+
+
+def test_auto_archive_deletes_undecided_followups(env):
+    a = env["add"]("Old")
+    env["finish"](a, "Forgotten")
+    with get_conn() as conn:
+        conn.execute("UPDATE tasks SET status = 'done', completed_at = '2000-01-01T00:00:00' WHERE id = ?", (a,))
+    assert app_module.auto_archive_sweep() == 1
+    assert _states(a) == []
+
+
+def test_cli_archive_deletes_undecided_followups(env):
+    a = env["add"]("Source")
+    env["finish"](a, "Forgotten")
+    assert cli.main(["patch", str(a), "--archived", "true"]) == 0
+    assert _states(a) == []
 
 
 # --- CLI ----------------------------------------------------------------------

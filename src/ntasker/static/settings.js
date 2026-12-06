@@ -27,6 +27,7 @@ const BOOL_DEFAULTS = {
     quicktasks_bypass_lanes: true,
     misc_no_memory: false,
     reports: false,
+    keep_followups: false,
     session_discovery: false,
     claude_permissions: false,
     opencode_auto: false,

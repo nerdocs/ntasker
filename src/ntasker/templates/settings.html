@@ -204,6 +204,7 @@
                                     <span class="text-secondary">{{ t('days') }}</span>
                                 </div>
                                 {% endcall %}
+                                {% call row('keep_followups') %}{{ switch('keep_followups', 'on', 'off') }}{% endcall %}
                             </div>
 
                             {# ================= Agents & runs ================= #}

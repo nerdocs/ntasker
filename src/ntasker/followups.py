@@ -4,7 +4,9 @@ Every suggestion of every ``finish`` (fasttrack or not, any status) becomes one
 ``followups`` row, kept until the *user* decides: ``open`` -> ``accepted`` (a
 real task is created from it, ``task_id`` points at it) or ``rejected`` (the
 decision is recorded, the row stays). Agents only report; they never accept or
-reject.
+reject. With the ``keep_followups`` setting off (the default), a follow-up left
+undecided is deleted instead: when the decision dialog is dismissed, or when its
+source task is archived (see :func:`discard_archived`).
 
 Why a table of its own instead of reusing inbox proposals (``tasks.proposed``):
 a proposal *is* a task row -- it would burn a task number per suggestion, a
@@ -23,6 +25,7 @@ import sqlite3
 from datetime import datetime, timezone
 
 from ntasker.db import title_from_description
+from ntasker.settings import get_keep_followups
 
 STATES = ("open", "accepted", "rejected")
 DECIDERS = ("ui", "cli", "api")
@@ -175,6 +178,23 @@ def reject(conn: sqlite3.Connection, followup_id: int, by: str) -> dict:
         (_now(), by, followup_id),
     )
     return to_dict(conn.execute("SELECT * FROM followups WHERE id = ?", (followup_id,)).fetchone())
+
+
+def discard(conn: sqlite3.Connection, followup_id: int) -> None:
+    """Delete the open follow-up ``followup_id`` -- left undecided, not kept."""
+    get_open(conn, followup_id)
+    conn.execute("DELETE FROM followups WHERE id = ?", (followup_id,))
+
+
+def discard_archived(conn: sqlite3.Connection) -> int:
+    """Delete the open follow-ups of every archived source task, unless the
+    ``keep_followups`` setting is on. Returns the number deleted."""
+    if get_keep_followups():
+        return 0
+    return conn.execute(
+        "DELETE FROM followups WHERE state = 'open' AND source_task_id IN "
+        "(SELECT id FROM tasks WHERE archived = 1)"
+    ).rowcount
 
 
 def texts_by_outcome(conn: sqlite3.Connection, outcome_ids: list[int]) -> dict[int, list[str]]:

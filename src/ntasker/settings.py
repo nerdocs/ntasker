@@ -651,6 +651,7 @@ VALIDATORS: dict[str, Validator] = {
     "require_clean": validate_on_off,
     "quicktasks_bypass_lanes": validate_on_off,
     "reports": validate_on_off,
+    "keep_followups": validate_on_off,
     "triage_enabled": validate_on_off,
     "triage_model": validate_triage_model,
     "plugins_disabled": validate_plugins_disabled,
@@ -774,6 +775,11 @@ HINTS: dict[str, object] = {
         "Off: the run prompt no longer asks for one (saves tokens) and the "
         "report buttons are hidden. Your own run rules are used as they are."
     ),
+    "keep_followups": _lazy(
+        "Keep follow-ups you leave undecided in the follow-ups list. Off: closing "
+        "the decision dialog without deciding deletes them, and so does archiving "
+        "their task. ENV: NTASKER_KEEP_FOLLOWUPS."
+    ),
     "sidebar_sections": _lazy(
         "Which sidebar sections are folded -- written by the fold buttons in the "
         "sidebar. JSON object {section: true|false}; a missing section is open."
@@ -824,6 +830,7 @@ LABELS: dict[str, object] = {
     "require_clean": _lazy("Require a clean git state"),
     "quicktasks_bypass_lanes": _lazy("Quicktasks bypass the lanes"),
     "reports": _lazy("Reports"),
+    "keep_followups": _lazy("Keep undecided follow-ups"),
     "update_command": _lazy("Update command"),
     "quick_prompts": _lazy("Quick prompts"),
 }
@@ -869,6 +876,10 @@ FIELD_CHOICES: dict[str, list[tuple[str, object, object]]] = {
         ("on", _lazy("On"), None),
         ("off", _lazy("Off"), None),
     ],
+    "keep_followups": [
+        ("on", _lazy("On"), None),
+        ("off", _lazy("Off"), None),
+    ],
     "triage_enabled": [
         ("on", _lazy("On"), None),
         ("off", _lazy("Off"), None),
@@ -890,6 +901,7 @@ FIELD_DEFAULTS: dict[str, str] = {
     "quicktasks_bypass_lanes": "on",
     "misc_no_memory": "off",
     "reports": "off",
+    "keep_followups": "off",
     "triage_enabled": "on",
     "triage_model": TRIAGE_MODEL_DEFAULT,
 }
@@ -1224,6 +1236,15 @@ def get_reports() -> bool:
     their report-free variants and hides the report buttons in the UI.
     """
     return _get_on_off("reports", False)
+
+
+def get_keep_followups() -> bool:
+    """Whether undecided follow-ups are kept (default off: deleted when the
+    decision dialog is dismissed or their task is archived).
+
+    ENV ``NTASKER_KEEP_FOLLOWUPS``. See :mod:`ntasker.followups`.
+    """
+    return _get_on_off("keep_followups", False)
 
 
 def get_misc_project() -> str | None:

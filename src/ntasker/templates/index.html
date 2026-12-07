@@ -1504,6 +1504,14 @@
                                     </span>
                                 </template>
 
+                                {# Queued for another column's directory -- it shows there as a cut-in. #}
+                                <template x-if="queueLockWait(item)">
+                                    <span class="badge bg-indigo-lt task-queue-blocker text-truncate"
+                                          :title="$i18n('queue_lock_wait_detail', {projects: queueLockWait(item).projects.map(p => p.project).join(', ')})">
+                                        <i class="ti ti-arrow-move-right me-1"></i><span x-text="queueLockWait(item).projects.map(p => p.project).join(', ')"></span>
+                                    </span>
+                                </template>
+
                                 <span class="task-queue-state text-muted small d-flex align-items-center flex-shrink-0">
                                     {# Ended entry: resume its stored session (Claude only) instead of starting over. #}
                                     <template x-if="canResumeQueued(item)">

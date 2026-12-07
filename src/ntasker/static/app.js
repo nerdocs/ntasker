@@ -2326,6 +2326,12 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             return this.queueLockWaits.filter(w => w.projects.some(p => p.project === group.key));
         },
 
+        // The lock request of a queued task, or ``undefined`` -- its own column
+        // marks it with the projects whose directories it waits for.
+        queueLockWait(item) {
+            return this.queueLockWaits.find(w => w.task_id === item.id);
+        },
+
         // How many entries of a column stay above its cut-ins: up to the last
         // live one (CSS ``order`` puts the cut-ins after them, see style.css).
         queueCut(group) {

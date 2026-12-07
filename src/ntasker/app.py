@@ -580,6 +580,10 @@ def build_js_strings() -> dict[str, str]:
         "queue_ended_badge": _("ended"),
         "queue_locked": _("Waiting -- another task's session holds one of its directories."),
         "queue_cut_in": _("next"),
+        "queue_lock_wait_detail": _(
+            "Waits for the directory of {projects} -- gets it before the next task "
+            "of that column starts."
+        ),
         "queue_cut_in_detail": _(
             "From {project}: waits for this directory and gets it as soon as it is free -- "
             "before the next task of this column starts."

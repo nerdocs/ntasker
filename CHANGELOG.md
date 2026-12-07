@@ -4,8 +4,8 @@ All notable changes to ntasker.
 
 Format: [Keep a Changelog](https://keepachangelog.com), SemVer.
 
-## [Unreleased]
-Runs: `ntasker run --project <name> [--prompt "..."]` -- the sidebar's quick run from a terminal.
+## [3.25.0] — 2026-12-07
+Follow-ups: card in run view, fasttrack + queue toggle, decide on close; locks show waiting requests; `ntasker run --project` quick run from a terminal.
 
 ## [3.24.0] — 2026-11-30
 Conversation: a subagent's final report shows folded and with Markdown, no longer as a peer message that buries the result.

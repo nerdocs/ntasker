@@ -1447,7 +1447,8 @@
                     <ol class="task-queue-list">
                         <template x-for="(item, idx) in group.items" :key="item.id">
                             <li class="task-queue-item"
-                                :class="{'task-queue-item-running': taskRunPhase(item.id) === 'running',
+                                :class="{'task-queue-head': idx < queueCut(group),
+                                         'task-queue-item-running': taskRunPhase(item.id) === 'running',
                                          'task-queue-item-waiting': taskRunPhase(item.id) === 'waiting',
                                          'task-queue-item-dragging': draggedTaskId === item.id,
                                          'drop-before': queueOverId === item.id && queueZone === 'before',
@@ -1530,6 +1531,24 @@
                                         :aria-label="$i18n('queue_remove')" :title="$i18n('queue_remove')">
                                     <i class="ti ti-x fs-3"></i>
                                 </button>
+                                </div>
+                                </div>
+                            </li>
+                        </template>
+                        {# Cut-in: a task of another column waiting for this directory gets it before the next entry. #}
+                        <template x-for="w in queueCutIns(group)" :key="'cut-' + w.task_id">
+                            <li class="task-queue-item task-queue-cut-in"
+                                :title="$i18n('queue_cut_in_detail', {project: w.project || $i18n('cross_project')})">
+                                <span class="task-queue-pos"><i class="ti ti-arrow-move-right"></i></span>
+                                <div class="task-queue-body">
+                                <span class="task-queue-title text-truncate" x-text="w.title"></span>
+                                <div class="task-queue-meta">
+                                <span class="task-id badge bg-secondary-lt text-secondary font-monospace"
+                                      role="button"
+                                      :title="$i18n('click_to_copy_id', {id: w.task_id})"
+                                      @click.stop="copyId(w.task_id)"
+                                      x-text="`#${w.task_id}`"></span>
+                                <span class="badge bg-indigo-lt"><i class="ti ti-lock me-1"></i><span x-text="$i18n('queue_cut_in')"></span></span>
                                 </div>
                                 </div>
                             </li>

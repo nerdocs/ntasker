@@ -259,7 +259,9 @@ def test_msg_cli_sends_as_own_task(monkeypatch, capsys):
     assert cli.main(["msg", "#8", "done", "with", "X"]) == 0
     assert calls == [("POST", "/api/tasks/8/messages", {"body": "done with X", "from_task": 5, "from_pid": None})]
     assert cli.main(["wait-for", "8", "need", "repo"]) == 0
-    assert calls[-1] == ("POST", "/api/tasks/5/wait", {"on": 8, "why": "need repo"})
+    assert calls[-1] == ("POST", "/api/tasks/5/wait", {"on": 8, "why": "need repo", "lock": False})
+    assert cli.main(["wait-for", "8", "--lock"]) == 0
+    assert calls[-1] == ("POST", "/api/tasks/5/wait", {"on": 8, "why": "", "lock": True})
 
 
 def test_seed_carries_the_messaging_rules(env):

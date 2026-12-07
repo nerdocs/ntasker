@@ -482,6 +482,9 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         // Lock / dirty reasons per queued task id, from /api/queue ``skipped``
         // ({id: {reason, project, holder}}). Drives the panel's lock badge.
         queueSkipped: {},
+        // Waiting lock requests, from /api/queue ``lock_waits`` (grant order).
+        // Granted before a queued task starts -- shown cutting into the column.
+        queueLockWaits: [],
         queueOverId: null,
         queueZone: 'before',
         // True while a board card hovers the queue panel -- the whole panel
@@ -2207,6 +2210,7 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             this.queue = d.items || [];
             this.queueEnabled = !!d.enabled;
             this.queueSkipped = d.skipped || {};
+            this.queueLockWaits = d.lock_waits || [];
         },
 
         // Persist the queue exactly as it is on screen. Applied optimistically
@@ -2313,6 +2317,21 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
                 if (b.key === PROJECT_NONE) return 1;
                 return a.key.localeCompare(b.key);
             });
+        },
+
+        // Tasks of other columns queued for this column's directory. The worker
+        // grants a lock request before it starts a queued task, so they run
+        // here next, right after the live entries.
+        queueCutIns(group) {
+            return this.queueLockWaits.filter(w => w.projects.some(p => p.project === group.key));
+        },
+
+        // How many entries of a column stay above its cut-ins: up to the last
+        // live one (CSS ``order`` puts the cut-ins after them, see style.css).
+        queueCut(group) {
+            let cut = 0;
+            group.items.forEach((item, i) => { if (this.taskRunPhase(item.id)) cut = i + 1; });
+            return cut;
         },
 
         // Rewrite one column's order without disturbing any other project: the

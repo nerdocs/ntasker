@@ -1936,7 +1936,7 @@ def cmd_wait_for(args: argparse.Namespace) -> int:
     if own is None:
         print(_("nTasker: no task -- pass --task <id>."), file=sys.stderr)
         return 2
-    body = {"on": args.task_id, "why": " ".join(args.why)}
+    body = {"on": args.task_id, "why": " ".join(args.why), "lock": args.lock}
     rc, _data = _message_request(args, "POST", f"/api/tasks/{own}/wait", body)
     if rc:
         return rc
@@ -3263,6 +3263,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp_wait = sub.add_parser("wait-for", help=_("Wait for another task to finish; it is told so"))
     sp_wait.add_argument("task_id", type=_task_id)
     sp_wait.add_argument("why", nargs="*", help=_("Why you wait -- shown to the other session."))
+    sp_wait.add_argument(
+        "--lock", action="store_true",
+        help=_("Also queue for its project's directory: you get the lock before its queue moves on."),
+    )
     for sp, func in (
         (sp_peers, cmd_peers), (sp_msg, cmd_msg), (sp_inbox, cmd_inbox), (sp_wait, cmd_wait_for)
     ):

@@ -59,8 +59,9 @@ Who waits is visible without the DB:
 |---|---|
 | `GET /api/tasks/<id>` | `lock_waits`: the projects the task is queued for, oldest first (also in the `lock add`/`rm` response). |
 | `ntasker lock list <id>` | the held directories, plus a `waits for:` line while requests are pending. |
-| `GET /api/locks/queue[?project=<p>]`, `ntasker lock queue [<project>] [--json]` | every waiting task in grant order (`[{task_id, title, since, projects: [{project, holder}]}]`); `holder` is the live task holding that directory now, `null` = free (granted on the next tick). |
+| `GET /api/locks/queue[?project=<p>]`, `ntasker lock queue [<project>] [--json]` | every waiting task in grant order (`[{task_id, title, project, since, projects: [{project, holder}]}]`); `holder` is the live task holding that directory now, `null` = free (granted on the next tick). |
 | `ntasker peers` | a `waits for:` line under each waiting session. |
+| Queue panel (`GET /api/queue` `lock_waits`) | a dashed *cut-in* entry in the column of each requested project, after its live entries -- the waiter gets the directory before that column's next task starts. |
 
 A wait that would close a circle -- the holder already waits, directly or through others, for the requester; lock
 requests and dependencies (`ntasker wait-for`) both count -- is refused with `409 "deadlock: ..."`, nothing is queued,

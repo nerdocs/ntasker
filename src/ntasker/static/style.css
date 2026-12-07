@@ -517,6 +517,28 @@ body {
     list-style: none;
     margin: 0.5rem 0 0;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+/* Visual order of a column: its live entries, then the cut-ins (tasks of other
+ * columns waiting for this directory -- granted before the next start), then
+ * the rest. The cut-ins come last in the DOM, so ``order`` places them. */
+.task-queue-list > .task-queue-item {
+    order: 2;
+}
+.task-queue-list > .task-queue-head {
+    order: 0;
+}
+.task-queue-list > .task-queue-cut-in {
+    order: 1;
+    margin: 0.125rem 0;
+    border: 1px dashed var(--tblr-indigo);
+    background-color: rgba(var(--tblr-indigo-rgb), 0.06);
+    cursor: default;
+}
+.task-queue-cut-in .task-queue-pos {
+    border-color: var(--tblr-indigo);
+    color: var(--tblr-indigo);
 }
 /* The rail. Centred under the 1.25rem position beads, which carry their own
  * background so the line reads as running *behind* them. */

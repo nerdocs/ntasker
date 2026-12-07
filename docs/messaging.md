@@ -27,6 +27,7 @@ pass `--task <id>`. A terminal `/task` session is recognised by its `CLAUDE_PID`
 | `ntasker peers [--json]` | Running sessions: task, agent, state, locks, Claude address; untracked Claude sessions |
 | `ntasker msg <id> <text...>` | A note for task `<id>`'s session; text from stdin when left out |
 | `ntasker wait-for <id> [why...]` | Wait for `<id>`: it becomes a dependency and gets a `wait` message |
+| `ntasker wait-for <id> [why...] --lock` | The same, plus a queued lock request for `<id>`'s project directory (`<id>` must hold it now) |
 | `ntasker lock add <id> <project> --wait` | Wait for a held lock: queued, the holder told, granted once free |
 | `ntasker lock queue [<project>]` | All waiting lock requests in grant order, with the current holder |
 | `ntasker inbox [--json]` | Print the own task's pending messages and mark them read |
@@ -83,14 +84,17 @@ follows on the next worker tick and says the lock is now its own.
 ## The "wait for another task" flow
 
 1. Agent A finds its work touches repo X, held by running task B (`ntasker peers`).
-2. A runs `ntasker lock add A X --wait` (it needs the repo) or `ntasker wait-for B "<why>"` (it needs B's result), ends
-   its turn and waits idle -- its session stays open.
+2. A runs `ntasker lock add A X --wait` (it needs the repo), `ntasker wait-for B "<why>"` (it needs B's result) or
+   `ntasker wait-for B "<why>" --lock` (it needs B's result *and then* B's project directory), ends its turn and
+   waits idle -- its session stays open.
 3. B gets the `wait` message. Once B's work is done **and** B may commit, it commits and runs `ntasker finish` -- that
    releases its locks and moves it to review. If something is still open with the user, B releases nothing, tells A
    once that it waits for the user, and waits.
 4. A queued lock: the worker grants it as soon as X is free and the grant message wakes A. A dependency: the
-   `unblocked` message wakes A. If A needs B's own project directory, A waits further: that stays locked until B is
-   `done` (or its session ends), and the `lock` message then wakes A again.
+   `unblocked` message wakes A. If A needs B's own project directory, a plain `wait-for` is not enough: the worker
+   starts the next queued task of B's project in that directory on the same tick B is `done`. `--lock` queues A for
+   it, and lock requests are granted before the queue starts anything -- A goes first, the `lock` message wakes it.
+   The queue panel shows the waiter as a dashed entry in B's lane, right after the running entry.
 
 ## Deadlocks
 

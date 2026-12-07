@@ -301,6 +301,10 @@ MESSAGING_RULES = """\
 - Your work needs another task's result: `ntasker wait-for <task> "<why>"` --
   it becomes your dependency and is told you wait. End your turn and wait idle;
   you are woken once it is finished.
+- You need both -- its result *and* then its repo: `ntasker wait-for <task>
+  "<why>" --lock`. Only then do you get the repo's lock before that project's
+  queue starts its next task there; a plain `wait-for` only wakes you, and the
+  repo may already be taken again by then.
 - A wait that would deadlock (the other task already waits for you) is
   refused, and both of you are told. Agree with the peer who gives way: the
   one less far along releases its lock (`ntasker lock rm {id} <project>`) or

@@ -152,7 +152,8 @@ def _requesters(conn: sqlite3.Connection) -> list[sqlite3.Row]:
 def queue(conn: sqlite3.Connection, live: set[int], project: str | None = None) -> list[dict]:
     """The waiting lock requests in grant order, each with the current holders.
 
-    ``[{task_id, title, since, projects: [{project, holder}]}]`` -- ``holder``
+    ``[{task_id, title, project, since, projects: [{project, holder}]}]`` --
+    ``project`` is the waiting task's own project, ``holder``
     is the live task holding that directory now, ``None`` when it is free
     (granted on the worker's next tick). ``project`` keeps only the requests
     for that project.
@@ -167,6 +168,7 @@ def queue(conn: sqlite3.Connection, live: set[int], project: str | None = None) 
         out.append({
             "task_id": tid,
             "title": row["title"],
+            "project": row["project"],
             "since": row["since"],
             "projects": [
                 {"project": p, "holder": h if (h := held.get(locks.resolve_dir(p))) != tid else None}

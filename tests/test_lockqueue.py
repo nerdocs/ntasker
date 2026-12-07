@@ -149,3 +149,26 @@ def test_queue_and_task_show_pending_requests(env):
     env.post(f"/api/tasks/{b}/outcome", json={"status": "ok", "report": "done"})
     q = env.get("/api/locks/queue").json()
     assert q[0]["projects"] == [{"project": "shared", "holder": None}]
+
+
+def test_wait_for_with_lock_gets_the_dir_before_the_queue_starts_there(env):
+    b = _add("Holder", "pb")
+    a = _add("Waiter", "pa")
+    r = env.post(f"/api/tasks/{a}/wait", json={"on": b, "lock": True})
+    assert r.status_code == 201
+    assert env.get(f"/api/tasks/{a}").json()["lock_waits"] == ["pb"]
+    assert env.get("/api/queue").json()["lock_waits"][0]["task_id"] == a
+    assert env.get("/api/queue").json()["lock_waits"][0]["project"] == "pa"
+    with get_conn() as conn:
+        conn.execute("UPDATE tasks SET status = 'done' WHERE id = ?", (b,))
+    assert _grant() == [a]
+    assert env.get(f"/api/tasks/{a}").json()["locks"] == ["pb"]
+
+
+def test_wait_for_with_lock_on_a_task_not_running_stores_nothing(env):
+    b = _add("Queued", "pb", live=False)
+    a = _add("Waiter", "pa")
+    r = env.post(f"/api/tasks/{a}/wait", json={"on": b, "lock": True})
+    assert r.status_code == 409 and f"ntasker lock add {a} pb" in r.json()["detail"]
+    assert env.get(f"/api/tasks/{a}").json()["depends"] == []
+    assert env.get("/api/locks/queue").json() == []

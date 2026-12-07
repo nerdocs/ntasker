@@ -579,6 +579,11 @@ def build_js_strings() -> dict[str, str]:
         ),
         "queue_ended_badge": _("ended"),
         "queue_locked": _("Waiting -- another task's session holds one of its directories."),
+        "queue_cut_in": _("next"),
+        "queue_cut_in_detail": _(
+            "From {project}: waits for this directory and gets it as soon as it is free -- "
+            "before the next task of this column starts."
+        ),
         "queue_dirty": _("Waiting -- a directory it holds has uncommitted changes."),
         "queue_limit": _("Waiting -- the usage limit resets at"),
         # Directory locks (form + edit chips, board badge)
@@ -2208,11 +2213,16 @@ async def ws_claude_run(websocket: WebSocket, task_id: int) -> None:
 
 
 def _queue_payload(rows: list[sqlite3.Row]) -> dict:
-    """Serialize the queue: the switch state plus the tasks in run order."""
+    """Serialize the queue: the switch state plus the tasks in run order.
+
+    ``lock_waits``: the waiting lock requests (:func:`ntasker.lockqueue.queue`)
+    -- granted before a queued task starts, so the panel shows them cutting in.
+    """
     ids = [int(r["id"]) for r in rows]
     with get_conn() as conn:
         tags_by_id = load_tags_bulk(conn, ids)
         deps_by_id = load_deps_bulk(conn, ids)
+        lock_waits = lockqueue.queue(conn, _occupied_ids())
     return {
         "enabled": get_queue_enabled(),
         "items": [
@@ -2220,6 +2230,7 @@ def _queue_payload(rows: list[sqlite3.Row]) -> dict:
             for r in rows
         ],
         "skipped": taskqueue.skipped(rows, set(active_session_ids())),
+        "lock_waits": lock_waits,
     }
 
 
@@ -2489,6 +2500,9 @@ def api_take_messages(task_id: int) -> JSONResponse:
 class WaitIn(BaseModel):
     on: int
     why: str = ""
+    #: Also queue for ``on``'s project directory (see ntasker.lockqueue), so the
+    #: lock goes to this task before ``on``'s queue starts its next entry there.
+    lock: bool = False
 
 
 @app.post("/api/tasks/{task_id}/wait", status_code=201)
@@ -2496,13 +2510,41 @@ def api_wait_for(task_id: int, payload: WaitIn) -> JSONResponse:
     """Task ``task_id`` waits for ``on``: dependency + ``wait`` message.
 
     See :func:`ntasker.messages.wait_for`. ``live``: whether ``on`` runs now.
+    With ``lock``, ``task_id`` also queues for ``on``'s project directory; that
+    needs ``on`` to hold it now (a free directory would be granted at once and
+    keep ``on`` from starting). All or nothing: on any refusal nothing is stored.
     """
     with get_conn() as conn:
         try:
             mid = messages.wait_for(conn, task_id, payload.on, payload.why)
+            if payload.lock:
+                _wait_for_lock(conn, task_id, payload.on)
         except messages.MessageError as e:
             raise _message_error(e)
     return JSONResponse({"id": mid, "live": payload.on in messages.live_task_ids()}, status_code=201)
+
+
+def _wait_for_lock(conn: sqlite3.Connection, task_id: int, on_id: int) -> None:
+    """Queue ``task_id`` for the project directory of the running task ``on_id``.
+
+    Raises :class:`ntasker.messages.MessageError` when ``on_id`` has no project
+    or does not hold its directory now (not running, or in a worktree) -- the
+    caller's transaction then stores nothing.
+    """
+    row = conn.execute("SELECT project FROM tasks WHERE id = ?", (on_id,)).fetchone()
+    if not row["project"]:
+        raise messages.MessageError(
+            400, f"#{on_id} has no project, so there is no directory to lock -- drop --lock."
+        )
+    live = _occupied_ids()
+    if locks.held_dirs(conn, live).get(locks.resolve_dir(row["project"])) != on_id:
+        raise messages.MessageError(
+            409,
+            f"#{on_id} does not hold the directory of {row['project']} (not running, or in a "
+            f"worktree) -- wait without --lock and lock it once woken: "
+            f"`ntasker lock add {task_id} {row['project']}`.",
+        )
+    lockqueue.request(conn, task_id, [row["project"]], live)
 
 
 def _task_locks_response(conn: sqlite3.Connection, task_id: int) -> JSONResponse:

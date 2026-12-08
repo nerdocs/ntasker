@@ -2133,7 +2133,7 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             const task = this.tasks.find(t => t.id === id);
             if (!task) return;
             if (this.claudeView !== id && this.openFollowups(task).length) {
-                this.openFollowupDecision(task);
+                this.openFollowupDecision(task, true);
                 return;
             }
             this._askTree(task);
@@ -2671,23 +2671,34 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         },
 
         // Opens the decision dialog on ``task``'s open follow-ups, all unticked.
-        openFollowupDecision(task) {
+        // ``closing``: opened because the task was just closed -- its cached
+        // row may not say ``done`` yet.
+        openFollowupDecision(task, closing = false) {
             const items = this.openFollowups(task).map(f => ({ ...f, pick: false, fasttrack: false, queue: false }));
-            if (items.length) this.fuDecision = { task, items };
+            if (items.length) this.fuDecision = { task, items, closing };
+        },
+
+        // Whether closing the decision dialog undecided deletes its follow-ups:
+        // only once their task is done and ``keep_followups`` is off. While the
+        // task is still being worked on they stay open, so the dialog can be
+        // opened again until they are decided or the task is closed.
+        fuDiscards() {
+            const d = this.fuDecision;
+            return !!d && !this.keepFollowups && (d.closing || d.task.status === 'done');
         },
 
         // The follow-up decision: picked items become tasks (with the
         // suggested title/description/project, fasttrack if ticked, and
         // appended to the queue if ticked), the rest is rejected.
-        // ``later`` closes without deciding -- all stay open in the list, or,
-        // with the `keep_followups` setting off, all are deleted.
+        // ``later`` closes without deciding -- all stay open, or are deleted
+        // when :func:`fuDiscards` says so.
         async decideFollowups(later = false) {
             const d = this.fuDecision;
             if (!d || this.fuBusy) return;
             this.fuBusy = true;
             let created = 0, rejected = 0, failed = false;
             try {
-                if (later && !this.keepFollowups) {
+                if (later && this.fuDiscards()) {
                     for (const f of d.items) {
                         const r = await fetch(`/api/followups/${f.id}`, { method: 'DELETE' });
                         if (!r.ok) this.showToast(await this._errorDetail(r, 'update_failed'), 'danger');

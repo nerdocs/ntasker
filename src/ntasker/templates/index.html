@@ -2729,8 +2729,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-sm btn-ghost-secondary me-auto" :disabled="fuBusy"
-                            @click="decideFollowups(true)" :title="$i18n(keepFollowups ? 'fu_later_hint' : 'fu_discard_hint')">
-                        <i class="ti me-1" :class="keepFollowups ? 'ti-clock' : 'ti-trash'"></i><span x-text="$i18n(keepFollowups ? 'fu_later' : 'fu_discard')"></span>
+                            @click="decideFollowups(true)" :title="$i18n(fuDiscards() ? 'fu_discard_hint' : 'fu_later_hint')">
+                        <i class="ti me-1" :class="fuDiscards() ? 'ti-trash' : 'ti-clock'"></i><span x-text="$i18n(fuDiscards() ? 'fu_discard' : 'fu_later')"></span>
                     </button>
                     <button type="button" class="btn btn-sm btn-primary" :disabled="fuBusy" @click="decideFollowups()"
                             x-text="$i18n('fu_apply', {n: fuDecision.items.filter(f => f.pick).length})"></button>

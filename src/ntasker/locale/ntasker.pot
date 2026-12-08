@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ntasker 3.25.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:31+0100\n"
+"POT-Creation-Date: 2026-12-08 12:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4316,9 +4316,9 @@ msgstr ""
 
 #: src/ntasker/settings.py:779
 msgid ""
-"Keep follow-ups you leave undecided in the follow-ups list. Off: closing "
-"the decision dialog without deciding deletes them, and so does archiving "
-"their task. ENV: NTASKER_KEEP_FOLLOWUPS."
+"Keep follow-ups you leave undecided in the follow-ups list. Off: they are"
+" deleted when you close the decision dialog of a done task without "
+"deciding, or when their task is archived. ENV: NTASKER_KEEP_FOLLOWUPS."
 msgstr ""
 
 #: src/ntasker/settings.py:784

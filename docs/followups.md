@@ -25,10 +25,11 @@ it came from (`outcome_id`, fasttrack runs only). It survives the source task be
 The setting **Keep undecided follow-ups** (`keep_followups`, ENV `NTASKER_KEEP_FOLLOWUPS`) is **off** by default.
 Then an open follow-up is deleted -- not rejected, so an agent may suggest it again -- when
 
-- the decision dialog is closed without deciding (**Discard all**, Esc, clicking outside), or
+- the decision dialog of a **done** task is closed without deciding (**Discard all**, Esc, clicking outside), or
 - its source task is archived (by hand, `ntasker patch --archived true`, or the auto-archive).
 
-Accepted and rejected follow-ups are never deleted. With the setting on, undecided follow-ups stay open in the
+While the source task is not done yet, closing the dialog undecided keeps them open (**Decide later**), so the
+dialog can be opened again. Accepted and rejected follow-ups are never deleted. With the setting on, undecided follow-ups stay open in the
 follow-ups list for good, and the dialog's button reads **Decide later**.
 
 ## UI
@@ -38,8 +39,9 @@ follow-ups list for good, and the dialog's button reads **Decide later**.
 The dialog lists a task's open follow-ups, **all unticked**. Tick what should become a task; per ticked follow-up,
 **Fasttrack** creates the task as fasttrack and **Queue** appends it to the queue right away. **Create n task(s),
 reject the rest** creates those tasks (suggested title, description and project, as with **Create task** below) and
-rejects all others. **Discard all** (or Esc / clicking outside) deletes every one -- with **Keep undecided
-follow-ups** on, the button reads **Decide later** and leaves every one open. A pending worktree decision for
+rejects all others. For a done task, **Discard all** (or Esc / clicking outside) deletes every one. For a task still
+being worked on -- or with **Keep undecided follow-ups** on -- the button reads **Decide later** and leaves every one
+open. A pending worktree decision for
 the task is asked right after.
 
 ### In the task's run view

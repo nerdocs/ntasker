@@ -776,9 +776,9 @@ HINTS: dict[str, object] = {
         "report buttons are hidden. Your own run rules are used as they are."
     ),
     "keep_followups": _lazy(
-        "Keep follow-ups you leave undecided in the follow-ups list. Off: closing "
-        "the decision dialog without deciding deletes them, and so does archiving "
-        "their task. ENV: NTASKER_KEEP_FOLLOWUPS."
+        "Keep follow-ups you leave undecided in the follow-ups list. Off: they are "
+        "deleted when you close the decision dialog of a done task without deciding, "
+        "or when their task is archived. ENV: NTASKER_KEEP_FOLLOWUPS."
     ),
     "sidebar_sections": _lazy(
         "Which sidebar sections are folded -- written by the fold buttons in the "

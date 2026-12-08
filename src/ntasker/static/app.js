@@ -2875,9 +2875,9 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             }
             const created = await r.json();
             this.resetNewTaskForm();
-            // A follow-up opened the form for this one task: once it runs,
-            // the form has done its job -- close it.
-            if (run && followupId && this.formOpen) this.toggleNewTaskForm();
+            // A follow-up opened the form for this one task: once it is
+            // created, the form has done its job -- close it.
+            if (followupId && this.formOpen) this.toggleNewTaskForm();
             // Keep project selection for rapid same-project entry.
             await this.refreshAll();
             // Create + Run: queue the fresh task at the front of its lane. Its

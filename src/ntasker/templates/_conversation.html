@@ -237,6 +237,10 @@
                     <button type="button" class="btn btn-sm btn-primary ms-auto" @click="openFollowupDecision(runTask)">
                         <i class="ti ti-check me-1"></i><span x-text="$i18n('fu_decide')"></span>
                     </button>
+                    <button type="button" class="btn btn-sm btn-ghost-danger btn-icon ms-1" @click="rejectAllFollowups(runTask)"
+                            :title="$i18n('fu_reject_all')" :aria-label="$i18n('fu_reject_all')">
+                        <i class="ti ti-x"></i>
+                    </button>
                 </div>
                 <div class="list-group list-group-flush">
                     <template x-for="f in openFollowups(runTask)" :key="f.id">

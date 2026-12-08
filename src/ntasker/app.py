@@ -661,6 +661,7 @@ def build_js_strings() -> dict[str, str]:
         "fu_apply": _("Create {n} task(s), reject the rest"),
         "fu_later": _("Decide later"),
         "fu_decide": _("Decide"),
+        "fu_reject_all": _("Reject all follow-ups"),
         "fu_queue": _("Queue"),
         "fu_queue_hint": _("Append the new task to the queue so it starts right away"),
         "fu_later_hint": _("Keep all open in the follow-ups list"),

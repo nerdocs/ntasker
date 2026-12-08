@@ -2691,9 +2691,8 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         // suggested title/description/project, fasttrack if ticked, and
         // appended to the queue if ticked), the rest is rejected.
         // ``later`` closes without deciding -- all stay open, or are deleted
-        // when :func:`fuDiscards` says so.
-        async decideFollowups(later = false) {
-            const d = this.fuDecision;
+        // when :func:`fuDiscards` says so. ``d`` defaults to the open dialog.
+        async decideFollowups(later = false, d = this.fuDecision) {
             if (!d || this.fuBusy) return;
             this.fuBusy = true;
             let created = 0, rejected = 0, failed = false;
@@ -2737,6 +2736,13 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             await this.refreshAll();
             this.loadRunReport();
             this._askTree(d.task);
+        },
+
+        // The run view card's X: rejects all of ``task``'s open follow-ups at
+        // once -- the same as deciding with nothing ticked, without the dialog.
+        rejectAllFollowups(task) {
+            const items = this.openFollowups(task).map(f => ({ ...f, pick: false }));
+            if (items.length) this.decideFollowups(false, { task, items, closing: false });
         },
 
         openFollowups(task) {

@@ -1469,7 +1469,7 @@
 
                                 {# Two lines: the title gets the full width, everything else sits below it. #}
                                 <div class="task-queue-body">
-                                <span class="task-queue-title text-truncate" :title="item.title"
+                                <span class="task-queue-title text-truncate" :title="fullTitle(item)"
                                       x-text="item.title"></span>
                                 <div class="task-queue-meta">
                                 <span class="task-id badge bg-secondary-lt text-secondary font-monospace"

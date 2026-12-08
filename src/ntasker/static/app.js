@@ -4252,6 +4252,16 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             if (this.claudeOpenTerminal) this._openWhenLive(id);
         },
 
+        // Untruncated title for a tooltip. A title derived from the description
+        // is stored cut at a word boundary with "…" (``title_from_description``);
+        // then the description's first line is the full text.
+        fullTitle(task) {
+            const title = task.title || '';
+            if (!title.endsWith('…')) return title;
+            const line = (task.description || '').trim().split('\n')[0].trim();
+            return line.startsWith(title.slice(0, -1)) ? line : title;
+        },
+
         // Whether a queue entry gets the start-now button: it waits although it
         // could run -- its project has a live or ended run, or a directory it
         // needs is held / dirty. Not for an ended entry (run again / resume),

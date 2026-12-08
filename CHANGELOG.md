@@ -4,6 +4,9 @@ All notable changes to ntasker.
 
 Format: [Keep a Changelog](https://keepachangelog.com), SemVer.
 
+## [3.26.0] — 2026-12-08
+Queue: edit/hold waiting entries, flag and explain entries above their own dependency, lock waiters in own column, full title on hover; `wait-for --lock`; follow-ups kept until task is done.
+
 ## [3.25.0] — 2026-12-07
 Follow-ups: card in run view, fasttrack + queue toggle, decide on close; locks show waiting requests; `ntasker run --project` quick run from a terminal.
 

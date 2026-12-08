@@ -126,6 +126,17 @@ def test_request_of_a_done_task_is_dropped(env):
         assert lockqueue.pending(conn, a) == []
 
 
+def test_lock_rm_withdraws_a_waiting_request(env):
+    _add("Holder", "pb", '["shared"]')
+    a = _add("Waiter", "pa")
+    env.post(f"/api/tasks/{a}/locks", json={"projects": ["shared"], "wait": True})
+    r = env.delete(f"/api/tasks/{a}/locks/shared")
+    assert r.status_code == 200
+    assert r.json()["lock_waits"] == []
+    with get_conn() as conn:
+        assert lockqueue.pending(conn, a) == []
+
+
 def test_queued_dependent_hears_the_grant_not_the_release(env):
     b = _add("Holder", "pb", '["shared"]')
     a = _add("Waiter", "pa")

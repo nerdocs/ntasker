@@ -53,6 +53,8 @@ queue worker grants the queued locks on the first tick all of them are free -- a
 and before a queued task could start into the freed directory -- and messages the waiter (*nTasker granted you the
 lock on X*). A request is dropped only once its task is `done`; while the task has no live session
 (usage-limit pause, server restart, ended before a resume) it keeps its place and is granted once the task runs again.
+`ntasker lock rm <id> <project>` (`DELETE /api/tasks/<id>/locks/<p>`) withdraws a waiting request as well as a held
+lock.
 
 Who waits is visible without the DB:
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ntasker 1.3.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:33+0100\n"
+"POT-Creation-Date: 2026-12-08 17:46+0100\n"
 "PO-Revision-Date: 2026-05-02 09:19+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -2536,11 +2536,11 @@ msgid "Queue planner"
 msgstr "Queue-Planer"
 
 #: src/ntasker/app.py:1967 src/ntasker/app.py:2093 src/ntasker/app.py:2181
-#: src/ntasker/app.py:2201 src/ntasker/app.py:2601 src/ntasker/app.py:2624
-#: src/ntasker/app.py:2658 src/ntasker/app.py:2953 src/ntasker/app.py:2993
-#: src/ntasker/app.py:3510 src/ntasker/app.py:3560 src/ntasker/app.py:3699
-#: src/ntasker/app.py:3944 src/ntasker/app.py:3948 src/ntasker/app.py:4013
-#: src/ntasker/app.py:4231 src/ntasker/plugins/task_context/routes.py:137
+#: src/ntasker/app.py:2201 src/ntasker/app.py:2601 src/ntasker/app.py:2627
+#: src/ntasker/app.py:2662 src/ntasker/app.py:2957 src/ntasker/app.py:2997
+#: src/ntasker/app.py:3514 src/ntasker/app.py:3564 src/ntasker/app.py:3703
+#: src/ntasker/app.py:3948 src/ntasker/app.py:3952 src/ntasker/app.py:4017
+#: src/ntasker/app.py:4235 src/ntasker/plugins/task_context/routes.py:137
 #: src/ntasker/plugins/task_context/routes.py:177
 #: src/ntasker/plugins/workspace/routes.py:223
 msgid "Task not found"
@@ -2610,96 +2610,96 @@ msgstr ""
 "{project} wird von Task #{holder} gehalten -- `ntasker lock add {id} "
 "{project} --wait` reiht dich dafür ein"
 
-#: src/ntasker/app.py:2805 src/ntasker/app.py:3032
+#: src/ntasker/app.py:2809 src/ntasker/app.py:3036
 #: src/ntasker/newproject.py:141
 msgid "Invalid project name"
 msgstr "Ungültiger Projektname"
 
-#: src/ntasker/app.py:2831
+#: src/ntasker/app.py:2835
 msgid "Project has no directory"
 msgstr "Projekt hat kein Verzeichnis"
 
-#: src/ntasker/app.py:2877 src/ntasker/app.py:2989
+#: src/ntasker/app.py:2881 src/ntasker/app.py:2993
 msgid "Empty note"
 msgstr "Leere Notiz"
 
-#: src/ntasker/app.py:2920 src/ntasker/app.py:2935
+#: src/ntasker/app.py:2924 src/ntasker/app.py:2939
 msgid "Inbox item not found"
 msgstr "Inbox-Eintrag nicht gefunden"
 
-#: src/ntasker/app.py:2922
+#: src/ntasker/app.py:2926
 msgid "Only a failed note can be retried"
 msgstr "Nur eine fehlgeschlagene Notiz kann wiederholt werden"
 
-#: src/ntasker/app.py:2955 src/ntasker/app.py:2995
+#: src/ntasker/app.py:2959 src/ntasker/app.py:2999
 msgid "Task is not an inbox proposal"
 msgstr "Aufgabe ist kein Inbox-Vorschlag"
 
-#: src/ntasker/app.py:3062
+#: src/ntasker/app.py:3066
 msgid "Project is not stale"
 msgstr "Projekt ist nicht verwaist"
 
-#: src/ntasker/app.py:3152
+#: src/ntasker/app.py:3156
 msgid "Target tag is empty."
 msgstr "Ziel-Tag ist leer."
 
-#: src/ntasker/app.py:3538
+#: src/ntasker/app.py:3542
 msgid "This task has not run yet"
 msgstr "Dieser Task ist noch nicht gelaufen"
 
-#: src/ntasker/app.py:3562
+#: src/ntasker/app.py:3566
 msgid "The task already is in a worktree"
 msgstr "Die Aufgabe ist bereits in einem Worktree"
 
-#: src/ntasker/app.py:3589 src/ntasker/worktrees.py:249
+#: src/ntasker/app.py:3593 src/ntasker/worktrees.py:249
 msgid "Worktree not found"
 msgstr "Worktree nicht gefunden"
 
-#: src/ntasker/app.py:3729
+#: src/ntasker/app.py:3733
 msgid "A task cannot depend on itself."
 msgstr "Eine Aufgabe kann nicht von sich selbst abhängen."
 
-#: src/ntasker/app.py:3731
+#: src/ntasker/app.py:3735
 #, python-brace-format
 msgid "Dependency task #{id} does not exist."
 msgstr "Abhängigkeit: Aufgabe #{id} existiert nicht."
 
-#: src/ntasker/app.py:3733
+#: src/ntasker/app.py:3737
 #, python-brace-format
 msgid "That dependency would create a cycle (via task #{id})."
 msgstr "Diese Abhängigkeit würde einen Zyklus erzeugen (über Aufgabe #{id})."
 
-#: src/ntasker/app.py:3780 src/ntasker/app.py:3852
+#: src/ntasker/app.py:3784 src/ntasker/app.py:3856
 msgid "Invalid priority"
 msgstr "Ungültige Priorität"
 
-#: src/ntasker/app.py:3782 src/ntasker/app.py:3855
+#: src/ntasker/app.py:3786 src/ntasker/app.py:3859
 msgid "Invalid agent"
 msgstr "Ungültiger Agent"
 
-#: src/ntasker/app.py:3846
+#: src/ntasker/app.py:3850
 msgid "No fields to update"
 msgstr "Keine Felder zum Aktualisieren"
 
-#: src/ntasker/app.py:3868
+#: src/ntasker/app.py:3872
 msgid "Invalid phase"
 msgstr "Ungültige Phase"
 
-#: src/ntasker/app.py:4119
+#: src/ntasker/app.py:4123
 msgid "Outcome not found"
 msgstr "Eintrag nicht gefunden"
 
-#: src/ntasker/app.py:4141
+#: src/ntasker/app.py:4145
 #, python-brace-format
 msgid "Follow-up of #{id} {title}"
 msgstr "Folgeaufgabe von #{id} {title}"
 
-#: src/ntasker/app.py:4148
+#: src/ntasker/app.py:4152
 #, python-brace-format
 msgid "Follow-up #{id} not found"
 msgstr "Folgeaufgabe #{id} nicht gefunden"
 
-#: src/ntasker/app.py:4152
+#: src/ntasker/app.py:4156
 #, python-brace-format
 msgid "Follow-up #{id} is already {state} -- only an open one can be decided"
 msgstr ""
@@ -3912,8 +3912,8 @@ msgid "Lock more projects' directories for a task"
 msgstr "Weitere Projektverzeichnisse für eine Aufgabe sperren"
 
 #: src/ntasker/cli.py:3301
-msgid "Release directory locks"
-msgstr "Verzeichnissperren freigeben"
+msgid "Release directory locks or withdraw waiting requests for them"
+msgstr "Verzeichnissperren freigeben oder Warte-Anträge darauf zurückziehen"
 
 #: src/ntasker/cli.py:3302
 msgid "Show the directories a task holds"

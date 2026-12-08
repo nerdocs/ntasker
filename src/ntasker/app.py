@@ -2617,11 +2617,15 @@ def api_add_locks(task_id: int, payload: LocksIn) -> JSONResponse:
 
 @app.delete("/api/tasks/{task_id}/locks/{project:path}")
 def api_remove_lock(task_id: int, project: str) -> JSONResponse:
-    """Release one directory lock. Unknown project -> no-op. Returns the task."""
+    """Release one directory lock, or withdraw the task's waiting request for it.
+
+    Unknown project -> no-op. Returns the task.
+    """
     with get_conn() as conn:
         row = conn.execute("SELECT locks FROM tasks WHERE id = ?", (task_id,)).fetchone()
         if row is None:
             raise HTTPException(status_code=404, detail=_("Task not found"))
+        conn.execute("DELETE FROM lock_requests WHERE task_id = ? AND project = ?", (task_id, project))
         held = locks.parse(row["locks"])
         kept = [p for p in held if p != project]
         conn.execute("UPDATE tasks SET locks = ? WHERE id = ?", (locks.dump(kept), task_id))

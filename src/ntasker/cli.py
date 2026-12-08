@@ -3298,7 +3298,7 @@ def build_parser() -> argparse.ArgumentParser:
     lock_sub = sp_lock.add_subparsers(dest="lock_cmd", required=True)
     for name, func, with_projects, help_text in (
         ("add", cmd_lock_add, True, _("Lock more projects' directories for a task")),
-        ("rm", cmd_lock_rm, True, _("Release directory locks")),
+        ("rm", cmd_lock_rm, True, _("Release directory locks or withdraw waiting requests for them")),
         ("list", cmd_lock_list, False, _("Show the directories a task holds")),
     ):
         lp = lock_sub.add_parser(name, help=help_text)

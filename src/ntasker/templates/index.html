@@ -1534,7 +1534,14 @@
                                     </template>
                                 </span>
 
+                                {# Not started yet: edit it. The open dialog keeps the queue from starting it. #}
                                 <button type="button" class="btn btn-sm btn-ghost-secondary px-1 py-0 flex-shrink-0 ms-auto"
+                                        x-show="queueNotStarted(item)" @click.stop="startEdit(item)"
+                                        :aria-label="$i18n('edit')" :title="$i18n('edit')">
+                                    <i class="ti ti-pencil fs-3"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-ghost-secondary px-1 py-0 flex-shrink-0"
+                                        :class="{'ms-auto': !queueNotStarted(item)}"
                                         @click.stop="removeFromQueue(item.id)"
                                         :aria-label="$i18n('queue_remove')" :title="$i18n('queue_remove')">
                                     <i class="ti ti-x fs-3"></i>

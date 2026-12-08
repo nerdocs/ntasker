@@ -2308,6 +2308,27 @@ def api_queue_start_now(payload: RunIn) -> JSONResponse:
     return JSONResponse(_queue_payload(taskqueue.load_queue()))
 
 
+@app.put("/api/queue/edit-hold/{task_id}", status_code=204)
+async def api_queue_edit_hold(task_id: int) -> None:
+    """The edit dialog opened (or renews): the queue must not start this task
+    until the hold is released or expires (see
+    :func:`ntasker.taskqueue.hold_for_edit`). ``async`` on purpose -- it must
+    run on the event loop thread, like the queue tick. 409 when the task
+    already runs: saving still works, but the running agent will not see it.
+    """
+    if not taskqueue.hold_for_edit(task_id):
+        raise HTTPException(
+            status_code=409,
+            detail=_("Task #{id} is already running -- changes saved now will not reach its agent.").format(id=task_id),
+        )
+
+
+@app.delete("/api/queue/edit-hold/{task_id}", status_code=204)
+async def api_queue_edit_release(task_id: int) -> None:
+    """The edit dialog closed: the queue may start the task again."""
+    taskqueue.release_edit(task_id)
+
+
 @app.post("/api/queue/plan", status_code=201)
 async def api_queue_plan(payload: QueueIn) -> JSONResponse:
     """Start the queue planner on the tasks the user picked.

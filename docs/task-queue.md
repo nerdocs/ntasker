@@ -39,6 +39,12 @@ one directory, which is exactly what the lanes prevent; that is your call. The b
 something: not on an `ended` entry (run it again or resume it), not while a dependency is open or the agent is
 missing, and not while the queue is paused.
 
+**Edit hold:** while the edit dialog shows a queued entry that has not started (the `✎` button on the entry, or the
+task's own edit button), the queue does not start it. When it would, its project lane waits until the dialog closes,
+so the run gets the saved text, not the one from before the edit; other projects go on. The dialog renews the hold
+every 10 s; it expires after 30 s without renewal, so a closed tab cannot block the lane. Opening the dialog on a task
+that already runs shows a warning instead -- changes saved then no longer reach its agent.
+
 ## Drafts
 
 A task flagged **Draft** (checkbox in the new-task form and the edit dialog, `--draft` on the CLI, `draft` in the
@@ -62,6 +68,7 @@ sideways rather than squeezing every lane flat.
 | Lock badge on an entry | The queue is passing this one over -- see [Skipped entries](#skipped-entries). The tooltip names the blockers, including the project of any blocker from another column. |
 | **Running** / **Waiting for your input** | Links into that session's terminal. |
 | `⏭` on a waiting entry | Start now -- do not wait for the project or a held directory to be free. |
+| `✎` on an entry not started yet | Edit it -- the queue does not start it while the dialog is open. |
 | `✕` | Removes the entry. |
 
 Queued tasks also carry an indigo `⧉ n` badge on their board row / kanban card -- the same within-project position, so
@@ -318,6 +325,8 @@ id deserves to be told.
 | `PUT /api/queue` | Body `{ids: [...]}` replaces the whole queue, head first. Ids that are closed, archived or gone are dropped. An empty list clears the queue. Never restarts an `ended` entry. |
 | `POST /api/queue/run` | Body `{id}` -- the run button: appends the task to the queue (an already-queued id keeps its place), moves it to `phase=wip` right away and clears its `ended` flag. Returns the queue. |
 | `POST /api/queue/start-now` | Body `{id}` -- the start-now button on a waiting entry: the worker starts it next tick although its lane is busy, a directory is held or git-dirty. 409 when the task is not a waiting queue entry (live, `ended`, not queued), the queue is paused, a dependency is open or its agent is missing. Returns the queue. |
+| `PUT /api/queue/edit-hold/{id}` | The edit dialog opened or renews: the worker does not start the task (its lane waits) for 30 s unless renewed. 204; 409 when the task already has a live session. |
+| `DELETE /api/queue/edit-hold/{id}` | The edit dialog closed: the task may start again. 204. |
 | `POST /api/queue/resume` | Body `{id}` -- the resume button on an `ended` entry: the worker reopens the task's stored session next tick, in place; the flag clears once it is live. 409 when the task is not queued or has nothing to resume. Returns the queue. |
 | `POST /api/queue/plan` | Starts the queue planner (see **Planning the queue**) and returns `{id}` -- the reserved task id its session runs under. 409 while a planner is already running or when the default agent's CLI is missing. |
 | `POST /api/projects/quick-run` | Body `{project, prompt?}` -- a Quicktask: creates a `wip` task (placeholder title and blank-prompt run without `prompt`, otherwise the prompt is the task), appends it to the queue. Returns the task. |

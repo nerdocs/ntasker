@@ -44,6 +44,7 @@ def env(tmp_path, monkeypatch):
     taskqueue.RESUME.clear()
     taskqueue.LANELESS.clear()
     taskqueue.FORCE.clear()
+    taskqueue.EDIT_HOLD.clear()
     taskqueue._booted = True
 
     def add(title, project, locks_=()):
@@ -295,3 +296,33 @@ def test_start_now_refused_when_it_cannot_apply(env):
     assert client.post("/api/queue/start-now", json={"id": waiting}).status_code == 200
     taskqueue.tick()
     assert env["started"] == [running, waiting]
+
+
+def test_edit_hold_keeps_task_and_its_lane_waiting(env):
+    """An entry open in the edit dialog does not start; its lane waits for it
+    instead of letting the next entry overtake, other lanes go on."""
+    head = env["add"]("H", "x")
+    edited = env["add"]("E", "y")
+    after = env["add"]("A", "y")
+    other = env["add"]("O", "z")
+    taskqueue.set_queue([head, edited, after, other])
+    client = TestClient(app, base_url="http://127.0.0.1:8766")
+    assert client.put(f"/api/queue/edit-hold/{edited}").status_code == 204
+    taskqueue.tick()
+    assert env["started"] == [head, other]
+    assert client.delete(f"/api/queue/edit-hold/{edited}").status_code == 204
+    taskqueue.tick()
+    assert env["started"] == [head, other, edited]
+    # Already running: no hold, the dialog warns instead.
+    assert client.put(f"/api/queue/edit-hold/{edited}").status_code == 409
+
+
+def test_edit_hold_expires(env, monkeypatch):
+    task = env["add"]("T", "x")
+    taskqueue.set_queue([task])
+    assert taskqueue.hold_for_edit(task)
+    now = taskqueue.time.monotonic()
+    monkeypatch.setattr(taskqueue.time, "monotonic", lambda: now + taskqueue.EDIT_HOLD_TTL + 1)
+    taskqueue.tick()
+    assert env["started"] == [task]
+    assert taskqueue.EDIT_HOLD == {}

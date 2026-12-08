@@ -80,6 +80,12 @@ other.
 for a single waiting entry: it starts on the next tick although its lane is
 busy, a directory it needs is held, or one is git-dirty. From then on it is an
 ordinary run -- it occupies the lane and its directories like any other.
+
+**Edit hold** (:func:`hold_for_edit`, :data:`EDIT_HOLD`): while the user has a
+waiting entry open in the edit dialog, the queue does not start it -- when it
+would, its lane waits until the dialog closes, so the run gets the saved text
+and not the one from before the edit. The hold expires unless the dialog
+renews it (:data:`EDIT_HOLD_TTL`), so a closed tab cannot block a lane.
 """
 
 from __future__ import annotations
@@ -146,6 +152,15 @@ LIMIT_RESUME: set[int] = set()
 # check are skipped for exactly one tick, after which the set is emptied: an
 # override that could not be honoured must not fire on its own later.
 FORCE: set[int] = set()
+
+# Task ids open in the edit dialog -> monotonic expiry. The queue does not
+# start such a task (see :func:`hold_for_edit`); its lane waits instead. In
+# memory: a dialog does not survive a restart either.
+EDIT_HOLD: dict[int, float] = {}
+
+# Seconds an edit hold lasts without renewal. The dialog renews it well
+# within that; a crashed or closed browser releases it after this delay.
+EDIT_HOLD_TTL = 30.0
 
 # Whether :func:`tick` has run once since the process started -- gates the
 # resume-after-restart sweep.
@@ -314,6 +329,26 @@ def request_start_now(task_id: int) -> bool:
             return False
     FORCE.add(task_id)
     return True
+
+
+def hold_for_edit(task_id: int) -> bool:
+    """Keep ``task_id`` from starting while its edit dialog is open; renews an
+    existing hold. ``False`` when the task already has a live session -- an
+    edit no longer reaches that run.
+
+    Must run on the event loop thread (an ``async`` endpoint): :func:`tick`
+    runs there too and never yields between its start decision and the
+    spawn, so a hold is either seen by the tick or refused here.
+    """
+    if task_id in set(active_session_ids()) | set(external_session_ids()):
+        return False
+    EDIT_HOLD[task_id] = time.monotonic() + EDIT_HOLD_TTL
+    return True
+
+
+def release_edit(task_id: int) -> None:
+    """The edit dialog closed: the task may start again."""
+    EDIT_HOLD.pop(task_id, None)
 
 
 def flag_running_ended() -> None:
@@ -635,6 +670,9 @@ def tick() -> None:
 
     forced = set(FORCE)
     FORCE.clear()
+    now = time.monotonic()
+    for task_id in [t for t, until in EDIT_HOLD.items() if until < now]:
+        del EDIT_HOLD[task_id]
     if not rows or not enabled:
         return
 
@@ -687,6 +725,13 @@ def tick() -> None:
                 resume = task_id in RESUME
                 if not force and _lock_reason(row, held, require_clean and not resume) is not None:
                     continue
+            # Open in the edit dialog: it would start now, so its lane waits
+            # for the dialog instead of letting the next entry overtake it.
+            if task_id in EDIT_HOLD:
+                if bucket and not laneless:
+                    busy.add(bucket)
+                continue
+            if dir_locks and not laneless:
                 for d in locks.run_dirs(row):
                     held.setdefault(d, task_id)
             starts.append(task_id)

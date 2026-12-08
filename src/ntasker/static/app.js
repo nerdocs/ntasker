@@ -742,6 +742,10 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         // caret, Delete the chip right of it. See the chip-nav helpers below.
         tagCaret: { form: -1, edit: -1 },
         editing: null,               // task object or null
+        // Queued task whose edit dialog holds it back from starting (see
+        // ``_syncEditHold``), and the timer renewing that hold.
+        _editHoldId: null,
+        _editHoldTimer: null,
         counts: { open: 0, done: 0, archive: 0, inbox: 0 },
         // The inbox (see ntasker.triage): the topbar field's draft and the
         // rows /api/inbox serves -- notes still being triaged (or failed) and
@@ -755,6 +759,7 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
         inbox: { items: [], tasks: [], summaries: { done: 0, total: 0 } },
 
         async init() {
+            this.$watch('editing', v => this._syncEditHold(v));
             this.restoreProjectFilter();
             this.restoreTagFilter();
             this.restorePhaseFilter();
@@ -2928,6 +2933,34 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             };
             if (typeof this.pluginStartEdit === 'function') this.pluginStartEdit(this.editing, task);
             this.depSuggest = [];
+        },
+
+        // While the edit dialog shows a queued task that has not started, the
+        // queue must not start it (see ntasker.taskqueue.hold_for_edit) --
+        // otherwise the run would get the text from before the edit. The
+        // hold is renewed well within its server-side expiry and released
+        // whenever the dialog closes, however it closes.
+        _syncEditHold(editing) {
+            const id = editing ? editing.id : null;
+            if (id === this._editHoldId) return;
+            if (this._editHoldId !== null) {
+                clearInterval(this._editHoldTimer);
+                fetch(`/api/queue/edit-hold/${this._editHoldId}`, { method: 'DELETE' }).catch(() => {});
+                this._editHoldId = null;
+            }
+            if (id === null || !this.queue.some(t => t.id === id && this.queueNotStarted(t))) return;
+            this._editHoldId = id;
+            const hold = async () => {
+                try {
+                    const r = await fetch(`/api/queue/edit-hold/${id}`, { method: 'PUT' });
+                    if (r.status === 409) {
+                        clearInterval(this._editHoldTimer);
+                        this.showToast(await this._errorDetail(r, 'update_failed'), 'danger');
+                    }
+                } catch (_e) { /* next renewal retries */ }
+            };
+            hold();
+            this._editHoldTimer = setInterval(hold, 10000);
         },
 
         openReport(task) {

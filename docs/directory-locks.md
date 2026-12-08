@@ -51,7 +51,8 @@ session ntasker spawned or an external `/task` session.
 `202 {"waiting": [{project, holder}]}`, a `lock_requests` row per project, and a `wait` message to each holder. The
 queue worker grants the queued locks on the first tick all of them are free -- all or nothing, oldest request first,
 and before a queued task could start into the freed directory -- and messages the waiter (*nTasker granted you the
-lock on X*). A request of a session that ended is dropped.
+lock on X*). A request is dropped only once its task is `done`; while the task has no live session
+(usage-limit pause, server restart, ended before a resume) it keeps its place and is granted once the task runs again.
 
 Who waits is visible without the DB:
 

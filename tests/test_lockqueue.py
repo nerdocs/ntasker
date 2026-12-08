@@ -100,11 +100,27 @@ def test_wait_for_a_task_that_waits_for_my_lock_is_a_deadlock(env):
     assert env.get(f"/api/tasks/{a}").json()["depends"] == []
 
 
-def test_request_of_an_ended_session_is_dropped(env):
+def test_request_of_a_paused_session_waits_until_it_runs_again(env):
+    b = _add("Holder", "pb", '["shared"]')
+    a = _add("Waiter", "pa")
+    env.post(f"/api/tasks/{a}/locks", json={"projects": ["shared"], "wait": True})
+    del claude_runner.EXTERNAL[a]
+    env.post(f"/api/tasks/{b}/outcome", json={"status": "ok", "report": "done"})
+    assert _grant() == []
+    with get_conn() as conn:
+        assert lockqueue.pending(conn, a) == ["shared"]
+    claude_runner.EXTERNAL[a] = os.getpid()
+    assert _grant() == [a]
+    assert env.get(f"/api/tasks/{a}").json()["locks"] == ["shared"]
+
+
+def test_request_of_a_done_task_is_dropped(env):
     _add("Holder", "pb", '["shared"]')
     a = _add("Waiter", "pa")
     env.post(f"/api/tasks/{a}/locks", json={"projects": ["shared"], "wait": True})
     del claude_runner.EXTERNAL[a]
+    with get_conn() as conn:
+        conn.execute("UPDATE tasks SET status = 'done' WHERE id = ?", (a,))
     _grant()
     with get_conn() as conn:
         assert lockqueue.pending(conn, a) == []

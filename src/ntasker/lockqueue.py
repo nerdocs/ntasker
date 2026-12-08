@@ -181,8 +181,10 @@ def queue(conn: sqlite3.Connection, live: set[int], project: str | None = None) 
 def grant(conn: sqlite3.Connection, live: set[int]) -> list[int]:
     """Hand freed directories to their waiters; returns the tasks granted.
 
-    Oldest request first. A request of a task that no longer runs (or is
-    done) is dropped -- a queued start re-checks its directories anyway.
+    Oldest request first. A request is dropped only once its task is
+    ``done``; a task without a live session (paused at a usage limit, server
+    restarted, session ended before a resume) keeps its place in the queue and
+    is granted on the first tick it runs again.
     """
     rows = _requesters(conn)
     if not rows:
@@ -191,8 +193,10 @@ def grant(conn: sqlite3.Connection, live: set[int]) -> list[int]:
     granted = []
     for row in rows:
         tid = int(row["task_id"])
-        if tid not in live or row["status"] == "done":
+        if row["status"] == "done":
             conn.execute("DELETE FROM lock_requests WHERE task_id = ?", (tid,))
+            continue
+        if tid not in live:
             continue
         wanted = pending(conn, tid)
         dirs = {locks.resolve_dir(p) for p in wanted}

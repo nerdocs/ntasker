@@ -2367,6 +2367,17 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
                              .findIndex(t => t.id === taskId) + 1;
         },
 
+        // Whether this entry sits *above* one of its own open dependencies in
+        // the same column -- e.g. after being dragged up past it. It cannot run
+        // there and the queue will just pass over it, so the panel flags the
+        // order as a mistake. Other columns run in parallel; their order says
+        // nothing, so cross-project blockers are left to the plain blocked note.
+        queueMisordered(item, group) {
+            const pos = group.items.findIndex(t => t.id === item.id);
+            return this.blockingDeps(item).some(
+                d => group.items.findIndex(t => t.id === d.id) > pos);
+        },
+
         queueHint() {
             if (!this.queue.length) return '';
             return this.queueEnabled ? _i('queue_running_hint') : _i('queue_paused_hint');

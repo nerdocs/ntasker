@@ -1451,6 +1451,7 @@
                                          'task-queue-item-running': taskRunPhase(item.id) === 'running',
                                          'task-queue-item-waiting': taskRunPhase(item.id) === 'waiting',
                                          'task-queue-item-dragging': draggedTaskId === item.id,
+                                         'task-queue-item-misordered': queueMisordered(item, group),
                                          'drop-before': queueOverId === item.id && queueZone === 'before',
                                          'drop-after': queueOverId === item.id && queueZone === 'after',
                                          'drop-link': queueOverId === item.id && queueZone === 'link'}"

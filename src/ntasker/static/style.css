@@ -587,6 +587,14 @@ body {
 .task-queue-item:hover {
     background-color: var(--tblr-bg-surface-secondary);
 }
+/* Queued above one of its own open dependencies: it cannot run there.
+   Outline instead of border/box-shadow -- no layout shift, and the drop
+   indicators (box-shadow) stay visible on top. */
+.task-queue-item.task-queue-item-misordered {
+    background-color: rgba(var(--tblr-warning-rgb), 0.12);
+    outline: 1px solid var(--tblr-warning);
+    outline-offset: -1px;
+}
 .task-queue-item.task-queue-item-dragging {
     opacity: 0.4;
 }

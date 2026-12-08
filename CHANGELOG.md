@@ -4,6 +4,9 @@ All notable changes to ntasker.
 
 Format: [Keep a Changelog](https://keepachangelog.com), SemVer.
 
+## [3.26.1] — 2026-12-08
+Follow-ups card: X rejects all suggestions; new-task form closes after creating a follow-up; `lock rm` withdraws waiting requests; lock requests of paused tasks are kept.
+
 ## [3.26.0] — 2026-12-08
 Queue: edit/hold waiting entries, flag and explain entries above their own dependency, lock waiters in own column, full title on hover; `wait-for --lock`; follow-ups kept until task is done.
 

@@ -572,6 +572,10 @@ def build_js_strings() -> dict[str, str]:
         "queue_remove": _("Remove from queue"),
         "queue_badge": _("Queued at position {n}"),
         "queue_blocked": _("Skipped while a dependency is still open."),
+        "queue_misordered": _(
+            "Cannot run here: it is queued above tasks it depends on. "
+            "Move it below them, or it is skipped until they are done:"
+        ),
         "queue_agent_missing": _("Skipped -- this task's agent is not installed."),
         "queue_ended": _(
             "Session ended before the task was done -- check the task, then remove it, "

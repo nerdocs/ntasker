@@ -2367,15 +2367,26 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
                              .findIndex(t => t.id === taskId) + 1;
         },
 
-        // Whether this entry sits *above* one of its own open dependencies in
-        // the same column -- e.g. after being dragged up past it. It cannot run
-        // there and the queue will just pass over it, so the panel flags the
-        // order as a mistake. Other columns run in parallel; their order says
-        // nothing, so cross-project blockers are left to the plain blocked note.
-        queueMisordered(item, group) {
+        // The open dependencies queued *below* this entry in the same column --
+        // e.g. after it was dragged up past them. It cannot run there and the
+        // queue will just pass over it, so the panel flags the order as a
+        // mistake. Other columns run in parallel; their order says nothing, so
+        // cross-project blockers are left to the plain blocked note.
+        queueDepsBelow(item, group) {
             const pos = group.items.findIndex(t => t.id === item.id);
-            return this.blockingDeps(item).some(
+            return this.blockingDeps(item).filter(
                 d => group.items.findIndex(t => t.id === d.id) > pos);
+        },
+
+        queueMisordered(item, group) {
+            return this.queueDepsBelow(item, group).length > 0;
+        },
+
+        // Hover text for a misordered entry ('' when it is not).
+        queueMisorderedDetail(item, group) {
+            const below = this.queueDepsBelow(item, group);
+            if (!below.length) return '';
+            return _i('queue_misordered') + '\n' + below.map(d => `#${d.id} ${d.title}`).join('\n');
         },
 
         queueHint() {

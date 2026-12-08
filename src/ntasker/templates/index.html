@@ -1456,6 +1456,7 @@
                                          'drop-after': queueOverId === item.id && queueZone === 'after',
                                          'drop-link': queueOverId === item.id && queueZone === 'link'}"
                                 :data-drop-link="queueOverId === item.id && queueZone === 'link' ? linkHint(item) : null"
+                                :title="queueMisorderedDetail(item, group) || null"
                                 {# Only a not-yet-running entry can still be reordered. #}
                                 :draggable="taskRunPhase(item.id) === null"
                                 @dragstart="onCardDragStart($event, item, 'queue')"
@@ -1470,7 +1471,8 @@
 
                                 {# Two lines: the title gets the full width, everything else sits below it. #}
                                 <div class="task-queue-body">
-                                <span class="task-queue-title text-truncate" :title="fullTitle(item)"
+                                <span class="task-queue-title text-truncate"
+                                      :title="[fullTitle(item), queueMisorderedDetail(item, group)].filter(Boolean).join('\n\n')"
                                       x-text="item.title"></span>
                                 <div class="task-queue-meta">
                                 <span class="task-id badge bg-secondary-lt text-secondary font-monospace"

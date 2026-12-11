@@ -46,6 +46,22 @@ keywords: `_`, `_lazy`, `t` (Jinja shorthand), `N_` (no-op marker for module-lev
 gitignored and must exist before `uv build` / `uv tool install`, otherwise the wheel ships without binary catalogs --
 run `make i18n-compile` first.
 
+## Manual PyPI publish
+
+Normally a pushed `v*` tag publishes via `.github/workflows/publish.yml` (Trusted Publishing). If that workflow cannot
+run, publish from a local checkout of the tag:
+
+```bash
+make i18n-compile
+uv build --sdist --wheel -o dist/
+unzip -l dist/*.whl | grep '\.mo$'   # must list the compiled catalog(s)
+UV_PUBLISH_TOKEN=pypi-... uv publish dist/*
+```
+
+`--sdist --wheel` is required: a plain `uv build` builds the wheel *from the sdist*, which does not contain the
+gitignored `.mo` files, so the wheel would ship without translations. `uv publish` does not read `~/.pypirc`; pass a
+token scoped to the `ntasker` project via `UV_PUBLISH_TOKEN` (or `--token`).
+
 ## Plugin contract
 
 Agent integrations and optional features are plugins under `src/ntasker/plugins/<key>/`. Contract and extension slots:

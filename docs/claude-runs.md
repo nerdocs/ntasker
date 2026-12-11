@@ -47,11 +47,11 @@ working in manual terminal sessions.
    is), seeded with the task. With `claude_open_terminal` on, the full-page terminal (with a **Back** button) opens as
    soon as the session is live; off, you get a toast and the board stays.
 2. Work interactively, exactly as in a terminal: read Claude's output, answer its questions, approve or deny its
-   permission prompts, type follow-ups, `Ctrl-C` to interrupt. Clipboard: selecting text copies it; `Ctrl-V` and
-   middle-click paste the clipboard; `Ctrl-C` with a selection keeps it instead of interrupting. An image -- pasted
-   with `Ctrl-V` or dragged onto the terminal -- is saved to a temp file and its path pasted into the prompt (as a
-   bracketed paste, like a real terminal's drag-drop), so the agent attaches it as an image: Claude Code and OpenCode
-   show `[Image #N]`; pi keeps the path as text and reads the file itself.
+   permission prompts, type follow-ups, `Ctrl-C` to interrupt, `Ctrl-Enter` for a newline. Clipboard: selecting text
+   copies it; `Ctrl-V` and middle-click paste the clipboard; `Ctrl-C` with a selection keeps it instead of interrupting.
+   An image -- pasted with `Ctrl-V` or dragged onto the terminal -- is saved to a temp file and its path pasted into the
+   prompt (as a bracketed paste, like a real terminal's drag-drop), so the agent attaches it as an image: Claude Code
+   and OpenCode show `[Image #N]`; pi keeps the path as text and reads the file itself.
 3. **Pause** ends the session resumably (kills the process group); the task stays in the queue and the session can be
    resumed from there (Claude) or started over. **Back** returns to the list/kanban.
 

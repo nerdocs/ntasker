@@ -4576,8 +4576,15 @@ function tracker(serverDefaultView, claudeOpenTerminal = true, defaultAgent = 'c
             // permission prompt (Firefox shows a "Paste" popup for readText()).
             // Ctrl+C with a selection: the selection is already copied (see
             // above), swallow it so it does not interrupt the session.
+            // Ctrl+Enter: xterm sends a plain CR (= submit). Send ESC+CR
+            // (Meta+Enter) instead, which Claude Code reads as "insert newline".
             term.attachCustomKeyEventHandler((ev) => {
                 if (ev.type !== 'keydown' || !ev.ctrlKey || ev.shiftKey || ev.altKey || ev.metaKey) return true;
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'input', data: '\x1b\r' }));
+                    return false;
+                }
                 if (ev.key === 'v') return false;
                 if (ev.key === 'c' && term.hasSelection()) { ev.preventDefault(); return false; }
                 return true;

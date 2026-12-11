@@ -4,6 +4,9 @@ All notable changes to ntasker.
 
 Format: [Keep a Changelog](https://keepachangelog.com), SemVer.
 
+## [3.26.2] — 2026-12-11
+xterm view: Ctrl+Enter inserts a newline.
+
 ## [3.26.1] — 2026-12-08
 Follow-ups card: X rejects all suggestions; new-task form closes after creating a follow-up; `lock rm` withdraws waiting requests; lock requests of paused tasks are kept.
 

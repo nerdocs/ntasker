@@ -4,6 +4,9 @@ All notable changes to ntasker.
 
 Format: [Keep a Changelog](https://keepachangelog.com), SemVer.
 
+## [3.26.3] — 2026-12-12
+xterm view: Shift+Enter (not Ctrl+Enter) inserts a newline.
+
 ## [3.26.2] — 2026-12-11
 xterm view: Ctrl+Enter inserts a newline.
 
